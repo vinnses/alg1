@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teste de mesa visual para vetores e matrizes em C e Pascal.">
+  <meta name="theme-color" content="#11131c">
+  <title>Laboratório de Algoritmos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="syntax.js"></script>
+  <script defer src="runtime.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">[ ]</span><span>Laboratório <span class="brand-secondary">de Algoritmos</span></span></div>
+      <nav aria-label="Área de trabalho" class="navigation">
+        <button class="nav-button" id="simulator-tab" type="button" aria-controls="simulator" aria-current="page">Simulador</button>
+        <button class="nav-button" id="prompts-tab" type="button" aria-controls="prompts">Prompts de estudo</button>
+      </nav>
+      <button class="button button-quiet coverage-button" id="coverage" type="button">Guia de uso</button>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section id="simulator" aria-labelledby="sim-title">
+      <div class="intro">
+        <div>
+          <h1 id="sim-title">Teste de mesa visual</h1>
+          <p>Acompanhe seu código em C ou Pascal, uma instrução de cada vez.</p>
+        </div>
+        <div class="form-field example-picker">
+          <label for="example">Exemplos</label>
+          <select id="example"></select>
+        </div>
+      </div>
+      <div class="workspace">
+        <article class="card editor-card" aria-labelledby="code-title">
+          <div class="card-heading editor-heading">
+            <h2 id="code-title"><span class="section-symbol" aria-hidden="true">&lt;/&gt;</span> Código</h2>
+            <div class="editor-actions">
+              <label class="sr-only" for="language">Linguagem</label>
+              <select id="language"><option value="c">C</option><option value="pascal">Pascal</option></select>
+              <button type="button" class="button button-primary" id="run"><span aria-hidden="true" class="play-icon"></span> Executar</button>
+              <button type="button" class="button" id="cancel" hidden>Interromper</button>
+            </div>
+          </div>
+          <div class="editor" id="editor">
+            <div class="code-mirror" id="code-mirror" aria-hidden="true"></div>
+            <textarea id="source" aria-label="Código-fonte" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+          </div>
+          <details class="io-panel" id="io">
+            <summary>Entrada e saída esperada</summary>
+            <div class="io-fields">
+              <label class="form-field" for="input"><span>Entrada do programa</span><textarea id="input" rows="3" placeholder="Digite os dados que seu programa vai ler" spellcheck="false"></textarea></label>
+              <div class="form-field">
+                <label class="check-label"><input type="checkbox" id="compare-output"> Comparar com a saída esperada</label>
+                <textarea id="expected" aria-label="Saída esperada" rows="2" placeholder="Digite a saída esperada" spellcheck="false" hidden></textarea>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <div class="right-column">
+          <article class="card viewport-card" aria-labelledby="view-title">
+            <div class="card-heading">
+              <h2 id="view-title"><span class="section-symbol grid-icon" aria-hidden="true">▦</span> Visualização</h2>
+              <label class="sr-only" for="structure">Vetor ou matriz</label>
+              <select id="structure" disabled></select>
+            </div>
+            <div class="matrix-viewport" id="matrix-viewport">
+              <p class="empty" id="matrix-empty">Execute um programa que declare um vetor ou uma matriz.</p>
+              <div id="matrix-wrap" hidden>
+                <p id="matrix-caption" class="matrix-caption"></p>
+                <div id="matrix"></div>
+                <p id="matrix-note" class="matrix-note" hidden></p>
+              </div>
+            </div>
+            <div class="legend" aria-label="Legenda de operações">
+              <span><i class="swatch swatch-read"></i> Leitura</span>
+              <span><i class="swatch swatch-write"></i> Escrita</span>
+              <span><i class="swatch swatch-error"></i> Falha</span>
+            </div>
+          </article>
+          <div class="state-columns">
+            <article class="card state-card" aria-labelledby="vars-title">
+              <div class="card-heading"><h2 id="vars-title">Variáveis</h2></div>
+              <dl id="variables" class="variables"></dl>
+              <p id="vars-empty" class="empty">As variáveis aparecem durante a execução.</p>
+            </article>
+            <article class="card state-card" aria-labelledby="output-title">
+              <div class="card-heading"><h2 id="output-title">Saída</h2></div>
+              <pre id="output" class="output" hidden></pre>
+              <p id="output-empty" class="empty">Aguardando saída.</p>
+              <p id="comparison" class="comparison" hidden></p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <article class="card timeline" aria-labelledby="timeline-title">
+        <div class="timeline-head">
+          <h2 id="timeline-title">Linha do tempo</h2>
+          <div class="timeline-status">
+            <button id="jump-error" class="button button-quiet error-button" type="button" hidden>Ver diagnóstico</button>
+            <span id="status" class="status" role="status">Pronto</span>
+          </div>
+        </div>
+        <div class="timeline-controls">
+          <div class="transport">
+            <button class="button button-icon" id="previous" type="button" aria-label="Passo anterior" title="Passo anterior" disabled>‹</button>
+            <button class="button playback" id="play" type="button" disabled><span aria-hidden="true" class="play-icon"></span><span id="play-label">Reproduzir</span></button>
+            <button class="button button-icon" id="next" type="button" aria-label="Próximo passo" title="Próximo passo" disabled>›</button>
+          </div>
+          <label class="sr-only" for="timeline-range">Passo da execução</label>
+          <input type="range" id="timeline-range" min="0" max="0" value="0" disabled>
+          <span id="step-count" class="step-count">0 / 0</span>
+          <label class="sr-only" for="speed">Velocidade de reprodução</label>
+          <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </div>
+        <div class="event-detail" id="event-detail">
+          <span class="event-kind" id="event-kind">Evento</span><p id="event-message">Execute o código para explorar os passos.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="prompts" hidden aria-labelledby="prompts-title">
+      <div class="intro">
+        <div>
+          <h1 id="prompts-title">Prompts de estudo</h1>
+          <p>Escreva sua tentativa e monte um prompt para examiná-la em outra ferramenta.</p>
+        </div>
+      </div>
+      <div class="prompts-grid">
+        <article class="card prompt-form">
+          <div class="card-heading"><h2>Sua tentativa</h2></div>
+          <div class="prompt-fields">
+            <label class="form-field"><span>Modo</span>
+              <select id="prompt-mode">
+                <option value="literal">Teste de mesa literal</option>
+                <option value="clarify">Reformular minha tentativa</option>
+                <option value="test">Testar uma tentativa pronta</option>
+              </select>
+            </label>
+            <p class="field-hint" id="prompt-hint"></p>
+            <label class="form-field"><span>Descrição ou código</span><textarea id="attempt" rows="8" maxlength="16000" placeholder="Escreva quais passos você decidiu seguir e em que ordem."></textarea></label>
+            <label class="form-field" id="prompt-input-field"><span id="prompt-data-label">Entrada pequena</span><textarea id="prompt-data" rows="3" maxlength="4000" placeholder="Por exemplo, um vetor com poucos elementos."></textarea></label>
+            <label class="form-field"><span>Enunciado ou objetivo <span class="muted">(opcional)</span></span><textarea id="prompt-context" rows="3" maxlength="4000" placeholder="Inclua o objetivo se ele ajudar a entender sua tentativa."></textarea></label>
+            <button id="use-code" type="button" class="button">Usar código do simulador</button>
+          </div>
+        </article>
+        <article class="card prompt-preview">
+          <div class="card-heading"><h2>Prompt para copiar</h2><button type="button" class="button button-primary" id="copy" disabled>Copiar</button></div>
+          <textarea id="generated-prompt" aria-label="Prompt gerado" readonly placeholder="Seu prompt aparece aqui quando você preencher os campos do modo escolhido."></textarea>
+          <p class="field-hint" id="copy-status" role="status">O texto é montado neste navegador.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="card-heading"><h2 id="guide-title">Guia de uso</h2><form method="dialog"><button class="button" type="submit">Fechar</button></form></div>
+    <div class="guide-body">
+      <p>Escolha C ou Pascal, edite o código e preencha a entrada quando o programa ler dados. Use <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para executar.</p>
+      <h3>C</h3>
+      <p><code>int main(void)</code>, inteiros de 32 bits, vetores e matrizes de tamanho constante, funções com parâmetros escalares ou arrays, <code>if</code>, <code>for</code>, <code>while</code>, <code>scanf("%d", &amp;x)</code> e <code>printf</code> com inteiros. O simulador verifica limites de arrays.</p>
+      <h3>Pascal</h3>
+      <p>Perfil didático ObjFPC, com checagem de índices e inteiros de 32 bits. Aceita <code>Integer</code>, <code>LongInt</code>, <code>Boolean</code>, <code>array</code> com limites declarados, funções e procedimentos com parâmetros por valor ou <code>var</code>, laços e <code>read</code>, <code>readln</code>, <code>write</code> e <code>writeln</code>.</p>
+      <h3>Limites da sessão</h3>
+      <p>Até 1.024 células por estrutura e 12.000 passos por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
+      <p id="offline-link"><a class="button" href="laboratorio-offline.html" download>Baixar HTML para abrir offline</a></p>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import test from "node:test";
+import vm from "node:vm";
+
+const sources = ["syntax", "runtime", "examples"].map(name => readFileSync(new URL("../dist/" + name + ".js", import.meta.url), "utf8"));
+const {engine, examples} = vm.runInNewContext(sources.join("\n") + "\n({engine: createAlgRuntime(createAlgSyntax()), examples})", {TextEncoder});
+const output = result => result.events.map(event => event.output ?? "").join("");
+const run = (source, language, input = "") => engine.run({source, language, input});
+
+for (const language of ["c", "pascal"]) {
+  for (const [key, example] of Object.entries(examples)) {
+    test(language + " | " + example.label, () => {
+      const result = run(example[language], language, example[language + "Input"] ?? example.input);
+      if (key === "bounds") {
+        assert.equal(result.status, "bounds");
+        const last = result.events.at(-1);
+        assert.equal(last.target.indices[0], language === "c" ? 3 : 4);
+        assert.ok(result.events.some(event => event.kind === "read"));
+        assert.equal(output(result), "");
+      } else {
+        assert.equal(result.status, "complete", result.events.at(-1).message);
+        assert.equal(output(result), example.expected);
+        assert.ok(result.events.some(event => event.kind === "read"));
+      }
+    });
+  }
+}
+
+test("C examples match GCC, when available", t => {
+  if (spawnSync("gcc", ["--version"]).status !== 0) return t.skip("GCC indisponível");
+  const directory = mkdtempSync(join(tmpdir(), "alg1-gcc-"));
+  try {
+    for (const key of ["matrix", "vector", "square"]) {
+      const example = examples[key];
+      const source = join(directory, key + ".c");
+      const binary = join(directory, key);
+      writeFileSync(source, example.c);
+      const build = spawnSync("gcc", ["-std=c17", "-pedantic-errors", source, "-o", binary], {encoding: "utf8"});
+      assert.equal(build.status, 0, build.stderr);
+      const standard = spawnSync(binary, {input: example.cInput ?? example.input ?? "", encoding: "utf8"});
+      assert.equal(standard.status, 0, standard.stderr);
+      assert.equal(standard.stdout, output(run(example.c, "c", example.cInput ?? example.input)));
+    }
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+});
+
+test("keeps immutable data in trace and writes through aliased array parameters", () => {
+  const result = run("void alterar(int a[][2]) { a[0][1] = 8; } int main(void) { int m[2][2] = {{1, 0}, {3, 4}}; alterar(m); printf(\"%d\", m[0][1]); }", "c");
+  assert.equal(result.status, "complete");
+  const allocation = result.events.flatMap(event => event.changes ?? []).find(change => change.op === "storage" && Array.isArray(change.value));
+  assert.deepEqual([...allocation.value], [1, 0, 3, 4]);
+  assert.equal(output(result), "8");
+});
+
+test("copies Pascal value arrays and aliases var parameters", () => {
+  const result = run(`program P;
+type T = array[-2..0] of Integer;
+var v: T; x: Integer;
+procedure Copiar(a: T);
+begin a[-2] := 9 end;
+procedure Alterar(var a: T; var n: Integer);
+begin a[-2] := 8; n := -3 end;
+begin
+  v[-2] := 1;
+  Copiar(v);
+  write(v[-2]);
+  Alterar(v, x);
+  write(v[-2], x)
+end.`, "pascal");
+  assert.equal(result.status, "complete", result.events.at(-1).message);
+  assert.equal(output(result), "18-3");
+});
+
+test("preserves short-circuit in both languages and Pascal signed division", () => {
+  const c = run("int main(void) { int x = 0; if (x && 1 / x) { return 1; } printf(\"%d\", -7 / 3); }", "c");
+  const p = run("begin if false and (1 div 0 > 1) then exit; write(-7 div 3, ' ', -7 mod 3) end.", "pascal");
+  assert.equal(c.status, "complete");
+  assert.equal(output(c), "-2");
+  assert.equal(p.status, "complete");
+  assert.equal(output(p), "-2 -1");
+});
+
+test("keeps syntax, unsupported constructs and resource limits distinguishable", () => {
+  const syntax = run("int main(void) { int a = 3 }", "c");
+  assert.equal(syntax.status, "syntax");
+  assert.equal(syntax.events.length, 1);
+  assert.equal(syntax.events[0].started, false);
+  const unsupported = run("int main(void) { int *p; }", "c");
+  assert.equal(unsupported.status, "unsupported");
+  const limited = run("int main(void) { for (;;) {} }", "c");
+  assert.equal(limited.status, "limit");
+  assert.equal(limited.events.length, 12001);
+});
+
+test("returns scanf conversion results and honors Pascal readln line boundaries", () => {
+  const c = run("int main(void) { int x = 7; printf(\"%d \", scanf(\"%d\", &x)); printf(\"%d\", x); }", "c", "texto");
+  assert.equal(c.status, "complete");
+  assert.equal(output(c), "0 7");
+  const p = run("var x, y: Integer; begin readln(x); read(y); write(x, ' ', y) end.", "pascal", "4 5\n6");
+  assert.equal(p.status, "complete");
+  assert.equal(output(p), "4 6");
+});

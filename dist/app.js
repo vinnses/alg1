@@ -1,0 +1,632 @@
+"use strict";
+
+const canLoadWorkerFile = Boolean(document.currentScript?.src) && location.protocol !== "file:";
+const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(element => [element.id, element]));
+const eventLabels = {
+  start: "Início", finish: "Fim", declare: "Declaração", read: "Leitura", write: "Atribuição",
+  compare: "Comparação", branch: "Controle", call: "Chamada", return: "Retorno",
+  scope: "Escopo", input: "Entrada", output: "Saída", statement: "Instrução"
+};
+const diagnostics = {
+  syntax: "Código inválido", bounds: "Fora dos limites", runtime: "Falha de execução",
+  unsupported: "Fora do recorte", limit: "Limite atingido", cancelled: "Interrompido",
+  internal: "Falha do simulador"
+};
+const cKeywords = new Set("int void const if else for while break continue return".split(" "));
+const pasKeywords = new Set("program const type var integer longint boolean array of begin end if then else for to downto do while repeat until break continue exit function procedure and or not div mod true false".split(" "));
+
+let events = [];
+let checkpoints = new Map();
+let position = -1;
+let executionStatus = "idle";
+let worker = null;
+let workerUrl = null;
+let workerTimeout = null;
+let playback = null;
+let activeLine = -1;
+let activeFault = null;
+let selectedStorage = null;
+let highlightedMatrix = null;
+let mirror = [];
+let activeExample = "matrix";
+let lastExample = "matrix";
+const drafts = new Map();
+
+function node(tag, className, content) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (content !== undefined) element.textContent = content;
+  return element;
+}
+
+function textValue(value) {
+  if (value === null || value === undefined) return "·";
+  return typeof value === "boolean" ? (value ? "true" : "false") : String(value);
+}
+
+function sourceTokens(line, language) {
+  const pascal = language === "pascal";
+  const pattern = pascal
+    ? /\/\/.*|\{[^}]*\}|\(\*.*?\*\)|'(?:''|[^'])*'|\b\d+\b|\b[A-Za-z_]\w*\b/g
+    : /\/\/.*|\/\*.*?\*\/|"(?:\\.|[^"\\])*"|^\s*#\s*\w+|\b\d+\b|\b[A-Za-z_]\w*\b/g;
+  const keywords = pascal ? pasKeywords : cKeywords;
+  return [...line.matchAll(pattern)].map(match => {
+    const word = match[0];
+    const kind = word.startsWith("//") || word.startsWith("/*") || word.startsWith("{") || word.startsWith("(*") ? "comment"
+      : word.startsWith("'") || word.startsWith('"') ? "string"
+      : /^\d/.test(word) ? "number"
+      : keywords.has(pascal ? word.toLowerCase() : word) || word.trimStart().startsWith("#") ? "keyword" : null;
+    return {start: match.index, end: match.index + word.length, kind};
+  });
+}
+
+function fillLine(element, text, fault) {
+  const ranges = sourceTokens(text, ui.language.value).filter(token => token.kind);
+  const start = fault ? fault.col - 1 : -1;
+  const end = fault ? Math.max(start + 1, (fault.endCol ?? fault.col + 1) - 1) : -1;
+  const points = [...new Set([0, text.length, ...ranges.flatMap(range => [range.start, range.end]), ...(start >= 0 && start < text.length ? [start, Math.min(end, text.length)] : [])])].sort((a, b) => a - b);
+  const parts = [];
+  let range = 0;
+  for (let index = 0; index + 1 < points.length; index++) {
+    const from = points[index];
+    const to = points[index + 1];
+    while (ranges[range]?.end <= from) range++;
+    const kind = ranges[range]?.start <= from ? ranges[range].kind : null;
+    const errorClass = from >= start && from < end ? "code-span" : "";
+    const classes = [kind ? "token-" + kind : "", errorClass].filter(Boolean).join(" ");
+    const chunk = text.slice(from, to);
+    parts.push(classes ? node("span", classes, chunk) : document.createTextNode(chunk));
+  }
+  element.replaceChildren(...parts);
+}
+
+function syncScroll() {
+  ui["code-mirror"].scrollTop = ui.source.scrollTop;
+  ui["code-mirror"].scrollLeft = ui.source.scrollLeft;
+}
+
+function colorCode() {
+  const fragment = document.createDocumentFragment();
+  mirror = ui.source.value.split("\n").map((line, index) => {
+    const row = node("div", "code-row");
+    const code = node("span", "code-line");
+    fillLine(code, line);
+    row.append(node("span", "code-number", index + 1), code);
+    fragment.append(row);
+    return {row, code, text: line};
+  });
+  ui["code-mirror"].replaceChildren(fragment);
+  activeLine = -1;
+  activeFault = null;
+  syncScroll();
+}
+
+function markLine(at, fault) {
+  const index = (at?.line ?? 0) - 1;
+  if (index === activeLine && fault === activeFault) return;
+  const previous = mirror[activeLine];
+  if (previous) {
+    previous.row.classList.remove("active", "fault");
+    if (activeFault) fillLine(previous.code, previous.text);
+  }
+  activeLine = index;
+  activeFault = fault;
+  const selected = mirror[index];
+  if (!selected) return;
+  selected.row.classList.add(fault ? "fault" : "active");
+  if (fault) fillLine(selected.code, selected.text, at);
+  const y = selected.row.offsetTop;
+  const end = y + selected.row.offsetHeight;
+  const height = ui.source.clientHeight;
+  if (y < ui.source.scrollTop + 5 || end > ui.source.scrollTop + height - 5) {
+    ui.source.scrollTop = Math.max(0, y - height * .38);
+  }
+  if (fault && at.col > 1) {
+    const prefix = selected.text.slice(0, at.col - 1).replaceAll("\t", "    ");
+    const charWidth = selected.row.clientWidth > 0 ? parseFloat(getComputedStyle(ui.source).fontSize) * .6 : 0;
+    const x = prefix.length * charWidth;
+    if (x > ui.source.clientWidth - 60) ui.source.scrollLeft = Math.max(0, x - ui.source.clientWidth * .5);
+  }
+  syncScroll();
+}
+
+function blankState() {
+  return {bindings: new Map(), stores: new Map(), output: ""};
+}
+
+function cloneState(state) {
+  return {bindings: new Map(state.bindings), stores: new Map(state.stores), output: state.output};
+}
+
+function applyEvent(state, event) {
+  for (const change of event.changes ?? []) {
+    if (change.op === "bind") state.bindings.set(change.binding.id, change.binding);
+    if (change.op === "storage") state.stores.set(change.id, change.value);
+    if (change.op === "remove") {
+      const binding = state.bindings.get(change.id);
+      state.bindings.delete(change.id);
+      if (binding && ![...state.bindings.values()].some(item => item.storage === binding.storage)) {
+        state.stores.delete(binding.storage);
+      }
+    }
+    if (change.op === "set") {
+      if (change.offset === null) state.stores.set(change.id, change.value);
+      else {
+        const values = state.stores.get(change.id).slice();
+        values[change.offset] = change.value;
+        state.stores.set(change.id, values);
+      }
+    }
+  }
+  state.output += event.output ?? "";
+}
+
+const checkpointInterval = 80;
+function indexHistory() {
+  const state = blankState();
+  checkpoints = new Map([[-1, blankState()]]);
+  events.forEach((event, index) => {
+    applyEvent(state, event);
+    if ((index + 1) % checkpointInterval === 0) checkpoints.set(index, cloneState(state));
+  });
+}
+
+function stateAt(index) {
+  const checkpoint = Math.floor((index + 1) / checkpointInterval) * checkpointInterval - 1;
+  const state = cloneState(checkpoints.get(checkpoint) ?? blankState());
+  for (let step = checkpoint + 1; step <= index; step++) applyEvent(state, events[step]);
+  return state;
+}
+
+function renderStructureOptions(structures, event, manual) {
+  if (!manual && event?.target && structures.some(item => item.storage === event.target.storage)) {
+    selectedStorage = event.target.storage;
+  }
+  const chosen = structures.find(item => item.storage === selectedStorage) ?? structures[0];
+  const select = ui.structure;
+  const options = structures.map(item => item.storage + ":" + item.label).join("|");
+  if (select.dataset.options !== options) {
+    select.replaceChildren(...(structures.length
+      ? structures.map(item => new Option(item.label, String(item.storage)))
+      : [new Option("Estrutura", "")]));
+    select.dataset.options = options;
+  }
+  selectedStorage = chosen?.storage ?? null;
+  select.disabled = structures.length === 0;
+  select.value = chosen ? String(chosen.storage) : "";
+  return chosen;
+}
+
+function renderMatrix(item, values, event) {
+  ui["matrix-empty"].hidden = Boolean(item);
+  ui["matrix-wrap"].hidden = !item;
+  if (!item) {
+    ui.matrix.replaceChildren();
+    highlightedMatrix = null;
+    return;
+  }
+  const {bounds} = item.type;
+  const matrix = bounds.length === 2;
+  const width = bounds.at(-1).hi - bounds.at(-1).lo + 1;
+  const height = matrix ? bounds[0].hi - bounds[0].lo + 1 : 1;
+  const title = item.label + " · " + (matrix ? height + " × " + width : width + (width === 1 ? " célula" : " células"));
+  const tableName = title + (matrix ? ", matriz" : ", vetor");
+  const target = event?.target?.storage === item.storage ? event.target : null;
+  const operation = target && event.kind === "diagnostic" ? "error" : target && event.kind === "write" ? "write" : "read";
+  const invalid = target?.invalid;
+  ui["matrix-caption"].textContent = title;
+  ui["matrix-note"].hidden = !invalid;
+  if (invalid) ui["matrix-note"].textContent = "Tentativa de acesso ao índice " + target.indices.join(", ") + ".";
+  const key = item.storage + "|" + tableName + "|" + bounds.map(bound => bound.lo + ":" + bound.hi).join(";");
+  if (highlightedMatrix?.key !== key) {
+    const table = node("table", "matrix");
+    table.setAttribute("aria-label", tableName);
+    const header = table.createTHead().insertRow();
+    const leftHeaders = [];
+    const topHeaders = [];
+    const cells = [];
+    if (matrix) header.append(node("td", "matrix-corner"));
+    for (let column = 0; column < width; column++) {
+      const label = node("th", null, bounds.at(-1).lo + column);
+      label.scope = "col";
+      header.append(label);
+      topHeaders.push(label);
+    }
+    const body = table.createTBody();
+    for (let row = 0; row < height; row++) {
+      const tableRow = body.insertRow();
+      if (matrix) {
+        const label = node("th", null, bounds[0].lo + row);
+        label.scope = "row";
+        tableRow.append(label);
+        leftHeaders.push(label);
+      }
+      for (let column = 0; column < width; column++) cells.push(tableRow.insertCell());
+    }
+    ui.matrix.replaceChildren(table);
+    highlightedMatrix = {key, cells, leftHeaders, topHeaders, values: null, active: []};
+  }
+  const {cells, leftHeaders, topHeaders, active} = highlightedMatrix;
+  for (const element of active) {
+    element.classList.remove("is-read", "is-write", "is-error", "header-error");
+    element.removeAttribute("aria-label");
+  }
+  active.length = 0;
+  if (values !== highlightedMatrix.values) {
+    cells.forEach((cell, index) => {
+      const value = values[index];
+      cell.textContent = textValue(value);
+      cell.classList.toggle("undefined", value === null);
+    });
+    highlightedMatrix.values = values;
+  }
+  if (target?.offset !== undefined && cells[target.offset]) {
+    const cell = cells[target.offset];
+    cell.classList.add("is-" + operation);
+    cell.setAttribute("aria-label", textValue(values[target.offset]) + ", " + ({read: "leitura", write: "escrita", error: "falha"})[operation]);
+    active.push(cell);
+    const viewport = ui.matrix;
+    const left = cell.offsetLeft;
+    const right = left + cell.offsetWidth;
+    if (left < viewport.scrollLeft || right > viewport.scrollLeft + viewport.clientWidth) {
+      viewport.scrollLeft = left - viewport.clientWidth / 2;
+    }
+  }
+  if (invalid) {
+    const row = target.indices[0] - bounds[0].lo;
+    const column = target.indices.at(-1) - bounds.at(-1).lo;
+    if (target.indices.length === bounds.length && topHeaders[column]) active.push(topHeaders[column]);
+    if (matrix && leftHeaders[row]) active.push(leftHeaders[row]);
+    for (const element of active) element.classList.add("header-error");
+  }
+}
+
+function visibleBindings(state, event) {
+  const visible = new Map();
+  for (const item of state.bindings.values()) {
+    if (item.frame === 0 || item.frame === event?.frame) visible.set(item.name, item);
+  }
+  return [...visible.values()];
+}
+
+function setText(id, content) {
+  const element = ui[id];
+  if (element.textContent !== content) element.textContent = content;
+}
+
+function normalizedOutput(value) {
+  return value.replaceAll("\r\n", "\n").replace(/\n$/, "");
+}
+
+function renderState(event, manual) {
+  const state = stateAt(position);
+  const bindings = visibleBindings(state, event);
+  const arrays = new Map();
+  for (const item of bindings) if (item.type.kind === "array") arrays.set(item.storage, item);
+  const selected = renderStructureOptions([...arrays.values()], event, manual);
+  renderMatrix(selected, selected ? state.stores.get(selected.storage) : null, event);
+
+  const scalars = bindings.filter(item => item.type.kind === "scalar");
+  ui["vars-empty"].hidden = scalars.length > 0;
+  ui.variables.replaceChildren(...scalars.map(item => {
+    const stored = state.stores.get(item.storage);
+    const value = item.offset === null ? stored : stored?.[item.offset];
+    const field = node("div", "variable");
+    field.append(node("dt", null, item.label), node("dd", null, textValue(value)));
+    return field;
+  }));
+  ui["output-empty"].hidden = Boolean(state.output);
+  ui.output.hidden = !state.output;
+  setText("output", state.output);
+  const compare = ui["compare-output"].checked && executionStatus === "complete" && position === events.length - 1;
+  ui.comparison.hidden = !compare;
+  if (compare) {
+    const expected = normalizedOutput(ui.expected.value);
+    const equal = normalizedOutput(state.output) === expected;
+    ui.comparison.classList.toggle("mismatch", !equal);
+    setText("comparison", equal ? "Igual à saída esperada." : "Difere da saída esperada: " + (expected || "(vazia)"));
+  }
+}
+
+function renderControls() {
+  const busy = executionStatus === "running";
+  const completed = executionStatus === "complete";
+  const fault = Boolean(diagnostics[executionStatus]);
+  ui.status.dataset.tone = busy ? "running" : completed ? "success" : fault ? "error" : "idle";
+  setText("status", busy ? "Executando" : completed ? "Concluído" : fault ? diagnostics[executionStatus] : executionStatus === "changed" ? "Código ou entrada alterados" : "Pronto");
+  ui["jump-error"].hidden = !fault || position === events.length - 1;
+  ui.run.hidden = busy;
+  ui.cancel.hidden = !busy;
+  ui.language.disabled = busy;
+  ui.example.disabled = busy;
+  ui.source.readOnly = busy;
+  ui.input.readOnly = busy;
+  ui.previous.disabled = busy || position < 1;
+  ui.next.disabled = busy || position >= events.length - 1;
+  ui.play.disabled = busy || events.length < 2;
+  ui["timeline-range"].disabled = busy || events.length < 2;
+  ui["timeline-range"].max = Math.max(0, events.length - 1);
+  ui["timeline-range"].value = Math.max(0, position);
+  setText("step-count", Math.max(0, position + 1) + " / " + events.length);
+  ui.play.classList.toggle("is-playing", playback !== null);
+  setText("play-label", playback === null ? "Reproduzir" : "Pausar");
+}
+
+function render(manual = false) {
+  const event = events[position];
+  const fault = event?.kind === "diagnostic";
+  markLine(event?.at, fault);
+  renderState(event, manual);
+  renderControls();
+  setText("event-kind", fault ? diagnostics[event.category] : eventLabels[event?.kind] ?? "Evento");
+  const detail = event?.message ?? (executionStatus === "running" ? "Registrando os passos." : "Execute o código para explorar os passos.");
+  const location = fault && event.at ? "Linha " + event.at.line + ", coluna " + event.at.col + ". " : "";
+  setText("event-message", location + detail);
+  ui["event-detail"].classList.toggle("fault", fault);
+}
+
+function stopPlayback() {
+  clearInterval(playback);
+  playback = null;
+}
+
+function seek(next) {
+  position = Math.max(0, Math.min(events.length - 1, next));
+  render();
+}
+
+function startPlayback() {
+  if (events.length < 2) return;
+  if (position === events.length - 1) seek(0);
+  playback = window.setInterval(() => {
+    if (position + 1 >= events.length - 1) stopPlayback();
+    seek(position + 1);
+  }, 620 / Number(ui.speed.value));
+  renderControls();
+}
+
+function closeWorker() {
+  worker?.terminate();
+  if (workerUrl) URL.revokeObjectURL(workerUrl);
+  clearTimeout(workerTimeout);
+  worker = null;
+  workerUrl = null;
+  workerTimeout = null;
+}
+
+function clearRun(status = "idle") {
+  stopPlayback();
+  closeWorker();
+  executionStatus = status;
+  events = [];
+  position = -1;
+  selectedStorage = null;
+  checkpoints = new Map();
+}
+
+function finishRun(status, preview) {
+  closeWorker();
+  executionStatus = status;
+  indexHistory();
+  const active = preview && status === "complete" ? events.findIndex(event => event.kind === "read") : -1;
+  position = status === "complete" ? Math.max(0, active) : events.length - 1;
+  render();
+}
+
+function stopRun(category, message) {
+  if (!worker && executionStatus !== "running") return;
+  const last = events.at(-1);
+  events.push({kind: "diagnostic", at: last?.at, frame: last?.frame ?? 0, category, message});
+  finishRun(category, false);
+}
+
+function runCode(preview = false) {
+  clearRun("running");
+  render();
+  try {
+    if (canLoadWorkerFile) {
+      worker = new Worker("worker.js");
+    } else {
+      const script = createAlgSyntax.toString() + "\n" + createAlgRuntime.toString()
+        + "\ncreateAlgRuntime(createAlgSyntax()).runWorker();";
+      workerUrl = URL.createObjectURL(new Blob([script], {type: "text/javascript"}));
+      worker = new Worker(workerUrl);
+    }
+    worker.onmessage = ({data}) => {
+      if (data.events) events.push(...data.events);
+      if (data.status) finishRun(data.status, preview);
+    };
+    worker.onerror = () => stopRun("internal", "O navegador interrompeu o processo de simulação.");
+    workerTimeout = setTimeout(() => stopRun("limit", "A simulação atingiu o limite de tempo."), 8000);
+    worker.postMessage({source: ui.source.value, input: ui.input.value, language: ui.language.value});
+  } catch {
+    stopRun("internal", "O navegador não conseguiu iniciar o processo de simulação.");
+  }
+}
+
+function saveDraft() {
+  drafts.set(ui.language.value, {source: ui.source.value, input: ui.input.value, expected: ui.expected.value, compare: ui["compare-output"].checked, io: ui.io.open});
+}
+
+function updateExamples() {
+  const options = Object.entries(examples).map(([id, item]) => new Option(item.label, id));
+  if (drafts.has(ui.language.value)) options.push(new Option("Seu código", "custom"));
+  ui.example.replaceChildren(...options);
+  ui.example.value = activeExample;
+}
+
+function changeExample(key) {
+  clearRun();
+  const language = ui.language.value;
+  activeExample = key;
+  if (key === "custom") {
+    const data = drafts.get(language);
+    ui.source.value = data.source;
+    ui.input.value = data.input;
+    ui.expected.value = data.expected;
+    ui["compare-output"].checked = data.compare;
+    ui.io.open = data.io;
+  } else {
+    const data = examples[key];
+    lastExample = key;
+    ui.source.value = data[language];
+    ui.input.value = data[language + "Input"] ?? data.input ?? "";
+    ui.expected.value = data.expected ?? "";
+    ui["compare-output"].checked = false;
+    ui.io.open = Boolean(ui.input.value);
+  }
+  ui.expected.hidden = !ui["compare-output"].checked;
+  ui.source.scrollTop = 0;
+  ui.source.scrollLeft = 0;
+  colorCode();
+  updateExamples();
+  render();
+  if (key !== "custom") runCode(true);
+}
+
+function onProgramChange(refreshCode) {
+  clearRun("changed");
+  if (activeExample !== "custom") {
+    activeExample = "custom";
+    saveDraft();
+    updateExamples();
+  } else saveDraft();
+  if (refreshCode) colorCode();
+  render();
+}
+
+ui.run.addEventListener("click", () => runCode());
+ui.cancel.addEventListener("click", () => stopRun("cancelled", "Execução interrompida. Os passos já recebidos continuam disponíveis."));
+ui.example.addEventListener("change", () => changeExample(ui.example.value));
+ui.language.addEventListener("change", () => {
+  const key = activeExample === "custom" && !drafts.has(ui.language.value) ? lastExample : activeExample;
+  changeExample(key);
+});
+ui.source.addEventListener("input", () => onProgramChange(true));
+ui.source.addEventListener("scroll", syncScroll);
+ui.input.addEventListener("input", () => onProgramChange(false));
+ui["compare-output"].addEventListener("change", () => {
+  ui.expected.hidden = !ui["compare-output"].checked;
+  if (activeExample === "custom") saveDraft();
+  render();
+});
+ui.expected.addEventListener("input", () => {
+  if (activeExample === "custom") saveDraft();
+  render();
+});
+ui.structure.addEventListener("change", () => {
+  selectedStorage = Number(ui.structure.value);
+  render(true);
+});
+ui["timeline-range"].addEventListener("input", () => {
+  stopPlayback();
+  seek(Number(ui["timeline-range"].value));
+});
+ui.previous.addEventListener("click", () => {
+  stopPlayback();
+  seek(position - 1);
+});
+ui.next.addEventListener("click", () => {
+  stopPlayback();
+  seek(position + 1);
+});
+ui.play.addEventListener("click", () => {
+  if (playback === null) startPlayback();
+  else {
+    stopPlayback();
+    renderControls();
+  }
+});
+ui.speed.addEventListener("change", () => {
+  if (playback === null) return;
+  stopPlayback();
+  startPlayback();
+});
+ui["jump-error"].addEventListener("click", () => {
+  stopPlayback();
+  seek(events.length - 1);
+});
+ui.coverage.addEventListener("click", () => ui.guide.showModal());
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !ui.simulator.hidden && !ui.guide.open && !worker) {
+    event.preventDefault();
+    runCode();
+  }
+});
+
+function showSection(showPrompts) {
+  ui.simulator.hidden = showPrompts;
+  ui.prompts.hidden = !showPrompts;
+  ui[showPrompts ? "prompts-tab" : "simulator-tab"].setAttribute("aria-current", "page");
+  ui[showPrompts ? "simulator-tab" : "prompts-tab"].removeAttribute("aria-current");
+  if (showPrompts) {
+    stopPlayback();
+    renderControls();
+  } else syncScroll();
+}
+
+const promptModes = {
+  literal: {
+    hint: "Siga as instruções com uma entrada pequena e peça esclarecimento na primeira lacuna.",
+    instructions: "Faça um teste de mesa com a entrada que forneci. Siga apenas as instruções explícitas da minha tentativa. Registre a ação, os índices e os valores a cada passo. Ao encontrar a primeira decisão em aberto, pare, mostre o estado atual e faça uma pergunta neutra sobre aquela instrução. Deixe todas as escolhas do algoritmo comigo.",
+    requiresInput: true
+  },
+  clarify: {
+    hint: "Peça uma reformulação fiel e uma pergunta neutra sobre o que estiver em aberto.",
+    instructions: "Reformule minha tentativa em poucas frases usando apenas o que eu escrevi. Identifique a primeira instrução cujo significado ficou em aberto e faça uma pergunta neutra sobre ela. Limite a resposta à reformulação e à pergunta. Deixe comigo a escolha dos passos, das estruturas e da estratégia."
+  },
+  test: {
+    hint: "Peça um caso de teste e faça uma previsão antes de observar o resultado.",
+    instructions: "Use minha tentativa e o objetivo para propor um único caso de teste pequeno. Apresente somente a entrada e peça que eu preveja a saída. Aguarde minha previsão. Depois, ajude-me a comparar a previsão com a execução literal da minha tentativa. Se houver divergência, mostre o primeiro ponto em que podemos observá-la e deixe comigo a investigação da causa e a revisão do algoritmo."
+  }
+};
+
+function updatePrompt() {
+  const mode = ui["prompt-mode"].value;
+  const data = promptModes[mode];
+  const attempt = ui.attempt.value.trim();
+  const input = ui["prompt-data"].value.trim();
+  const context = ui["prompt-context"].value.trim();
+  setText("prompt-hint", data.hint);
+  ui["prompt-input-field"].hidden = mode === "clarify";
+  setText("prompt-data-label", mode === "test" ? "Entrada que já testei (opcional)" : "Entrada pequena");
+  const ready = Boolean(attempt && (!data.requiresInput || input));
+  ui["generated-prompt"].value = ready ? [
+    data.instructions,
+    context ? "Meu objetivo\n" + context : "",
+    "Minha tentativa\n" + attempt,
+    input && mode !== "clarify" ? (mode === "test" ? "Entrada que já testei\n" : "Entrada para o teste de mesa\n") + input : ""
+  ].filter(Boolean).join("\n\n") : "";
+  ui.copy.disabled = !ready;
+  setText("copy-status", data.requiresInput && attempt && !input ? "Preencha uma entrada pequena para gerar o teste de mesa." : "O texto é montado neste navegador.");
+}
+
+for (const id of ["prompt-mode", "attempt", "prompt-data", "prompt-context"]) ui[id].addEventListener("input", updatePrompt);
+ui["simulator-tab"].addEventListener("click", () => showSection(false));
+ui["prompts-tab"].addEventListener("click", () => showSection(true));
+ui["use-code"].addEventListener("click", () => {
+  ui.attempt.value = ui.source.value;
+  updatePrompt();
+  ui.attempt.focus();
+});
+ui.copy.addEventListener("click", async () => {
+  const text = ui["generated-prompt"].value;
+  try {
+    await navigator.clipboard.writeText(text);
+    setText("copy-status", "Prompt copiado.");
+  } catch {
+    ui["generated-prompt"].select();
+    try {
+      if (document.execCommand("copy")) {
+        setText("copy-status", "Prompt copiado.");
+        return;
+      }
+    } catch {
+      // The selected text is still available to copy manually.
+    }
+    setText("copy-status", "Texto selecionado. Use o comando de copiar do navegador.");
+  }
+});
+
+updatePrompt();
+changeExample("matrix");
