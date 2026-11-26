@@ -1,6 +1,6 @@
 # Laboratório de Algoritmos
 
-Teste de mesa visual para vetores e matrizes. Escolha C ou Pascal, abra um arquivo-fonte ou edite o percurso de matriz inicial. A visualização acompanha a linha e a coluna do percurso e realça as operações sobre células. **Salvar código** baixa o texto do editor como arquivo da linguagem selecionada. Use **Entrada e saída esperada** para fornecer dados lidos pelo programa e comparar sua saída com um caso de teste.
+Teste de mesa visual para vetores e matrizes. Escolha C ou Pascal, abra um arquivo-fonte ou edite o percurso de matriz inicial. A visualização acompanha a linha e a coluna do percurso e mantém em destaque a última célula até o próximo acesso. O player reúne as operações da mesma instrução em um passo. As checagens do laço aparecem nos detalhes e a saída se atualiza ao longo da reprodução. **Salvar código** baixa o texto do editor como arquivo da linguagem selecionada. Use **Entrada e saída esperada** para fornecer dados lidos pelo programa e comparar sua saída com um caso de teste.
 
 ## Abrir
 
@@ -17,4 +17,4 @@ Após editar o site, execute `node build-offline.mjs` para atualizar a versão a
 
 As dimensões aceitam expressões constantes. Em C, use um literal ou um `#define` com inteiro decimal. Ponteiros, alocação dinâmica, ponto flutuante e bibliotecas gerais estão fora do recorte. Para simular C, defina `int main(void)` ou `int main()`. A execução didática avalia os operandos e os argumentos da esquerda para a direita quando C deixa a ordem em aberto. Use instruções separadas quando a ordem afetar o resultado.
 
-O simulador sinaliza índices fora da faixa, divisão inteira por zero, valores indefinidos e resultados aritméticos fora da faixa de inteiros representada. Cada estrutura pode ter até 1.024 células. A simulação tem um limite de 12.000 passos. A comparação de saída ignora uma quebra de linha final.
+O simulador sinaliza índices fora da faixa, divisão inteira por zero, valores indefinidos e resultados aritméticos fora da faixa de inteiros representada. Cada estrutura pode ter até 1.024 células. A simulação tem um limite de 12.000 registros. A comparação de saída ignora uma quebra de linha final.

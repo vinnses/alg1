@@ -7,8 +7,8 @@ import {join} from "node:path";
 import test from "node:test";
 import vm from "node:vm";
 
-const sources = ["../dist/syntax.js", "../dist/runtime.js", "../dist/defaults.js", "./fixtures.js"].map(path => readFileSync(new URL(path, import.meta.url), "utf8"));
-const {engine, defaultPrograms, examples} = vm.runInNewContext(sources.join("\n") + "\n({engine: createAlgRuntime(createAlgSyntax()), defaultPrograms, examples})", {TextEncoder});
+const sources = ["../dist/syntax.js", "../dist/runtime.js", "../dist/defaults.js", "../dist/playback.js", "./fixtures.js"].map(path => readFileSync(new URL(path, import.meta.url), "utf8"));
+const {engine, defaultPrograms, examples, buildPlaybackSteps} = vm.runInNewContext(sources.join("\n") + "\n({engine: createAlgRuntime(createAlgSyntax()), defaultPrograms, examples, buildPlaybackSteps})", {TextEncoder});
 const output = result => result.events.map(event => event.output ?? "").join("");
 const run = (source, language, input = "") => engine.run({source, language, input});
 
@@ -121,4 +121,55 @@ test("default programs traverse all matrix cells and trace the index variables",
     assert.equal(bindings.find(change => change.binding.storage === column).binding.name, "coluna");
     assert.equal(output(result), "1 2 3 4 \n5 6 7 8 \n9 10 11 12 \n");
   }
+});
+
+test("playback combines loop checks and display output with one visit per matrix cell", () => {
+  for (const [language, source] of Object.entries(defaultPrograms)) {
+    const {events} = run(source, language);
+    const steps = buildPlaybackSteps(events);
+    assert.equal(steps.length, 15);
+    assert.equal(steps[0].from, 0);
+    assert.equal(steps.at(-1).end, events.length - 1);
+    assert.ok(steps.slice(1).every((step, index) => step.from === steps[index].end + 1));
+    const visits = steps.filter(step => step.targets.length);
+    assert.deepEqual(Array.from(visits, step => step.target.offset), Array.from({length: 12}, (_, index) => index));
+    assert.ok(visits[0].details.some(message => message.includes("coluna")));
+    assert.ok(visits[0].end > visits[0].from);
+  }
+});
+
+test("a calculation marks its operands and destination and maintains focus inside a callee", () => {
+  const {events} = run(`int soma(int x, int y) { return x + y; }
+int main(void) {
+  int a[3] = {4, 7, 0};
+  a[2] = a[0] + a[1];
+  if (a[2] > 10) a[2] = soma(a[0], a[1]);
+  printf("pronto");
+}`, "c");
+  const steps = buildPlaybackSteps(events);
+  const assignment = steps.find(step => step.targets.length === 3);
+  assert.deepEqual(Array.from(assignment.targets, event => [event.kind, event.target.offset]), [
+    ["read", 0], ["read", 1], ["write", 2]
+  ]);
+  assert.match(assignment.message, /4 \+ 7 → 11/);
+  const comparison = steps.find(step => step.kind === "branch");
+  assert.match(comparison.message, /11 > 10 → verdadeiro/);
+  assert.equal(comparison.target.offset, 2);
+  const call = steps.find(step => step.kind === "call");
+  const calculation = steps.find((step, index) => index > steps.indexOf(call) && step.kind === "compute");
+  assert.ok(calculation);
+  assert.deepEqual(Array.from(calculation.focus, event => event.target.offset), [0, 1]);
+  assert.ok(steps.every(step => step.kind !== "output"));
+  assert.equal(steps.at(-1).kind, "finish");
+});
+
+test("playback keeps the final diagnostic and the last valid location", () => {
+  const {events} = run("int main(void) { int v[2]={3,9}; int n=v[1]; n=v[2]; }", "c");
+  const steps = buildPlaybackSteps(events);
+  const terminal = steps.at(-1);
+  assert.equal(terminal.kind, "diagnostic");
+  assert.equal(terminal.category, "bounds");
+  assert.equal(terminal.target.indices[0], 2);
+  assert.equal(terminal.focus.at(-1).target.offset, 1);
+  assert.equal(terminal.end, events.length - 1);
 });

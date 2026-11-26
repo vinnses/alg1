@@ -18,6 +18,8 @@ function createAlgRuntime(syntax) {
     let allocated = 0;
     let calls = 0;
     let evaluationDepth = 0;
+    let activity = null;
+    let activitySequence = 0;
     let lastAt = {line: 1, col: 1};
 
     const fail = (category, at, message) => { throw syntax.problem(category, at, message); };
@@ -27,10 +29,10 @@ function createAlgRuntime(syntax) {
 
     function emit(kind, at, message, options = {}) {
       if (events.length >= EVENT_LIMIT && kind !== "diagnostic") {
-        fail("limit", at, "A execução atingiu o limite de " + EVENT_LIMIT.toLocaleString("pt-BR") + " passos.");
+        fail("limit", at, "A execução atingiu o limite de " + EVENT_LIMIT.toLocaleString("pt-BR") + " registros.");
       }
       lastAt = at ?? lastAt;
-      const event = {kind, at, message, frame, ...options};
+      const event = {kind, at, message, frame, activity, ...options};
       events.push(event);
       onEvent?.(event);
     }
@@ -64,10 +66,16 @@ function createAlgRuntime(syntax) {
       }
       a = integer(a, at);
       b = integer(b, at);
-      if (op === "+" || op === "-" || op === "*") return integer(op === "+" ? a + b : op === "-" ? a - b : a * b, at);
-      if (!b) runtime(at, "Divisão por zero.");
-      if (a === -2147483648 && b === -1) runtime(at, "O quociente está fora da faixa dos inteiros de 32 bits.");
-      return integer(op === "%" || op === "mod" ? a % b : Math.trunc(a / b), at);
+      let result;
+      if (op === "+" || op === "-" || op === "*") {
+        result = integer(op === "+" ? a + b : op === "-" ? a - b : a * b, at);
+      } else {
+        if (!b) runtime(at, "Divisão por zero.");
+        if (a === -2147483648 && b === -1) runtime(at, "O quociente está fora da faixa dos inteiros de 32 bits.");
+        result = integer(op === "%" || op === "mod" ? a % b : Math.trunc(a / b), at);
+      }
+      if (activity) emit("compute", at, format(a) + " " + op + " " + format(b) + " → " + format(result) + ".");
+      return result;
     }
 
     function find(name) {
@@ -429,7 +437,7 @@ function createAlgRuntime(syntax) {
       });
       const parent = frame;
       frame = ++serial;
-      emit("call", at, "Entrou em " + routine.label + ".");
+      emit("call", at, "Entrou em " + routine.label + ".", {internal: entryPoint});
       const local = {symbols: new Map(), bindings: [], base: true};
       scopes.push(local);
       let bodyResult;
@@ -467,7 +475,7 @@ function createAlgRuntime(syntax) {
       if (!entryPoint) frame = parent;
       calls--;
       emit("return", at, "Retornou de " + routine.label + (bodyResult === undefined ? "." : " → " + format(bodyResult) + "."), {
-        changes: entryPoint ? [] : local.bindings.map(id => ({op: "remove", id}))
+        internal: entryPoint, changes: entryPoint ? [] : local.bindings.map(id => ({op: "remove", id}))
       });
       return bodyResult;
     }
@@ -479,6 +487,17 @@ function createAlgRuntime(syntax) {
     }
 
     function statement(node, outermost = false) {
+      const parent = activity;
+      const loop = ["while", "repeat", "cFor", "pasFor"].includes(node.kind);
+      activity = {id: ++activitySequence, at: node.at, loop};
+      try {
+        return performStatement(node, outermost);
+      } finally {
+        activity = parent;
+      }
+    }
+
+    function performStatement(node, outermost) {
       switch (node.kind) {
         case "block": {
           const body = () => {
@@ -526,12 +545,12 @@ function createAlgRuntime(syntax) {
           return;
         case "cFor":
           return scopedStatement(() => {
-            if (node.init) statement(node.init);
+            if (node.init) performStatement(node.init);
             while (branch(node.test, node.at)) {
               const signal = statement(node.body);
               if (signal?.kind === "return") return signal;
               if (signal?.kind === "break") break;
-              if (node.step) statement(node.step);
+              if (node.step) performStatement(node.step);
             }
           }, node.at);
         case "pasFor": {

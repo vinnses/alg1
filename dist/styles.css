@@ -157,6 +157,9 @@ input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .event-kind { color: var(--accent); font: 650 .79rem var(--mono); min-width: max-content; }
 .event-detail.fault .event-kind { color: var(--error); }
 .event-detail p { overflow-wrap: anywhere; }
+.step-details { color: var(--muted); font-size: .82rem; padding: 0 0 .2rem; }
+.step-details summary { width: fit-content; font-weight: 620; }
+.step-details ul { display: grid; gap: .2rem; margin: .45rem 0 0; padding-left: 1.3rem; }
 
 dialog { max-width: min(35rem, 95vw); padding: 0; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: .85rem; box-shadow: 0 1.5rem 4rem #0008; }
 dialog::backdrop { background: #070a13c9; }

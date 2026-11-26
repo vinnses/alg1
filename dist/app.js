@@ -4,7 +4,7 @@ const canLoadWorkerFile = Boolean(document.currentScript?.src) && location.proto
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(element => [element.id, element]));
 const eventLabels = {
   start: "Início", finish: "Fim", declare: "Declaração", read: "Leitura", write: "Atribuição",
-  compare: "Comparação", branch: "Controle", call: "Chamada", return: "Retorno",
+  compare: "Comparação", compute: "Cálculo", branch: "Controle", call: "Chamada", return: "Retorno",
   scope: "Escopo", input: "Entrada", output: "Saída", statement: "Instrução"
 };
 const diagnostics = {
@@ -16,6 +16,7 @@ const cKeywords = new Set("int void const if else for while break continue retur
 const pasKeywords = new Set("program const type var integer longint boolean array of begin end if then else for to downto do while repeat until break continue exit function procedure and or not div mod true false".split(" "));
 
 let events = [];
+let steps = [];
 let checkpoints = new Map();
 let position = -1;
 let executionStatus = "idle";
@@ -160,7 +161,8 @@ function applyEvent(state, event) {
     }
   }
   if (event.target && !event.target.invalid) {
-    state.traversal.set(event.target.storage, {target: event.target, frame: event.frame});
+    state.traversal.delete(event.target.storage);
+    state.traversal.set(event.target.storage, {target: event.target, frame: event.frame, kind: event.kind});
   }
   state.output += event.output ?? "";
 }
@@ -201,10 +203,9 @@ function renderStructureOptions(structures, event, manual) {
   return chosen;
 }
 
-function matrixAxes(item, state, event) {
+function matrixAxes(item, state, step, current) {
   const bounds = item.type.bounds;
   if (bounds.length !== 2) return [];
-  const current = event?.target?.storage === item.storage ? event.target : null;
   const previous = state.traversal.get(item.storage);
   const tracked = current ?? previous?.target;
   if (!tracked) return [];
@@ -214,7 +215,7 @@ function matrixAxes(item, state, event) {
     bounds[1].lo + tracked.offset % width
   ];
   return bounds.map(({lo, hi}, axis) => {
-    const source = !current && previous.frame === event?.frame && tracked.indexSources?.[axis];
+    const source = !current && previous.frame === step?.frame && tracked.indexSources?.[axis];
     const index = source ? state.stores.get(source) : indices[axis];
     return Number.isInteger(index) && index >= lo && index <= hi ? index - lo : -1;
   });
@@ -242,7 +243,7 @@ function markMatrixAxes(matrix, row, column, width) {
   }
 }
 
-function renderMatrix(item, state, event) {
+function renderMatrix(item, state, step) {
   ui["matrix-empty"].hidden = Boolean(item);
   ui["matrix-wrap"].hidden = !item;
   if (!item) {
@@ -257,12 +258,13 @@ function renderMatrix(item, state, event) {
   const height = matrix ? bounds[0].hi - bounds[0].lo + 1 : 1;
   const title = item.label + " · " + (matrix ? height + " × " + width : width + (width === 1 ? " célula" : " células"));
   const tableName = title + (matrix ? ", matriz" : ", vetor");
-  const target = event?.target?.storage === item.storage ? event.target : null;
-  const operation = target && event.kind === "diagnostic" ? "error" : target && event.kind === "write" ? "write" : "read";
-  const invalid = target?.invalid;
+  const accesses = step?.targets.filter(event => event.target.storage === item.storage) ?? [];
+  const latest = accesses.at(-1);
+  const lastAccess = state.traversal.get(item.storage);
+  const invalid = latest?.target.invalid;
   ui["matrix-caption"].textContent = title;
   ui["matrix-note"].hidden = !invalid;
-  if (invalid) ui["matrix-note"].textContent = "Tentativa de acesso ao índice " + target.indices.join(", ") + ".";
+  if (invalid) ui["matrix-note"].textContent = "Tentativa de acesso ao índice " + latest.target.indices.join(", ") + ".";
   const key = item.storage + "|" + tableName + "|" + bounds.map(bound => bound.lo + ":" + bound.hi).join(";");
   if (highlightedMatrix?.key !== key) {
     const table = node("table", "matrix");
@@ -295,7 +297,7 @@ function renderMatrix(item, state, event) {
       row: -1, column: -1, rowCells: [], columnCells: [], axisHeaders: []
     };
   }
-  const [rowAxis = -1, columnAxis = -1] = matrixAxes(item, state, event);
+  const [rowAxis = -1, columnAxis = -1] = matrixAxes(item, state, step, latest?.target);
   markMatrixAxes(highlightedMatrix, rowAxis, columnAxis, width);
   const {cells, leftHeaders, topHeaders, active} = highlightedMatrix;
   for (const element of active) {
@@ -311,24 +313,40 @@ function renderMatrix(item, state, event) {
     });
     highlightedMatrix.values = values;
   }
-  if (target?.offset !== undefined && cells[target.offset]) {
-    const cell = cells[target.offset];
+  const focus = step?.focus.filter(event => event.target.storage === item.storage) ?? [];
+  const marked = new Map();
+  for (const access of focus.length ? focus : lastAccess ? [lastAccess] : []) {
+    const offset = access.target.offset;
+    if (offset === undefined) continue;
+    const operation = access.kind === "diagnostic" ? "error" : access.kind === "write" ? "write" : "read";
+    if (!marked.has(offset) || operation !== "read") marked.set(offset, operation);
+  }
+  for (const [offset, operation] of marked) {
+    const cell = cells[offset];
+    if (!cell) continue;
     cell.classList.add("is-" + operation);
-    cell.setAttribute("aria-label", textValue(values[target.offset]) + ", " + ({read: "leitura", write: "escrita", error: "falha"})[operation]);
+    cell.setAttribute("aria-label", textValue(values[offset]) + ", " + ({read: "leitura", write: "escrita", error: "falha"})[operation]);
     active.push(cell);
+  }
+
+  const focused = cells[latest?.target.offset];
+  if (focused) {
     const viewport = ui.matrix;
-    const left = cell.offsetLeft;
-    const right = left + cell.offsetWidth;
-    if (left < viewport.scrollLeft || right > viewport.scrollLeft + viewport.clientWidth) {
+    const left = focused.offsetLeft;
+    if (left < viewport.scrollLeft || left + focused.offsetWidth > viewport.scrollLeft + viewport.clientWidth) {
       viewport.scrollLeft = left - viewport.clientWidth / 2;
     }
   }
   if (invalid) {
-    const row = target.indices[0] - bounds[0].lo;
-    const column = target.indices.at(-1) - bounds.at(-1).lo;
-    if (target.indices.length === bounds.length && topHeaders[column]) active.push(topHeaders[column]);
-    if (matrix && leftHeaders[row]) active.push(leftHeaders[row]);
-    for (const element of active) element.classList.add("header-error");
+    const indices = latest.target.indices;
+    const row = indices[0] - bounds[0].lo;
+    const column = indices.at(-1) - bounds.at(-1).lo;
+    const headers = [
+      indices.length === bounds.length ? topHeaders[column] : null,
+      matrix ? leftHeaders[row] : null
+    ].filter(Boolean);
+    for (const element of headers) element.classList.add("header-error");
+    active.push(...headers);
   }
 }
 
@@ -350,10 +368,15 @@ function normalizedOutput(value) {
 }
 
 function renderState(event, manual) {
-  const state = stateAt(position);
+  const state = stateAt(event?.end ?? -1);
   const bindings = visibleBindings(state, event);
   const arrays = new Map();
   for (const item of bindings) if (item.type.kind === "array") arrays.set(item.storage, item);
+  const recentStorage = [...state.traversal.keys()].at(-1);
+  if (recentStorage && !arrays.has(recentStorage)) {
+    const suspended = [...state.bindings.values()].find(item => item.storage === recentStorage && item.type.kind === "array");
+    if (suspended) arrays.set(suspended.storage, suspended);
+  }
   const selected = renderStructureOptions([...arrays.values()], event, manual);
   renderMatrix(selected, state, event);
 
@@ -369,7 +392,7 @@ function renderState(event, manual) {
   ui["output-empty"].hidden = Boolean(state.output);
   ui.output.hidden = !state.output;
   setText("output", state.output);
-  const compare = ui["compare-output"].checked && executionStatus === "complete" && position === events.length - 1;
+  const compare = ui["compare-output"].checked && executionStatus === "complete" && position === steps.length - 1;
   ui.comparison.hidden = !compare;
   if (compare) {
     const expected = normalizedOutput(ui.expected.value);
@@ -385,7 +408,7 @@ function renderControls() {
   const fault = Boolean(diagnostics[executionStatus]);
   ui.status.dataset.tone = busy ? "running" : completed ? "success" : fault ? "error" : "idle";
   setText("status", busy ? "Executando" : completed ? "Concluído" : fault ? diagnostics[executionStatus] : executionStatus === "changed" ? "Código ou entrada alterados" : "Pronto");
-  ui["jump-error"].hidden = !fault || position === events.length - 1;
+  ui["jump-error"].hidden = !fault || position === steps.length - 1;
   ui.run.hidden = busy;
   ui.cancel.hidden = !busy;
   ui.language.disabled = busy;
@@ -393,18 +416,18 @@ function renderControls() {
   ui.source.readOnly = busy;
   ui.input.readOnly = busy;
   ui.previous.disabled = busy || position < 1;
-  ui.next.disabled = busy || position >= events.length - 1;
-  ui.play.disabled = busy || events.length < 2;
-  ui["timeline-range"].disabled = busy || events.length < 2;
-  ui["timeline-range"].max = Math.max(0, events.length - 1);
+  ui.next.disabled = busy || position >= steps.length - 1;
+  ui.play.disabled = busy || steps.length < 2;
+  ui["timeline-range"].disabled = busy || steps.length < 2;
+  ui["timeline-range"].max = Math.max(0, steps.length - 1);
   ui["timeline-range"].value = Math.max(0, position);
-  setText("step-count", Math.max(0, position + 1) + " / " + events.length);
+  setText("step-count", Math.max(0, position + 1) + " / " + steps.length);
   ui.play.classList.toggle("is-playing", playback !== null);
   setText("play-label", playback === null ? "Reproduzir" : "Pausar");
 }
 
 function render(manual = false) {
-  const event = events[position];
+  const event = steps[position];
   const fault = event?.kind === "diagnostic";
   markLine(event?.at, fault);
   renderState(event, manual);
@@ -414,6 +437,14 @@ function render(manual = false) {
   const location = fault && event.at ? "Linha " + event.at.line + ", coluna " + event.at.col + ". " : "";
   setText("event-message", location + detail);
   ui["event-detail"].classList.toggle("fault", fault);
+  const details = event?.details ?? [];
+  const showDetails = details.length > 1 && details.join(" ") !== event?.message;
+  ui["step-details"].hidden = !showDetails;
+  ui["step-operations"].replaceChildren();
+  if (showDetails) {
+    const concise = details.length > 20 ? [...details.slice(0, 8), "… " + (details.length - 20) + " operações intermediárias …", ...details.slice(-12)] : details;
+    ui["step-operations"].replaceChildren(...concise.map(message => node("li", null, message)));
+  }
 }
 
 function stopPlayback() {
@@ -422,15 +453,15 @@ function stopPlayback() {
 }
 
 function seek(next) {
-  position = Math.max(0, Math.min(events.length - 1, next));
+  position = Math.max(0, Math.min(steps.length - 1, next));
   render();
 }
 
 function startPlayback() {
-  if (events.length < 2) return;
-  if (position === events.length - 1) seek(0);
+  if (steps.length < 2) return;
+  if (position === steps.length - 1) seek(0);
   playback = window.setInterval(() => {
-    if (position + 1 >= events.length - 1) stopPlayback();
+    if (position + 1 >= steps.length - 1) stopPlayback();
     seek(position + 1);
   }, 620 / Number(ui.speed.value));
   renderControls();
@@ -450,6 +481,7 @@ function clearRun(status = "idle") {
   closeWorker();
   executionStatus = status;
   events = [];
+  steps = [];
   position = -1;
   selectedStorage = null;
   checkpoints = new Map();
@@ -459,8 +491,9 @@ function finishRun(status, preview) {
   closeWorker();
   executionStatus = status;
   indexHistory();
-  const active = preview && status === "complete" ? events.findIndex(event => event.kind === "read") : -1;
-  position = status === "complete" ? Math.max(0, active) : events.length - 1;
+  steps = buildPlaybackSteps(events);
+  const active = preview && status === "complete" ? steps.findIndex(step => step.targets.length) : -1;
+  position = status === "complete" ? Math.max(0, active) : steps.length - 1;
   render();
 }
 
@@ -643,7 +676,7 @@ ui.speed.addEventListener("change", () => {
 });
 ui["jump-error"].addEventListener("click", () => {
   stopPlayback();
-  seek(events.length - 1);
+  seek(steps.length - 1);
 });
 ui.coverage.addEventListener("click", () => ui.guide.showModal());
 document.addEventListener("keydown", event => {

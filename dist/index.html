@@ -10,6 +10,7 @@
   <script defer src="syntax.js"></script>
   <script defer src="runtime.js"></script>
   <script defer src="defaults.js"></script>
+  <script defer src="playback.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -122,6 +123,10 @@
         <div class="event-detail" id="event-detail">
           <span class="event-kind" id="event-kind">Evento</span><p id="event-message">Execute o código para explorar os passos.</p>
         </div>
+        <details id="step-details" class="step-details" hidden>
+          <summary>Operações deste passo</summary>
+          <ul id="step-operations"></ul>
+        </details>
       </article>
     </section>
 
@@ -136,7 +141,7 @@
       <h3>Pascal</h3>
       <p>Perfil didático ObjFPC, com checagem de índices e inteiros de 32 bits. Aceita <code>Integer</code>, <code>LongInt</code>, <code>Boolean</code>, <code>array</code> com limites declarados, funções e procedimentos com parâmetros por valor ou <code>var</code>, laços e <code>read</code>, <code>readln</code>, <code>write</code> e <code>writeln</code>.</p>
       <h3>Limites da sessão</h3>
-      <p>Até 1.024 células por estrutura e 12.000 passos por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O realce de linhas e colunas acompanha os índices observados na matriz. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
+      <p>Até 1.024 células por estrutura e 12.000 registros por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O realce de linhas e colunas acompanha os índices observados na matriz. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
       <p id="offline-link"><a class="button" href="laboratorio-offline.html" download>Baixar HTML para abrir offline</a></p>
     </div>
   </dialog>
