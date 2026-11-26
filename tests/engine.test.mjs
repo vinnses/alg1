@@ -7,8 +7,8 @@ import {join} from "node:path";
 import test from "node:test";
 import vm from "node:vm";
 
-const sources = ["syntax", "runtime", "examples"].map(name => readFileSync(new URL("../dist/" + name + ".js", import.meta.url), "utf8"));
-const {engine, examples} = vm.runInNewContext(sources.join("\n") + "\n({engine: createAlgRuntime(createAlgSyntax()), examples})", {TextEncoder});
+const sources = ["../dist/syntax.js", "../dist/runtime.js", "../dist/defaults.js", "./fixtures.js"].map(path => readFileSync(new URL(path, import.meta.url), "utf8"));
+const {engine, defaultPrograms, examples} = vm.runInNewContext(sources.join("\n") + "\n({engine: createAlgRuntime(createAlgSyntax()), defaultPrograms, examples})", {TextEncoder});
 const output = result => result.events.map(event => event.output ?? "").join("");
 const run = (source, language, input = "") => engine.run({source, language, input});
 
@@ -106,4 +106,19 @@ test("returns scanf conversion results and honors Pascal readln line boundaries"
   const p = run("var x, y: Integer; begin readln(x); read(y); write(x, ' ', y) end.", "pascal", "4 5\n6");
   assert.equal(p.status, "complete");
   assert.equal(output(p), "4 6");
+});
+
+test("default programs traverse all matrix cells and trace the index variables", () => {
+  for (const [language, source] of Object.entries(defaultPrograms)) {
+    const result = run(source, language);
+    assert.equal(result.status, "complete", result.events.at(-1).message);
+    const reads = result.events.filter(event => event.kind === "read");
+    assert.deepEqual(Array.from(reads, event => event.target.offset), Array.from({length: 12}, (_, index) => index));
+    const [row, column] = reads[0].target.indexSources;
+    assert.notEqual(row, column);
+    const bindings = result.events.flatMap(event => event.changes ?? []).filter(change => change.op === "bind");
+    assert.equal(bindings.find(change => change.binding.storage === row).binding.name, "linha");
+    assert.equal(bindings.find(change => change.binding.storage === column).binding.name, "coluna");
+    assert.equal(output(result), "1 2 3 4 \n5 6 7 8 \n9 10 11 12 \n");
+  }
 });

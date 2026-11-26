@@ -47,17 +47,16 @@ a { color: var(--accent); }
 .brand { display: inline-flex; gap: .7rem; align-items: center; flex: 1; font-weight: 720; white-space: nowrap; }
 .brand-secondary { color: var(--muted); font-weight: 500; }
 .brand-icon { display: grid; place-items: center; width: 2.15rem; aspect-ratio: 1; color: #171225; background: var(--accent-button); border-radius: .56rem; font: 700 .98rem var(--mono); letter-spacing: -.09em; }
-.navigation { display: flex; align-items: center; align-self: stretch; gap: .2rem; }
-.nav-button { color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; padding: .65rem .95rem; border-radius: .2rem .2rem 0 0; font-weight: 640; font-size: .9rem; }
-.nav-button:hover { color: var(--text); }
-.nav-button[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
 main.shell { padding: 2rem 0 2.5rem; }
 .intro { display: flex; gap: 1.3rem; justify-content: space-between; align-items: end; margin-bottom: 1.35rem; }
 h1 { font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.12; letter-spacing: -.047em; font-weight: 730; }
 .intro p { margin-top: .55rem; color: var(--muted); }
+.file-tools { display: grid; justify-items: end; min-width: 0; align-self: end; }
+.file-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.intro .file-status { margin-top: .35rem; font-size: .8rem; text-align: right; overflow-wrap: anywhere; }
+.intro .file-status.error { color: var(--error); }
 .form-field { display: grid; gap: .4rem; align-content: start; }
-.form-field > span, .form-field > label, .example-picker > label { color: var(--muted); font-size: .875rem; font-weight: 580; }
-.example-picker { min-width: 14rem; }
+.form-field > span, .form-field > label { color: var(--muted); font-size: .875rem; font-weight: 580; }
 select { appearance: none; background: #202535 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23b5bfd6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right .58rem center / .9rem no-repeat; border: 1px solid var(--line); border-radius: .47rem; min-height: 2.35rem; color: var(--text); padding: .35rem 1.95rem .35rem .65rem; font-size: .88rem; }
 .button { min-height: 2.35rem; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .34rem .76rem; border: 1px solid var(--line); border-radius: .47rem; background: #222739; color: var(--text); font-size: .86rem; font-weight: 660; line-height: 1.15; white-space: nowrap; text-decoration: none; }
 .button:hover:not(:disabled) { background: #2b334a; border-color: #4b5574; }
@@ -105,8 +104,8 @@ h2 { display: flex; align-items: center; gap: .52rem; font-size: 1rem; font-weig
 .io-panel summary { padding: .67rem .9rem; color: var(--muted); font-size: .88rem; font-weight: 650; }
 .io-panel summary:hover { color: var(--text); }
 .io-fields { display: grid; gap: .65rem; padding: 0 .9rem .85rem; }
-.io-fields textarea, .prompt-fields textarea, .prompt-preview textarea { width: 100%; min-width: 0; resize: vertical; padding: .55rem .65rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: .48rem; }
-.io-fields textarea, .prompt-preview textarea { font: .86rem/1.55 var(--mono); }
+.io-fields textarea { width: 100%; min-width: 0; resize: vertical; padding: .55rem .65rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: .48rem; }
+.io-fields textarea { font: .86rem/1.55 var(--mono); }
 .check-label { display: inline-flex; align-items: center; gap: .35rem; }
 input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .right-column { display: grid; grid-template-rows: minmax(17.5rem, 1fr) 8.55rem; gap: .75rem; }
@@ -119,11 +118,14 @@ input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .matrix { border-spacing: .3rem; font: .79rem var(--mono); text-align: center; }
 .matrix th { min-width: 1.4rem; min-height: 1.4rem; color: var(--quiet); font-weight: 550; }
 .matrix td { min-width: clamp(2.05rem, 5.3vw, 3.65rem); height: 2.25rem; padding: .15rem .45rem; border-radius: .39rem; border: 1px solid #30394e; background: #222a40; color: #e6eafa; font-size: clamp(.82rem, 1.55vw, 1.08rem); font-weight: 650; }
+.matrix td.axis-row, .matrix td.axis-column { background: #2b334e; border-color: #424d71; }
+.matrix td.axis-row:where(.axis-column) { background: #383761; }
+.matrix th.axis-active { color: #e1d8ff; background: #342c54; border-radius: .32rem; }
 .matrix td.is-read { border-color: var(--read); color: #e8e0ff; background: #473777; box-shadow: 0 0 .9rem #b39dff2b; }
 .matrix td.is-write { border-color: var(--write); color: #ffe0ad; background: #564023; }
 .matrix td.is-error { border-color: var(--error); color: var(--error); background: #522a3d; }
 .matrix td.matrix-corner { min-width: 1.4rem; border-color: transparent; background: transparent; }
-.matrix .header-error { color: var(--error); }
+.matrix th.header-error { color: var(--error); }
 .matrix td.undefined { color: var(--quiet); }
 .matrix-note::before { content: "×"; display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; margin-right: .35rem; border: 1px dashed currentColor; border-radius: .3rem; }
 .matrix-note { max-width: 100%; margin-top: .35rem; color: var(--error); font-size: .85rem; }
@@ -165,13 +167,6 @@ input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .event-detail.fault .event-kind { color: var(--error); }
 .event-detail p { overflow-wrap: anywhere; }
 
-.prompts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.prompt-fields { display: grid; gap: .9rem; padding: 1rem; }
-.prompt-fields .button { justify-self: start; }
-.prompt-preview { display: flex; flex-direction: column; }
-.prompt-preview textarea { resize: none; align-self: stretch; flex: 1; width: calc(100% - 2rem); margin: 1rem; min-height: 18rem; }
-.field-hint, .muted { color: var(--muted); font-size: .875rem; }
-.prompt-preview p { padding: 0 1rem 1rem; }
 dialog { max-width: min(35rem, 95vw); padding: 0; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: .85rem; box-shadow: 0 1.5rem 4rem #0008; }
 dialog::backdrop { background: #070a13c9; }
 .guide-body { display: grid; gap: .72rem; padding: 1rem; color: var(--muted); }
@@ -185,9 +180,8 @@ dialog::backdrop { background: #070a13c9; }
 @media (max-width: 820px) {
   .shell { width: calc(100% - 1.5rem); }
   .topbar-inner { gap: .55rem; }
-  .nav-button { padding-inline: .55rem; }
   .brand-secondary { display: none; }
-  .workspace, .prompts-grid { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: 1fr; }
   .editor { min-height: 19rem; }
 }
 @media (max-width: 510px) {
@@ -195,12 +189,11 @@ dialog::backdrop { background: #070a13c9; }
   .topbar-inner { min-height: 3.65rem; gap: .2rem; flex-wrap: wrap; }
   .brand { gap: .35rem; }
   .brand-icon { width: 1.65rem; }
-  .brand > span + span { display: none; }
-  .navigation { flex: 0 1 auto; min-width: 0; }
-  .nav-button { padding-inline: .45rem; font-size: .81rem; white-space: nowrap; }
   .coverage-button { font-size: .76rem; padding-inline: .45rem; }
   .intro { align-items: stretch; flex-direction: column; gap: .75rem; }
   .intro p { font-size: .93rem; }
+  .file-tools { align-self: stretch; justify-items: start; }
+  .intro .file-status { text-align: left; }
   .timeline-controls { flex-wrap: wrap; }
   #timeline-range { order: 3; flex: 1 0 100%; }
   .step-count { margin-left: auto; }
@@ -219,10 +212,6 @@ dialog::backdrop { background: #070a13c9; }
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="brand"><span class="brand-icon" aria-hidden="true">[ ]</span><span>Laboratório <span class="brand-secondary">de Algoritmos</span></span></div>
-      <nav aria-label="Área de trabalho" class="navigation">
-        <button class="nav-button" id="simulator-tab" type="button" aria-controls="simulator" aria-current="page">Simulador</button>
-        <button class="nav-button" id="prompts-tab" type="button" aria-controls="prompts">Prompts de estudo</button>
-      </nav>
       <button class="button button-quiet coverage-button" id="coverage" type="button">Guia de uso</button>
     </div>
   </header>
@@ -233,9 +222,13 @@ dialog::backdrop { background: #070a13c9; }
           <h1 id="sim-title">Teste de mesa visual</h1>
           <p>Acompanhe seu código em C ou Pascal, uma instrução de cada vez.</p>
         </div>
-        <div class="form-field example-picker">
-          <label for="example">Exemplos</label>
-          <select id="example"></select>
+        <div class="file-tools">
+          <div class="file-actions">
+            <button class="button" id="open-file" type="button">Abrir arquivo</button>
+            <button class="button" id="save-file" type="button">Salvar código</button>
+            <input id="source-file" type="file" accept=".c,.pas,.pp,.p" hidden>
+          </div>
+          <p id="file-status" class="file-status" role="status" hidden></p>
         </div>
       </div>
       <div class="workspace">
@@ -328,50 +321,18 @@ dialog::backdrop { background: #070a13c9; }
       </article>
     </section>
 
-    <section id="prompts" hidden aria-labelledby="prompts-title">
-      <div class="intro">
-        <div>
-          <h1 id="prompts-title">Prompts de estudo</h1>
-          <p>Escreva sua tentativa e monte um prompt para examiná-la em outra ferramenta.</p>
-        </div>
-      </div>
-      <div class="prompts-grid">
-        <article class="card prompt-form">
-          <div class="card-heading"><h2>Sua tentativa</h2></div>
-          <div class="prompt-fields">
-            <label class="form-field"><span>Modo</span>
-              <select id="prompt-mode">
-                <option value="literal">Teste de mesa literal</option>
-                <option value="clarify">Reformular minha tentativa</option>
-                <option value="test">Testar uma tentativa pronta</option>
-              </select>
-            </label>
-            <p class="field-hint" id="prompt-hint"></p>
-            <label class="form-field"><span>Descrição ou código</span><textarea id="attempt" rows="8" maxlength="16000" placeholder="Escreva quais passos você decidiu seguir e em que ordem."></textarea></label>
-            <label class="form-field" id="prompt-input-field"><span id="prompt-data-label">Entrada pequena</span><textarea id="prompt-data" rows="3" maxlength="4000" placeholder="Por exemplo, um vetor com poucos elementos."></textarea></label>
-            <label class="form-field"><span>Enunciado ou objetivo <span class="muted">(opcional)</span></span><textarea id="prompt-context" rows="3" maxlength="4000" placeholder="Inclua o objetivo se ele ajudar a entender sua tentativa."></textarea></label>
-            <button id="use-code" type="button" class="button">Usar código do simulador</button>
-          </div>
-        </article>
-        <article class="card prompt-preview">
-          <div class="card-heading"><h2>Prompt para copiar</h2><button type="button" class="button button-primary" id="copy" disabled>Copiar</button></div>
-          <textarea id="generated-prompt" aria-label="Prompt gerado" readonly placeholder="Seu prompt aparece aqui quando você preencher os campos do modo escolhido."></textarea>
-          <p class="field-hint" id="copy-status" role="status">O texto é montado neste navegador.</p>
-        </article>
-      </div>
-    </section>
   </main>
 
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="card-heading"><h2 id="guide-title">Guia de uso</h2><form method="dialog"><button class="button" type="submit">Fechar</button></form></div>
     <div class="guide-body">
-      <p>Escolha C ou Pascal, edite o código e preencha a entrada quando o programa ler dados. Use <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para executar.</p>
+      <p>Abra um arquivo <code>.c</code>, <code>.pas</code>, <code>.pp</code> ou <code>.p</code> para selecionar a linguagem pela extensão. <strong>Salvar código</strong> baixa o texto do editor. Preencha a entrada quando o programa ler dados. Use <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para executar.</p>
       <h3>C</h3>
       <p><code>int main(void)</code>, inteiros de 32 bits, vetores e matrizes de tamanho constante, funções com parâmetros escalares ou arrays, <code>if</code>, <code>for</code>, <code>while</code>, <code>scanf("%d", &amp;x)</code> e <code>printf</code> com inteiros. O simulador verifica limites de arrays.</p>
       <h3>Pascal</h3>
       <p>Perfil didático ObjFPC, com checagem de índices e inteiros de 32 bits. Aceita <code>Integer</code>, <code>LongInt</code>, <code>Boolean</code>, <code>array</code> com limites declarados, funções e procedimentos com parâmetros por valor ou <code>var</code>, laços e <code>read</code>, <code>readln</code>, <code>write</code> e <code>writeln</code>.</p>
       <h3>Limites da sessão</h3>
-      <p>Até 1.024 células por estrutura e 12.000 passos por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
+      <p>Até 1.024 células por estrutura e 12.000 passos por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O realce de linhas e colunas acompanha os índices observados na matriz. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
     </div>
   </dialog>
 <script>
@@ -1070,24 +1031,27 @@ function createAlgRuntime(syntax) {
         unsupported(node.at, "Informe um índice por dimensão em " + symbol.label + ".");
       }
       const indices = [];
+      const indexSources = [];
       let offset = 0;
       for (let index = 0; index < node.indices.length; index++) {
         const expr = node.indices[index];
         const value = integer(evaluate(expr), expr.at);
         indices.push(value);
+        const source = expr.kind === "ref" && !expr.indices.length ? find(expr.name) : null;
+        indexSources.push(source?.kind === "variable" && source.offset === null ? source.storage.id : null);
         const {lo, hi} = type.bounds[index];
         if (value < lo || value > hi) {
-          const target = {binding: symbol.id, storage: storage.id, indices, invalid: true};
+          const target = {binding: symbol.id, storage: storage.id, indices, indexSources, invalid: true};
           throw Object.assign(syntax.problem("bounds", node.at, symbol.label + "[" + indices.join(", ") + "] acessa o índice " + value + " fora de " + lo + "…" + hi + "."), {target});
         }
         offset = offset * (hi - lo + 1) + (value - lo);
       }
-      return {...params, offset, type: type.item, indices, label: symbol.label + "[" + indices.join(", ") + "]"};
+      return {...params, offset, type: type.item, indices, indexSources, label: symbol.label + "[" + indices.join(", ") + "]"};
     }
 
     function location(ref) {
       if (ref.offset === null) return null;
-      return {binding: ref.symbol.id, storage: ref.storage.id, offset: ref.offset, indices: ref.indices};
+      return {binding: ref.symbol.id, storage: ref.storage.id, offset: ref.offset, indices: ref.indices, indexSources: ref.indexSources};
     }
 
     function read(ref, at) {
@@ -1526,231 +1490,42 @@ function createAlgRuntime(syntax) {
 <script>
 "use strict";
 
-const referenceMatrix = `0 1 0 1 1 1
-0 1 1 1 1 0
-0 1 1 1 0 1
-1 1 1 1 0 1
-0 0 1 0 1 0
-0 1 0 1 0 1`;
-
-const examples = {
-  matrix: {
-    label: "Soma de uma matriz",
-    expected: "Soma: 27\n",
-    c: `#include <stdio.h>
+const defaultPrograms = {
+  c: `#include <stdio.h>
 
 int main(void) {
-    int matriz[4][4] = {
-        {3, 1, 0, 2},
-        {4, 2, 1, 0},
-        {0, 5, 3, 1},
-        {2, 0, 1, 2}
+    int matriz[3][4] = {
+        {1,  2,  3,  4},
+        {5,  6,  7,  8},
+        {9, 10, 11, 12}
     };
-    int soma = 0;
 
-    for (int linha = 0; linha < 4; linha++) {
+    for (int linha = 0; linha < 3; linha++) {
         for (int coluna = 0; coluna < 4; coluna++) {
-            soma += matriz[linha][coluna];
+            printf("%d ", matriz[linha][coluna]);
         }
-    }
-    printf("Soma: %d\\n", soma);
-    return 0;
-}`,
-    pascalInput: "3 1 0 2\n4 2 1 0\n0 5 3 1\n2 0 1 2",
-    pascal: `program SomaMatriz;
-{$mode objfpc}{$R+}
-
-var
-  matriz: array[1..4, 1..4] of Integer;
-  linha, coluna, soma: Integer;
-
-begin
-  for linha := 1 to 4 do
-    for coluna := 1 to 4 do
-      read(matriz[linha, coluna]);
-
-  soma := 0;
-  for linha := 1 to 4 do
-    for coluna := 1 to 4 do
-      soma := soma + matriz[linha, coluna];
-
-  writeln('Soma: ', soma);
-end.`
-  },
-  vector: {
-    label: "Maior valor de um vetor",
-    input: "3 1 9 2 7",
-    expected: "Maior: 9\n",
-    c: `#include <stdio.h>
-#define N 5
-
-int maior(int vetor[], int tamanho) {
-    int resposta = vetor[0];
-    for (int i = 1; i < tamanho; i++) {
-        if (vetor[i] > resposta) {
-            resposta = vetor[i];
-        }
-    }
-    return resposta;
-}
-
-int main(void) {
-    int vetor[N];
-    for (int i = 0; i < N; i++) {
-        scanf("%d", &vetor[i]);
-    }
-    printf("Maior: %d\\n", maior(vetor, N));
-    return 0;
-}`,
-    pascal: `program MaiorVetor;
-{$mode objfpc}{$R+}
-
-const N = 5;
-type TVetor = array[1..N] of Integer;
-var vetor: TVetor;
-    i: Integer;
-
-function Maior(var valores: TVetor): Integer;
-var
-  posicao, resposta: Integer;
-begin
-  resposta := valores[1];
-  for posicao := 2 to N do
-    if valores[posicao] > resposta then
-      resposta := valores[posicao];
-  Maior := resposta;
-end;
-
-begin
-  for i := 1 to N do
-    read(vetor[i]);
-  writeln('Maior: ', Maior(vetor));
-end.`
-  },
-  bounds: {
-    label: "Índice fora dos limites",
-    input: "5 8 3",
-    expected: "16\n",
-    c: `#include <stdio.h>
-
-int main(void) {
-    int vetor[3] = {5, 8, 3};
-    int soma = 0;
-    for (int i = 0; i <= 3; i++) {
-        soma += vetor[i];
-    }
-    printf("%d\\n", soma);
-    return 0;
-}`,
-    cInput: "",
-    pascal: `program LimiteDoVetor;
-{$mode objfpc}{$R+}
-
-var
-  vetor: array[1..3] of Integer;
-  i, soma: Integer;
-
-begin
-  for i := 1 to 3 do
-    read(vetor[i]);
-
-  soma := 0;
-  for i := 1 to 4 do
-    soma := soma + vetor[i];
-
-  writeln(soma);
-end.`
-  },
-  square: {
-    label: "Maior submatriz de uns",
-    input: referenceMatrix,
-    expected: "(2,2) (4,4)\n",
-    c: `#include <stdio.h>
-#define N 6
-
-int valida(int matriz[][N], int i, int j, int lado) {
-    for (int r = i; r < i + lado; r++) {
-        for (int c = j; c < j + lado; c++) {
-            if (matriz[r][c] == 0) return 0;
-        }
-    }
-    return 1;
-}
-
-int main(void) {
-    int matriz[N][N];
-    int melhor = 0, topo = 0, esquerda = 0;
-    for (int i = 0; i < N; i++) {
-        for (int j = 0; j < N; j++) {
-            scanf("%d", &matriz[i][j]);
-        }
-    }
-    for (int lado = 1; lado <= N; lado++) {
-        int encontrou = 0;
-        for (int i = 0; i <= N - lado; i++) {
-            for (int j = 0; j <= N - lado; j++) {
-                if (valida(matriz, i, j, lado) && lado > melhor) {
-                    melhor = lado;
-                    topo = i;
-                    esquerda = j;
-                    encontrou = 1;
-                }
-            }
-        }
-        if (!encontrou) break;
-    }
-    if (melhor > 0) {
-        printf("(%d,%d) (%d,%d)\\n", topo + 1, esquerda + 1,
-               topo + melhor, esquerda + melhor);
+        printf("\\n");
     }
     return 0;
 }`,
-    pascal: `program MaiorSubmatriz;
+  pascal: `program PercorreMatriz;
 {$mode objfpc}{$R+}
 
-const N = 6;
-type TMatriz = array[1..N, 1..N] of Integer;
 var
-  matriz: TMatriz;
-  i, j, lado, melhor, topo, esquerda: Integer;
-  encontrou: Boolean;
-
-function Valida(var dados: TMatriz; inicioI, inicioJ, tamanho: Integer): Boolean;
-var r, c: Integer;
-begin
-  for r := inicioI to inicioI + tamanho - 1 do
-    for c := inicioJ to inicioJ + tamanho - 1 do
-      if dados[r, c] = 0 then
-        exit(False);
-  Valida := True;
-end;
+  matriz: array[1..3, 1..4] of Integer;
+  linha, coluna: Integer;
 
 begin
-  for i := 1 to N do
-    for j := 1 to N do
-      read(matriz[i, j]);
-
-  melhor := 0;
-  for lado := 1 to N do
+  for linha := 1 to 3 do
   begin
-    encontrou := False;
-    for i := 1 to N - lado + 1 do
-      for j := 1 to N - lado + 1 do
-        if Valida(matriz, i, j, lado) and (lado > melhor) then
-        begin
-          melhor := lado;
-          topo := i;
-          esquerda := j;
-          encontrou := True;
-        end;
-    if not encontrou then
-      break;
+    for coluna := 1 to 4 do
+    begin
+      matriz[linha, coluna] := (linha - 1) * 4 + coluna;
+      write(matriz[linha, coluna], ' ');
+    end;
+    writeln;
   end;
-  if melhor > 0 then
-    writeln('(', topo, ',', esquerda, ') (',
-            topo + melhor - 1, ',', esquerda + melhor - 1, ')');
 end.`
-  }
 };
 </script>
 <script>
@@ -1784,8 +1559,8 @@ let activeFault = null;
 let selectedStorage = null;
 let highlightedMatrix = null;
 let mirror = [];
-let activeExample = "matrix";
-let lastExample = "matrix";
+let activeLanguage = "c";
+let fileRequest = 0;
 const drafts = new Map();
 
 function node(tag, className, content) {
@@ -1887,11 +1662,11 @@ function markLine(at, fault) {
 }
 
 function blankState() {
-  return {bindings: new Map(), stores: new Map(), output: ""};
+  return {bindings: new Map(), stores: new Map(), traversal: new Map(), output: ""};
 }
 
 function cloneState(state) {
-  return {bindings: new Map(state.bindings), stores: new Map(state.stores), output: state.output};
+  return {bindings: new Map(state.bindings), stores: new Map(state.stores), traversal: new Map(state.traversal), output: state.output};
 }
 
 function applyEvent(state, event) {
@@ -1903,6 +1678,7 @@ function applyEvent(state, event) {
       state.bindings.delete(change.id);
       if (binding && ![...state.bindings.values()].some(item => item.storage === binding.storage)) {
         state.stores.delete(binding.storage);
+        state.traversal.delete(binding.storage);
       }
     }
     if (change.op === "set") {
@@ -1913,6 +1689,9 @@ function applyEvent(state, event) {
         state.stores.set(change.id, values);
       }
     }
+  }
+  if (event.target && !event.target.invalid) {
+    state.traversal.set(event.target.storage, {target: event.target, frame: event.frame});
   }
   state.output += event.output ?? "";
 }
@@ -1953,7 +1732,48 @@ function renderStructureOptions(structures, event, manual) {
   return chosen;
 }
 
-function renderMatrix(item, values, event) {
+function matrixAxes(item, state, event) {
+  const bounds = item.type.bounds;
+  if (bounds.length !== 2) return [];
+  const current = event?.target?.storage === item.storage ? event.target : null;
+  const previous = state.traversal.get(item.storage);
+  const tracked = current ?? previous?.target;
+  if (!tracked) return [];
+  const width = bounds[1].hi - bounds[1].lo + 1;
+  const indices = tracked.indices ?? [
+    bounds[0].lo + Math.floor(tracked.offset / width),
+    bounds[1].lo + tracked.offset % width
+  ];
+  return bounds.map(({lo, hi}, axis) => {
+    const source = !current && previous.frame === event?.frame && tracked.indexSources?.[axis];
+    const index = source ? state.stores.get(source) : indices[axis];
+    return Number.isInteger(index) && index >= lo && index <= hi ? index - lo : -1;
+  });
+}
+
+function markMatrixAxes(matrix, row, column, width) {
+  if (row === matrix.row && column === matrix.column) return;
+  for (const cell of matrix.rowCells) cell.classList.remove("axis-row");
+  for (const cell of matrix.columnCells) cell.classList.remove("axis-column");
+  for (const header of matrix.axisHeaders) {
+    header.classList.remove("axis-active");
+    header.removeAttribute("aria-current");
+  }
+
+  matrix.row = row;
+  matrix.column = column;
+  matrix.rowCells = row >= 0 ? matrix.cells.slice(row * width, (row + 1) * width) : [];
+  matrix.columnCells = column >= 0 ? matrix.cells.filter((_, index) => index % width === column) : [];
+  matrix.axisHeaders = [matrix.leftHeaders[row], matrix.topHeaders[column]].filter(Boolean);
+  for (const cell of matrix.rowCells) cell.classList.add("axis-row");
+  for (const cell of matrix.columnCells) cell.classList.add("axis-column");
+  for (const header of matrix.axisHeaders) {
+    header.classList.add("axis-active");
+    header.setAttribute("aria-current", "true");
+  }
+}
+
+function renderMatrix(item, state, event) {
   ui["matrix-empty"].hidden = Boolean(item);
   ui["matrix-wrap"].hidden = !item;
   if (!item) {
@@ -1961,6 +1781,7 @@ function renderMatrix(item, values, event) {
     highlightedMatrix = null;
     return;
   }
+  const values = state.stores.get(item.storage);
   const {bounds} = item.type;
   const matrix = bounds.length === 2;
   const width = bounds.at(-1).hi - bounds.at(-1).lo + 1;
@@ -2000,8 +1821,13 @@ function renderMatrix(item, values, event) {
       for (let column = 0; column < width; column++) cells.push(tableRow.insertCell());
     }
     ui.matrix.replaceChildren(table);
-    highlightedMatrix = {key, cells, leftHeaders, topHeaders, values: null, active: []};
+    highlightedMatrix = {
+      key, cells, leftHeaders, topHeaders, values: null, active: [],
+      row: -1, column: -1, rowCells: [], columnCells: [], axisHeaders: []
+    };
   }
+  const [rowAxis = -1, columnAxis = -1] = matrixAxes(item, state, event);
+  markMatrixAxes(highlightedMatrix, rowAxis, columnAxis, width);
   const {cells, leftHeaders, topHeaders, active} = highlightedMatrix;
   for (const element of active) {
     element.classList.remove("is-read", "is-write", "is-error", "header-error");
@@ -2060,7 +1886,7 @@ function renderState(event, manual) {
   const arrays = new Map();
   for (const item of bindings) if (item.type.kind === "array") arrays.set(item.storage, item);
   const selected = renderStructureOptions([...arrays.values()], event, manual);
-  renderMatrix(selected, selected ? state.stores.get(selected.storage) : null, event);
+  renderMatrix(selected, state, event);
 
   const scalars = bindings.filter(item => item.type.kind === "scalar");
   ui["vars-empty"].hidden = scalars.length > 0;
@@ -2094,7 +1920,7 @@ function renderControls() {
   ui.run.hidden = busy;
   ui.cancel.hidden = !busy;
   ui.language.disabled = busy;
-  ui.example.disabled = busy;
+  ui["open-file"].disabled = busy;
   ui.source.readOnly = busy;
   ui.input.readOnly = busy;
   ui.previous.disabled = busy || position < 1;
@@ -2201,73 +2027,121 @@ function runCode(preview = false) {
 }
 
 function saveDraft() {
-  drafts.set(ui.language.value, {source: ui.source.value, input: ui.input.value, expected: ui.expected.value, compare: ui["compare-output"].checked, io: ui.io.open});
+  const draft = drafts.get(activeLanguage);
+  Object.assign(draft, {source: ui.source.value, input: ui.input.value, expected: ui.expected.value, compare: ui["compare-output"].checked, io: ui.io.open});
 }
 
-function updateExamples() {
-  const options = Object.entries(examples).map(([id, item]) => new Option(item.label, id));
-  if (drafts.has(ui.language.value)) options.push(new Option("Seu código", "custom"));
-  ui.example.replaceChildren(...options);
-  ui.example.value = activeExample;
+function showFileStatus(message, error = false) {
+  ui["file-status"].hidden = !message;
+  ui["file-status"].classList.toggle("error", error);
+  setText("file-status", message);
 }
 
-function changeExample(key) {
+function activateDraft(language) {
   clearRun();
-  const language = ui.language.value;
-  activeExample = key;
-  if (key === "custom") {
-    const data = drafts.get(language);
-    ui.source.value = data.source;
-    ui.input.value = data.input;
-    ui.expected.value = data.expected;
-    ui["compare-output"].checked = data.compare;
-    ui.io.open = data.io;
-  } else {
-    const data = examples[key];
-    lastExample = key;
-    ui.source.value = data[language];
-    ui.input.value = data[language + "Input"] ?? data.input ?? "";
-    ui.expected.value = data.expected ?? "";
-    ui["compare-output"].checked = false;
-    ui.io.open = Boolean(ui.input.value);
+  const fresh = !drafts.has(language);
+  if (fresh) {
+    drafts.set(language, {source: defaultPrograms[language], savedSource: defaultPrograms[language], name: "", input: "", expected: "", compare: false, io: false});
   }
-  ui.expected.hidden = !ui["compare-output"].checked;
+  const draft = drafts.get(language);
+  activeLanguage = language;
+  ui.language.value = language;
+  ui.source.value = draft.source;
+  ui.input.value = draft.input;
+  ui.expected.value = draft.expected;
+  ui["compare-output"].checked = draft.compare;
+  ui.expected.hidden = !draft.compare;
+  ui.io.open = draft.io;
   ui.source.scrollTop = 0;
   ui.source.scrollLeft = 0;
+  showFileStatus(draft.name);
   colorCode();
-  updateExamples();
   render();
-  if (key !== "custom") runCode(true);
+  if (fresh) runCode(true);
 }
 
 function onProgramChange(refreshCode) {
   clearRun("changed");
-  if (activeExample !== "custom") {
-    activeExample = "custom";
-    saveDraft();
-    updateExamples();
-  } else saveDraft();
+  saveDraft();
   if (refreshCode) colorCode();
   render();
 }
 
+async function openSourceFile(file) {
+  const request = ++fileRequest;
+  const extension = /\.(c|pas|pp|p)$/i.exec(file.name);
+  if (!extension) {
+    showFileStatus("Escolha um arquivo .c, .pas, .pp ou .p.", true);
+    return;
+  }
+  if (file.size > 160000) {
+    showFileStatus("O arquivo excede o limite de 40.000 caracteres.", true);
+    return;
+  }
+  let source;
+  try {
+    source = (await file.text()).replace(/\r\n?/g, "\n");
+  } catch {
+    if (request === fileRequest) showFileStatus("O navegador não conseguiu ler esse arquivo.", true);
+    return;
+  }
+  if (request !== fileRequest) return;
+  if (source.length > 40000 || source.includes("\0")) {
+    showFileStatus("Escolha um arquivo de texto com até 40.000 caracteres.", true);
+    return;
+  }
+  saveDraft();
+  const language = extension[1].toLowerCase() === "c" ? "c" : "pascal";
+  const draft = drafts.get(language);
+  if (draft && draft.source !== draft.savedSource && draft.source !== source) {
+    const label = language === "c" ? "C" : "Pascal";
+    if (!window.confirm("Substituir o código em " + label + " que tem alterações pendentes?")) return;
+  }
+  drafts.set(language, {source, savedSource: source, name: file.name, input: "", expected: "", compare: false, io: false});
+  activateDraft(language);
+  ui.source.focus();
+}
+
+function downloadSourceFile() {
+  saveDraft();
+  const draft = drafts.get(activeLanguage);
+  const filename = draft.name || (activeLanguage === "c" ? "matriz.c" : "matriz.pas");
+  const url = URL.createObjectURL(new Blob([draft.source], {type: "text/plain;charset=utf-8"}));
+  const link = node("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  draft.name = filename;
+  draft.savedSource = draft.source;
+  showFileStatus("Download iniciado: " + filename);
+}
+
 ui.run.addEventListener("click", () => runCode());
 ui.cancel.addEventListener("click", () => stopRun("cancelled", "Execução interrompida. Os passos já recebidos continuam disponíveis."));
-ui.example.addEventListener("change", () => changeExample(ui.example.value));
 ui.language.addEventListener("change", () => {
-  const key = activeExample === "custom" && !drafts.has(ui.language.value) ? lastExample : activeExample;
-  changeExample(key);
+  saveDraft();
+  activateDraft(ui.language.value);
 });
+ui["open-file"].addEventListener("click", () => ui["source-file"].click());
+ui["source-file"].addEventListener("change", () => {
+  const [file] = ui["source-file"].files;
+  ui["source-file"].value = "";
+  if (file) openSourceFile(file);
+});
+ui["save-file"].addEventListener("click", downloadSourceFile);
 ui.source.addEventListener("input", () => onProgramChange(true));
 ui.source.addEventListener("scroll", syncScroll);
 ui.input.addEventListener("input", () => onProgramChange(false));
 ui["compare-output"].addEventListener("change", () => {
   ui.expected.hidden = !ui["compare-output"].checked;
-  if (activeExample === "custom") saveDraft();
+  saveDraft();
   render();
 });
 ui.expected.addEventListener("input", () => {
-  if (activeExample === "custom") saveDraft();
+  saveDraft();
   render();
 });
 ui.structure.addEventListener("change", () => {
@@ -2304,88 +2178,13 @@ ui["jump-error"].addEventListener("click", () => {
 });
 ui.coverage.addEventListener("click", () => ui.guide.showModal());
 document.addEventListener("keydown", event => {
-  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !ui.simulator.hidden && !ui.guide.open && !worker) {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !ui.guide.open && !worker) {
     event.preventDefault();
     runCode();
   }
 });
 
-function showSection(showPrompts) {
-  ui.simulator.hidden = showPrompts;
-  ui.prompts.hidden = !showPrompts;
-  ui[showPrompts ? "prompts-tab" : "simulator-tab"].setAttribute("aria-current", "page");
-  ui[showPrompts ? "simulator-tab" : "prompts-tab"].removeAttribute("aria-current");
-  if (showPrompts) {
-    stopPlayback();
-    renderControls();
-  } else syncScroll();
-}
-
-const promptModes = {
-  literal: {
-    hint: "Siga as instruções com uma entrada pequena e peça esclarecimento na primeira lacuna.",
-    instructions: "Faça um teste de mesa com a entrada que forneci. Siga apenas as instruções explícitas da minha tentativa. Registre a ação, os índices e os valores a cada passo. Ao encontrar a primeira decisão em aberto, pare, mostre o estado atual e faça uma pergunta neutra sobre aquela instrução. Deixe todas as escolhas do algoritmo comigo.",
-    requiresInput: true
-  },
-  clarify: {
-    hint: "Peça uma reformulação fiel e uma pergunta neutra sobre o que estiver em aberto.",
-    instructions: "Reformule minha tentativa em poucas frases usando apenas o que eu escrevi. Identifique a primeira instrução cujo significado ficou em aberto e faça uma pergunta neutra sobre ela. Limite a resposta à reformulação e à pergunta. Deixe comigo a escolha dos passos, das estruturas e da estratégia."
-  },
-  test: {
-    hint: "Peça um caso de teste e faça uma previsão antes de observar o resultado.",
-    instructions: "Use minha tentativa e o objetivo para propor um único caso de teste pequeno. Apresente somente a entrada e peça que eu preveja a saída. Aguarde minha previsão. Depois, ajude-me a comparar a previsão com a execução literal da minha tentativa. Se houver divergência, mostre o primeiro ponto em que podemos observá-la e deixe comigo a investigação da causa e a revisão do algoritmo."
-  }
-};
-
-function updatePrompt() {
-  const mode = ui["prompt-mode"].value;
-  const data = promptModes[mode];
-  const attempt = ui.attempt.value.trim();
-  const input = ui["prompt-data"].value.trim();
-  const context = ui["prompt-context"].value.trim();
-  setText("prompt-hint", data.hint);
-  ui["prompt-input-field"].hidden = mode === "clarify";
-  setText("prompt-data-label", mode === "test" ? "Entrada que já testei (opcional)" : "Entrada pequena");
-  const ready = Boolean(attempt && (!data.requiresInput || input));
-  ui["generated-prompt"].value = ready ? [
-    data.instructions,
-    context ? "Meu objetivo\n" + context : "",
-    "Minha tentativa\n" + attempt,
-    input && mode !== "clarify" ? (mode === "test" ? "Entrada que já testei\n" : "Entrada para o teste de mesa\n") + input : ""
-  ].filter(Boolean).join("\n\n") : "";
-  ui.copy.disabled = !ready;
-  setText("copy-status", data.requiresInput && attempt && !input ? "Preencha uma entrada pequena para gerar o teste de mesa." : "O texto é montado neste navegador.");
-}
-
-for (const id of ["prompt-mode", "attempt", "prompt-data", "prompt-context"]) ui[id].addEventListener("input", updatePrompt);
-ui["simulator-tab"].addEventListener("click", () => showSection(false));
-ui["prompts-tab"].addEventListener("click", () => showSection(true));
-ui["use-code"].addEventListener("click", () => {
-  ui.attempt.value = ui.source.value;
-  updatePrompt();
-  ui.attempt.focus();
-});
-ui.copy.addEventListener("click", async () => {
-  const text = ui["generated-prompt"].value;
-  try {
-    await navigator.clipboard.writeText(text);
-    setText("copy-status", "Prompt copiado.");
-  } catch {
-    ui["generated-prompt"].select();
-    try {
-      if (document.execCommand("copy")) {
-        setText("copy-status", "Prompt copiado.");
-        return;
-      }
-    } catch {
-      // The selected text is still available to copy manually.
-    }
-    setText("copy-status", "Texto selecionado. Use o comando de copiar do navegador.");
-  }
-});
-
-updatePrompt();
-changeExample("matrix");
+activateDraft(activeLanguage);
 </script>
 </body>
 </html>

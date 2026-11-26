@@ -160,24 +160,27 @@ function createAlgRuntime(syntax) {
         unsupported(node.at, "Informe um índice por dimensão em " + symbol.label + ".");
       }
       const indices = [];
+      const indexSources = [];
       let offset = 0;
       for (let index = 0; index < node.indices.length; index++) {
         const expr = node.indices[index];
         const value = integer(evaluate(expr), expr.at);
         indices.push(value);
+        const source = expr.kind === "ref" && !expr.indices.length ? find(expr.name) : null;
+        indexSources.push(source?.kind === "variable" && source.offset === null ? source.storage.id : null);
         const {lo, hi} = type.bounds[index];
         if (value < lo || value > hi) {
-          const target = {binding: symbol.id, storage: storage.id, indices, invalid: true};
+          const target = {binding: symbol.id, storage: storage.id, indices, indexSources, invalid: true};
           throw Object.assign(syntax.problem("bounds", node.at, symbol.label + "[" + indices.join(", ") + "] acessa o índice " + value + " fora de " + lo + "…" + hi + "."), {target});
         }
         offset = offset * (hi - lo + 1) + (value - lo);
       }
-      return {...params, offset, type: type.item, indices, label: symbol.label + "[" + indices.join(", ") + "]"};
+      return {...params, offset, type: type.item, indices, indexSources, label: symbol.label + "[" + indices.join(", ") + "]"};
     }
 
     function location(ref) {
       if (ref.offset === null) return null;
-      return {binding: ref.symbol.id, storage: ref.storage.id, offset: ref.offset, indices: ref.indices};
+      return {binding: ref.symbol.id, storage: ref.storage.id, offset: ref.offset, indices: ref.indices, indexSources: ref.indexSources};
     }
 
     function read(ref, at) {

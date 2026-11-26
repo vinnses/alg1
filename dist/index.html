@@ -9,17 +9,13 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="syntax.js"></script>
   <script defer src="runtime.js"></script>
-  <script defer src="examples.js"></script>
+  <script defer src="defaults.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="brand"><span class="brand-icon" aria-hidden="true">[ ]</span><span>Laboratório <span class="brand-secondary">de Algoritmos</span></span></div>
-      <nav aria-label="Área de trabalho" class="navigation">
-        <button class="nav-button" id="simulator-tab" type="button" aria-controls="simulator" aria-current="page">Simulador</button>
-        <button class="nav-button" id="prompts-tab" type="button" aria-controls="prompts">Prompts de estudo</button>
-      </nav>
       <button class="button button-quiet coverage-button" id="coverage" type="button">Guia de uso</button>
     </div>
   </header>
@@ -30,9 +26,13 @@
           <h1 id="sim-title">Teste de mesa visual</h1>
           <p>Acompanhe seu código em C ou Pascal, uma instrução de cada vez.</p>
         </div>
-        <div class="form-field example-picker">
-          <label for="example">Exemplos</label>
-          <select id="example"></select>
+        <div class="file-tools">
+          <div class="file-actions">
+            <button class="button" id="open-file" type="button">Abrir arquivo</button>
+            <button class="button" id="save-file" type="button">Salvar código</button>
+            <input id="source-file" type="file" accept=".c,.pas,.pp,.p" hidden>
+          </div>
+          <p id="file-status" class="file-status" role="status" hidden></p>
         </div>
       </div>
       <div class="workspace">
@@ -125,50 +125,18 @@
       </article>
     </section>
 
-    <section id="prompts" hidden aria-labelledby="prompts-title">
-      <div class="intro">
-        <div>
-          <h1 id="prompts-title">Prompts de estudo</h1>
-          <p>Escreva sua tentativa e monte um prompt para examiná-la em outra ferramenta.</p>
-        </div>
-      </div>
-      <div class="prompts-grid">
-        <article class="card prompt-form">
-          <div class="card-heading"><h2>Sua tentativa</h2></div>
-          <div class="prompt-fields">
-            <label class="form-field"><span>Modo</span>
-              <select id="prompt-mode">
-                <option value="literal">Teste de mesa literal</option>
-                <option value="clarify">Reformular minha tentativa</option>
-                <option value="test">Testar uma tentativa pronta</option>
-              </select>
-            </label>
-            <p class="field-hint" id="prompt-hint"></p>
-            <label class="form-field"><span>Descrição ou código</span><textarea id="attempt" rows="8" maxlength="16000" placeholder="Escreva quais passos você decidiu seguir e em que ordem."></textarea></label>
-            <label class="form-field" id="prompt-input-field"><span id="prompt-data-label">Entrada pequena</span><textarea id="prompt-data" rows="3" maxlength="4000" placeholder="Por exemplo, um vetor com poucos elementos."></textarea></label>
-            <label class="form-field"><span>Enunciado ou objetivo <span class="muted">(opcional)</span></span><textarea id="prompt-context" rows="3" maxlength="4000" placeholder="Inclua o objetivo se ele ajudar a entender sua tentativa."></textarea></label>
-            <button id="use-code" type="button" class="button">Usar código do simulador</button>
-          </div>
-        </article>
-        <article class="card prompt-preview">
-          <div class="card-heading"><h2>Prompt para copiar</h2><button type="button" class="button button-primary" id="copy" disabled>Copiar</button></div>
-          <textarea id="generated-prompt" aria-label="Prompt gerado" readonly placeholder="Seu prompt aparece aqui quando você preencher os campos do modo escolhido."></textarea>
-          <p class="field-hint" id="copy-status" role="status">O texto é montado neste navegador.</p>
-        </article>
-      </div>
-    </section>
   </main>
 
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="card-heading"><h2 id="guide-title">Guia de uso</h2><form method="dialog"><button class="button" type="submit">Fechar</button></form></div>
     <div class="guide-body">
-      <p>Escolha C ou Pascal, edite o código e preencha a entrada quando o programa ler dados. Use <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para executar.</p>
+      <p>Abra um arquivo <code>.c</code>, <code>.pas</code>, <code>.pp</code> ou <code>.p</code> para selecionar a linguagem pela extensão. <strong>Salvar código</strong> baixa o texto do editor. Preencha a entrada quando o programa ler dados. Use <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para executar.</p>
       <h3>C</h3>
       <p><code>int main(void)</code>, inteiros de 32 bits, vetores e matrizes de tamanho constante, funções com parâmetros escalares ou arrays, <code>if</code>, <code>for</code>, <code>while</code>, <code>scanf("%d", &amp;x)</code> e <code>printf</code> com inteiros. O simulador verifica limites de arrays.</p>
       <h3>Pascal</h3>
       <p>Perfil didático ObjFPC, com checagem de índices e inteiros de 32 bits. Aceita <code>Integer</code>, <code>LongInt</code>, <code>Boolean</code>, <code>array</code> com limites declarados, funções e procedimentos com parâmetros por valor ou <code>var</code>, laços e <code>read</code>, <code>readln</code>, <code>write</code> e <code>writeln</code>.</p>
       <h3>Limites da sessão</h3>
-      <p>Até 1.024 células por estrutura e 12.000 passos por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
+      <p>Até 1.024 células por estrutura e 12.000 passos por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O realce de linhas e colunas acompanha os índices observados na matriz. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
       <p id="offline-link"><a class="button" href="laboratorio-offline.html" download>Baixar HTML para abrir offline</a></p>
     </div>
   </dialog>

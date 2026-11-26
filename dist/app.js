@@ -28,8 +28,8 @@ let activeFault = null;
 let selectedStorage = null;
 let highlightedMatrix = null;
 let mirror = [];
-let activeExample = "matrix";
-let lastExample = "matrix";
+let activeLanguage = "c";
+let fileRequest = 0;
 const drafts = new Map();
 
 function node(tag, className, content) {
@@ -131,11 +131,11 @@ function markLine(at, fault) {
 }
 
 function blankState() {
-  return {bindings: new Map(), stores: new Map(), output: ""};
+  return {bindings: new Map(), stores: new Map(), traversal: new Map(), output: ""};
 }
 
 function cloneState(state) {
-  return {bindings: new Map(state.bindings), stores: new Map(state.stores), output: state.output};
+  return {bindings: new Map(state.bindings), stores: new Map(state.stores), traversal: new Map(state.traversal), output: state.output};
 }
 
 function applyEvent(state, event) {
@@ -147,6 +147,7 @@ function applyEvent(state, event) {
       state.bindings.delete(change.id);
       if (binding && ![...state.bindings.values()].some(item => item.storage === binding.storage)) {
         state.stores.delete(binding.storage);
+        state.traversal.delete(binding.storage);
       }
     }
     if (change.op === "set") {
@@ -157,6 +158,9 @@ function applyEvent(state, event) {
         state.stores.set(change.id, values);
       }
     }
+  }
+  if (event.target && !event.target.invalid) {
+    state.traversal.set(event.target.storage, {target: event.target, frame: event.frame});
   }
   state.output += event.output ?? "";
 }
@@ -197,7 +201,48 @@ function renderStructureOptions(structures, event, manual) {
   return chosen;
 }
 
-function renderMatrix(item, values, event) {
+function matrixAxes(item, state, event) {
+  const bounds = item.type.bounds;
+  if (bounds.length !== 2) return [];
+  const current = event?.target?.storage === item.storage ? event.target : null;
+  const previous = state.traversal.get(item.storage);
+  const tracked = current ?? previous?.target;
+  if (!tracked) return [];
+  const width = bounds[1].hi - bounds[1].lo + 1;
+  const indices = tracked.indices ?? [
+    bounds[0].lo + Math.floor(tracked.offset / width),
+    bounds[1].lo + tracked.offset % width
+  ];
+  return bounds.map(({lo, hi}, axis) => {
+    const source = !current && previous.frame === event?.frame && tracked.indexSources?.[axis];
+    const index = source ? state.stores.get(source) : indices[axis];
+    return Number.isInteger(index) && index >= lo && index <= hi ? index - lo : -1;
+  });
+}
+
+function markMatrixAxes(matrix, row, column, width) {
+  if (row === matrix.row && column === matrix.column) return;
+  for (const cell of matrix.rowCells) cell.classList.remove("axis-row");
+  for (const cell of matrix.columnCells) cell.classList.remove("axis-column");
+  for (const header of matrix.axisHeaders) {
+    header.classList.remove("axis-active");
+    header.removeAttribute("aria-current");
+  }
+
+  matrix.row = row;
+  matrix.column = column;
+  matrix.rowCells = row >= 0 ? matrix.cells.slice(row * width, (row + 1) * width) : [];
+  matrix.columnCells = column >= 0 ? matrix.cells.filter((_, index) => index % width === column) : [];
+  matrix.axisHeaders = [matrix.leftHeaders[row], matrix.topHeaders[column]].filter(Boolean);
+  for (const cell of matrix.rowCells) cell.classList.add("axis-row");
+  for (const cell of matrix.columnCells) cell.classList.add("axis-column");
+  for (const header of matrix.axisHeaders) {
+    header.classList.add("axis-active");
+    header.setAttribute("aria-current", "true");
+  }
+}
+
+function renderMatrix(item, state, event) {
   ui["matrix-empty"].hidden = Boolean(item);
   ui["matrix-wrap"].hidden = !item;
   if (!item) {
@@ -205,6 +250,7 @@ function renderMatrix(item, values, event) {
     highlightedMatrix = null;
     return;
   }
+  const values = state.stores.get(item.storage);
   const {bounds} = item.type;
   const matrix = bounds.length === 2;
   const width = bounds.at(-1).hi - bounds.at(-1).lo + 1;
@@ -244,8 +290,13 @@ function renderMatrix(item, values, event) {
       for (let column = 0; column < width; column++) cells.push(tableRow.insertCell());
     }
     ui.matrix.replaceChildren(table);
-    highlightedMatrix = {key, cells, leftHeaders, topHeaders, values: null, active: []};
+    highlightedMatrix = {
+      key, cells, leftHeaders, topHeaders, values: null, active: [],
+      row: -1, column: -1, rowCells: [], columnCells: [], axisHeaders: []
+    };
   }
+  const [rowAxis = -1, columnAxis = -1] = matrixAxes(item, state, event);
+  markMatrixAxes(highlightedMatrix, rowAxis, columnAxis, width);
   const {cells, leftHeaders, topHeaders, active} = highlightedMatrix;
   for (const element of active) {
     element.classList.remove("is-read", "is-write", "is-error", "header-error");
@@ -304,7 +355,7 @@ function renderState(event, manual) {
   const arrays = new Map();
   for (const item of bindings) if (item.type.kind === "array") arrays.set(item.storage, item);
   const selected = renderStructureOptions([...arrays.values()], event, manual);
-  renderMatrix(selected, selected ? state.stores.get(selected.storage) : null, event);
+  renderMatrix(selected, state, event);
 
   const scalars = bindings.filter(item => item.type.kind === "scalar");
   ui["vars-empty"].hidden = scalars.length > 0;
@@ -338,7 +389,7 @@ function renderControls() {
   ui.run.hidden = busy;
   ui.cancel.hidden = !busy;
   ui.language.disabled = busy;
-  ui.example.disabled = busy;
+  ui["open-file"].disabled = busy;
   ui.source.readOnly = busy;
   ui.input.readOnly = busy;
   ui.previous.disabled = busy || position < 1;
@@ -445,73 +496,121 @@ function runCode(preview = false) {
 }
 
 function saveDraft() {
-  drafts.set(ui.language.value, {source: ui.source.value, input: ui.input.value, expected: ui.expected.value, compare: ui["compare-output"].checked, io: ui.io.open});
+  const draft = drafts.get(activeLanguage);
+  Object.assign(draft, {source: ui.source.value, input: ui.input.value, expected: ui.expected.value, compare: ui["compare-output"].checked, io: ui.io.open});
 }
 
-function updateExamples() {
-  const options = Object.entries(examples).map(([id, item]) => new Option(item.label, id));
-  if (drafts.has(ui.language.value)) options.push(new Option("Seu código", "custom"));
-  ui.example.replaceChildren(...options);
-  ui.example.value = activeExample;
+function showFileStatus(message, error = false) {
+  ui["file-status"].hidden = !message;
+  ui["file-status"].classList.toggle("error", error);
+  setText("file-status", message);
 }
 
-function changeExample(key) {
+function activateDraft(language) {
   clearRun();
-  const language = ui.language.value;
-  activeExample = key;
-  if (key === "custom") {
-    const data = drafts.get(language);
-    ui.source.value = data.source;
-    ui.input.value = data.input;
-    ui.expected.value = data.expected;
-    ui["compare-output"].checked = data.compare;
-    ui.io.open = data.io;
-  } else {
-    const data = examples[key];
-    lastExample = key;
-    ui.source.value = data[language];
-    ui.input.value = data[language + "Input"] ?? data.input ?? "";
-    ui.expected.value = data.expected ?? "";
-    ui["compare-output"].checked = false;
-    ui.io.open = Boolean(ui.input.value);
+  const fresh = !drafts.has(language);
+  if (fresh) {
+    drafts.set(language, {source: defaultPrograms[language], savedSource: defaultPrograms[language], name: "", input: "", expected: "", compare: false, io: false});
   }
-  ui.expected.hidden = !ui["compare-output"].checked;
+  const draft = drafts.get(language);
+  activeLanguage = language;
+  ui.language.value = language;
+  ui.source.value = draft.source;
+  ui.input.value = draft.input;
+  ui.expected.value = draft.expected;
+  ui["compare-output"].checked = draft.compare;
+  ui.expected.hidden = !draft.compare;
+  ui.io.open = draft.io;
   ui.source.scrollTop = 0;
   ui.source.scrollLeft = 0;
+  showFileStatus(draft.name);
   colorCode();
-  updateExamples();
   render();
-  if (key !== "custom") runCode(true);
+  if (fresh) runCode(true);
 }
 
 function onProgramChange(refreshCode) {
   clearRun("changed");
-  if (activeExample !== "custom") {
-    activeExample = "custom";
-    saveDraft();
-    updateExamples();
-  } else saveDraft();
+  saveDraft();
   if (refreshCode) colorCode();
   render();
 }
 
+async function openSourceFile(file) {
+  const request = ++fileRequest;
+  const extension = /\.(c|pas|pp|p)$/i.exec(file.name);
+  if (!extension) {
+    showFileStatus("Escolha um arquivo .c, .pas, .pp ou .p.", true);
+    return;
+  }
+  if (file.size > 160000) {
+    showFileStatus("O arquivo excede o limite de 40.000 caracteres.", true);
+    return;
+  }
+  let source;
+  try {
+    source = (await file.text()).replace(/\r\n?/g, "\n");
+  } catch {
+    if (request === fileRequest) showFileStatus("O navegador não conseguiu ler esse arquivo.", true);
+    return;
+  }
+  if (request !== fileRequest) return;
+  if (source.length > 40000 || source.includes("\0")) {
+    showFileStatus("Escolha um arquivo de texto com até 40.000 caracteres.", true);
+    return;
+  }
+  saveDraft();
+  const language = extension[1].toLowerCase() === "c" ? "c" : "pascal";
+  const draft = drafts.get(language);
+  if (draft && draft.source !== draft.savedSource && draft.source !== source) {
+    const label = language === "c" ? "C" : "Pascal";
+    if (!window.confirm("Substituir o código em " + label + " que tem alterações pendentes?")) return;
+  }
+  drafts.set(language, {source, savedSource: source, name: file.name, input: "", expected: "", compare: false, io: false});
+  activateDraft(language);
+  ui.source.focus();
+}
+
+function downloadSourceFile() {
+  saveDraft();
+  const draft = drafts.get(activeLanguage);
+  const filename = draft.name || (activeLanguage === "c" ? "matriz.c" : "matriz.pas");
+  const url = URL.createObjectURL(new Blob([draft.source], {type: "text/plain;charset=utf-8"}));
+  const link = node("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  draft.name = filename;
+  draft.savedSource = draft.source;
+  showFileStatus("Download iniciado: " + filename);
+}
+
 ui.run.addEventListener("click", () => runCode());
 ui.cancel.addEventListener("click", () => stopRun("cancelled", "Execução interrompida. Os passos já recebidos continuam disponíveis."));
-ui.example.addEventListener("change", () => changeExample(ui.example.value));
 ui.language.addEventListener("change", () => {
-  const key = activeExample === "custom" && !drafts.has(ui.language.value) ? lastExample : activeExample;
-  changeExample(key);
+  saveDraft();
+  activateDraft(ui.language.value);
 });
+ui["open-file"].addEventListener("click", () => ui["source-file"].click());
+ui["source-file"].addEventListener("change", () => {
+  const [file] = ui["source-file"].files;
+  ui["source-file"].value = "";
+  if (file) openSourceFile(file);
+});
+ui["save-file"].addEventListener("click", downloadSourceFile);
 ui.source.addEventListener("input", () => onProgramChange(true));
 ui.source.addEventListener("scroll", syncScroll);
 ui.input.addEventListener("input", () => onProgramChange(false));
 ui["compare-output"].addEventListener("change", () => {
   ui.expected.hidden = !ui["compare-output"].checked;
-  if (activeExample === "custom") saveDraft();
+  saveDraft();
   render();
 });
 ui.expected.addEventListener("input", () => {
-  if (activeExample === "custom") saveDraft();
+  saveDraft();
   render();
 });
 ui.structure.addEventListener("change", () => {
@@ -548,85 +647,10 @@ ui["jump-error"].addEventListener("click", () => {
 });
 ui.coverage.addEventListener("click", () => ui.guide.showModal());
 document.addEventListener("keydown", event => {
-  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !ui.simulator.hidden && !ui.guide.open && !worker) {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !ui.guide.open && !worker) {
     event.preventDefault();
     runCode();
   }
 });
 
-function showSection(showPrompts) {
-  ui.simulator.hidden = showPrompts;
-  ui.prompts.hidden = !showPrompts;
-  ui[showPrompts ? "prompts-tab" : "simulator-tab"].setAttribute("aria-current", "page");
-  ui[showPrompts ? "simulator-tab" : "prompts-tab"].removeAttribute("aria-current");
-  if (showPrompts) {
-    stopPlayback();
-    renderControls();
-  } else syncScroll();
-}
-
-const promptModes = {
-  literal: {
-    hint: "Siga as instruções com uma entrada pequena e peça esclarecimento na primeira lacuna.",
-    instructions: "Faça um teste de mesa com a entrada que forneci. Siga apenas as instruções explícitas da minha tentativa. Registre a ação, os índices e os valores a cada passo. Ao encontrar a primeira decisão em aberto, pare, mostre o estado atual e faça uma pergunta neutra sobre aquela instrução. Deixe todas as escolhas do algoritmo comigo.",
-    requiresInput: true
-  },
-  clarify: {
-    hint: "Peça uma reformulação fiel e uma pergunta neutra sobre o que estiver em aberto.",
-    instructions: "Reformule minha tentativa em poucas frases usando apenas o que eu escrevi. Identifique a primeira instrução cujo significado ficou em aberto e faça uma pergunta neutra sobre ela. Limite a resposta à reformulação e à pergunta. Deixe comigo a escolha dos passos, das estruturas e da estratégia."
-  },
-  test: {
-    hint: "Peça um caso de teste e faça uma previsão antes de observar o resultado.",
-    instructions: "Use minha tentativa e o objetivo para propor um único caso de teste pequeno. Apresente somente a entrada e peça que eu preveja a saída. Aguarde minha previsão. Depois, ajude-me a comparar a previsão com a execução literal da minha tentativa. Se houver divergência, mostre o primeiro ponto em que podemos observá-la e deixe comigo a investigação da causa e a revisão do algoritmo."
-  }
-};
-
-function updatePrompt() {
-  const mode = ui["prompt-mode"].value;
-  const data = promptModes[mode];
-  const attempt = ui.attempt.value.trim();
-  const input = ui["prompt-data"].value.trim();
-  const context = ui["prompt-context"].value.trim();
-  setText("prompt-hint", data.hint);
-  ui["prompt-input-field"].hidden = mode === "clarify";
-  setText("prompt-data-label", mode === "test" ? "Entrada que já testei (opcional)" : "Entrada pequena");
-  const ready = Boolean(attempt && (!data.requiresInput || input));
-  ui["generated-prompt"].value = ready ? [
-    data.instructions,
-    context ? "Meu objetivo\n" + context : "",
-    "Minha tentativa\n" + attempt,
-    input && mode !== "clarify" ? (mode === "test" ? "Entrada que já testei\n" : "Entrada para o teste de mesa\n") + input : ""
-  ].filter(Boolean).join("\n\n") : "";
-  ui.copy.disabled = !ready;
-  setText("copy-status", data.requiresInput && attempt && !input ? "Preencha uma entrada pequena para gerar o teste de mesa." : "O texto é montado neste navegador.");
-}
-
-for (const id of ["prompt-mode", "attempt", "prompt-data", "prompt-context"]) ui[id].addEventListener("input", updatePrompt);
-ui["simulator-tab"].addEventListener("click", () => showSection(false));
-ui["prompts-tab"].addEventListener("click", () => showSection(true));
-ui["use-code"].addEventListener("click", () => {
-  ui.attempt.value = ui.source.value;
-  updatePrompt();
-  ui.attempt.focus();
-});
-ui.copy.addEventListener("click", async () => {
-  const text = ui["generated-prompt"].value;
-  try {
-    await navigator.clipboard.writeText(text);
-    setText("copy-status", "Prompt copiado.");
-  } catch {
-    ui["generated-prompt"].select();
-    try {
-      if (document.execCommand("copy")) {
-        setText("copy-status", "Prompt copiado.");
-        return;
-      }
-    } catch {
-      // The selected text is still available to copy manually.
-    }
-    setText("copy-status", "Texto selecionado. Use o comando de copiar do navegador.");
-  }
-});
-
-updatePrompt();
-changeExample("matrix");
+activateDraft(activeLanguage);
