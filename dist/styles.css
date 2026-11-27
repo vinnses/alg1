@@ -115,6 +115,14 @@ input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .matrix td.is-read { border-color: var(--read); color: #e8e0ff; background: #473777; box-shadow: 0 0 .9rem #b39dff2b; }
 .matrix td.is-write { border-color: var(--write); color: #ffe0ad; background: #564023; }
 .matrix td.is-error { border-color: var(--error); color: var(--error); background: #522a3d; }
+.matrix td[data-window] { outline: 1px solid #9e8bea; outline-offset: -1px; background-color: #343052; }
+.matrix td[data-window="invalid"] { outline-color: #dc879b; background-color: #3d293e; }
+.matrix td[data-window="valid"], .matrix td[data-window="best"] { outline-color: #78d7ad; background-color: #23453f; }
+.matrix td[data-window].is-read { border: 2px solid #e9d9ff; background-color: #563e7b; }
+.matrix td[data-window="invalid"].is-read { border-color: #ffd0d7; background-color: #7a354c; }
+.matrix-region { margin-top: .3rem; font: .82rem/1.4 var(--mono); color: #d5c7ff; text-align: center; }
+.matrix-region[data-status="invalid"] { color: var(--error); }
+.matrix-region[data-status="valid"], .matrix-region[data-status="best"] { color: var(--success); }
 .matrix td.matrix-corner { min-width: 1.4rem; border-color: transparent; background: transparent; }
 .matrix th.header-error { color: var(--error); }
 .matrix td.undefined { color: var(--quiet); }

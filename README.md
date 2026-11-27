@@ -17,4 +17,6 @@ Após editar o site, execute `node build-offline.mjs` para atualizar a versão a
 
 As dimensões aceitam expressões constantes. Em C, use um literal ou um `#define` com inteiro decimal. Ponteiros, alocação dinâmica, ponto flutuante e bibliotecas gerais estão fora do recorte. Para simular C, defina `int main(void)` ou `int main()`. A execução didática avalia os operandos e os argumentos da esquerda para a direita quando C deixa a ordem em aberto. Use instruções separadas quando a ordem afetar o resultado.
 
-O simulador sinaliza índices fora da faixa, divisão inteira por zero, valores indefinidos e resultados aritméticos fora da faixa de inteiros representada. Cada estrutura pode ter até 1.024 células. A simulação tem um limite de 12.000 registros. A comparação de saída ignora uma quebra de linha final.
+O simulador sinaliza índices fora da faixa, divisão inteira por zero, valores indefinidos e resultados aritméticos fora da faixa de inteiros representada. Cada estrutura pode ter até 1.024 células. A simulação tem um limite de 24.000 registros. A comparação de saída ignora uma quebra de linha final.
+
+Em C, o comentário `// @janela matriz topo esquerda lado` imediatamente antes da definição de uma função marca uma janela quadrada. Os nomes nessa ordem identificam os parâmetros da matriz, da linha inicial, da coluna inicial e do lado. Use o retorno 1 para validar a janela ou 0 para rejeitá-la. O player colore a região inteira e reúne os acessos internos nos detalhes.

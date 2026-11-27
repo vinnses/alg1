@@ -1,7 +1,7 @@
 "use strict";
 
 function createAlgRuntime(syntax) {
-  const EVENT_LIMIT = 12000;
+  const EVENT_LIMIT = 24000;
   const UNSET = null;
 
   function run({source, language, input = ""}, onEvent) {
@@ -422,6 +422,20 @@ function createAlgRuntime(syntax) {
         && expected.bounds.every(({lo, hi}, i) => lo === actual.bounds[i].lo && (hi === actual.bounds[i].hi || (!pascal && i === 0)));
     }
 
+    function candidateRegion(routine, arguments_) {
+      if (!routine.window) return null;
+      const [array, top, left, side] = routine.window.map(name => arguments_.find(arg => arg.param.name === name));
+      const ref = array?.ref;
+      const row = top?.values?.[0];
+      const column = left?.values?.[0];
+      const size = side?.values?.[0];
+      if (!array?.param.reference || ref?.type.bounds?.length !== 2 ||
+          ![row, column, size].every(Number.isInteger) || size < 1) return null;
+      const [rows, columns] = ref.type.bounds;
+      if (row < rows.lo || column < columns.lo || row + size - 1 > rows.hi || column + size - 1 > columns.hi) return null;
+      return {id: frame, storage: ref.storage.id, row, column, size, status: "checking"};
+    }
+
     function invoke(routine, args, at, entryPoint = false) {
       if (++calls > 45) fail("limit", at, "Limite de chamadas aninhadas atingido.");
       const resolved = routine.signature;
@@ -437,7 +451,8 @@ function createAlgRuntime(syntax) {
       });
       const parent = frame;
       frame = ++serial;
-      emit("call", at, "Entrou em " + routine.label + ".", {internal: entryPoint});
+      const region = candidateRegion(routine, arguments_);
+      emit("call", at, "Entrou em " + routine.label + ".", {internal: entryPoint, region});
       const local = {symbols: new Map(), bindings: [], base: true};
       scopes.push(local);
       let bodyResult;
@@ -475,7 +490,9 @@ function createAlgRuntime(syntax) {
       if (!entryPoint) frame = parent;
       calls--;
       emit("return", at, "Retornou de " + routine.label + (bodyResult === undefined ? "." : " → " + format(bodyResult) + "."), {
-        internal: entryPoint, changes: entryPoint ? [] : local.bindings.map(id => ({op: "remove", id}))
+        internal: entryPoint,
+        region: region ? {...region, status: bodyResult === 1 ? "valid" : bodyResult === 0 ? "invalid" : "checked"} : null,
+        changes: entryPoint ? [] : local.bindings.map(id => ({op: "remove", id}))
       });
       return bodyResult;
     }
@@ -592,7 +609,10 @@ function createAlgRuntime(syntax) {
       if (source.length > 40000 || input.length > 16000) fail("limit", lastAt, "O código ou a entrada excedeu o limite de tamanho.");
       const program = syntax.parse(source, language);
       emit("start", {line: 1, col: 1}, "Início da simulação.");
+      const lines = pascal ? [] : source.split("\n");
       for (const routine of program.routines) {
+        const annotation = /^\s*\/\/\s*@janela\s+(\w+)\s+(\w+)\s+(\w+)\s+(\w+)\s*$/.exec(lines[routine.at.line - 2] ?? "");
+        if (annotation) routine.window = annotation.slice(1);
         if (routines.has(routine.name)) fail("syntax", routine.at, "Rotina duplicada: " + routine.label + ".");
         routines.set(routine.name, routine);
       }

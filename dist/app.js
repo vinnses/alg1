@@ -4,7 +4,7 @@ const canLoadWorkerFile = Boolean(document.currentScript?.src) && location.proto
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(element => [element.id, element]));
 const eventLabels = {
   start: "Início", finish: "Fim", declare: "Declaração", read: "Leitura", write: "Atribuição",
-  compare: "Comparação", compute: "Cálculo", branch: "Controle", call: "Chamada", return: "Retorno",
+  window: "Janela", compare: "Comparação", compute: "Cálculo", branch: "Controle", call: "Chamada", return: "Retorno",
   scope: "Escopo", input: "Entrada", output: "Saída", statement: "Instrução"
 };
 const diagnostics = {
@@ -132,11 +132,11 @@ function markLine(at, fault) {
 }
 
 function blankState() {
-  return {bindings: new Map(), stores: new Map(), traversal: new Map(), output: ""};
+  return {bindings: new Map(), stores: new Map(), traversal: new Map(), regions: new Map(), bestRegions: new Map(), output: ""};
 }
 
 function cloneState(state) {
-  return {bindings: new Map(state.bindings), stores: new Map(state.stores), traversal: new Map(state.traversal), output: state.output};
+  return {bindings: new Map(state.bindings), stores: new Map(state.stores), traversal: new Map(state.traversal), regions: new Map(state.regions), bestRegions: new Map(state.bestRegions), output: state.output};
 }
 
 function applyEvent(state, event) {
@@ -149,6 +149,8 @@ function applyEvent(state, event) {
       if (binding && ![...state.bindings.values()].some(item => item.storage === binding.storage)) {
         state.stores.delete(binding.storage);
         state.traversal.delete(binding.storage);
+        state.regions.delete(binding.storage);
+        state.bestRegions.delete(binding.storage);
       }
     }
     if (change.op === "set") {
@@ -163,6 +165,12 @@ function applyEvent(state, event) {
   if (event.target && !event.target.invalid) {
     state.traversal.delete(event.target.storage);
     state.traversal.set(event.target.storage, {target: event.target, frame: event.frame, kind: event.kind});
+  }
+  if (event.region) {
+    const region = event.region;
+    state.regions.set(region.storage, region);
+    const best = state.bestRegions.get(region.storage);
+    if (region.status === "valid" && (!best || region.size > best.size)) state.bestRegions.set(region.storage, region);
   }
   state.output += event.output ?? "";
 }
@@ -243,6 +251,28 @@ function markMatrixAxes(matrix, row, column, width) {
   }
 }
 
+function markRegion(grid, region, bounds, width) {
+  for (const cell of grid.regionCells) delete cell.dataset.window;
+  grid.regionCells = [];
+  const caption = ui["matrix-region"];
+  caption.hidden = !region;
+  if (!region) return;
+  const {row, column, size, status} = region;
+  const rowOffset = row - bounds[0].lo;
+  const columnOffset = column - bounds[1].lo;
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const cell = grid.cells[(rowOffset + r) * width + columnOffset + c];
+      cell.dataset.window = status;
+      grid.regionCells.push(cell);
+    }
+  }
+  const label = {checking: "Em verificação", valid: "Válida", invalid: "Inválida", checked: "Verificada", best: "Maior janela válida"};
+  caption.dataset.status = status;
+  caption.textContent = label[status] + " · " + size + " × " + size +
+    " · (" + row + ", " + column + ") a (" + (row + size - 1) + ", " + (column + size - 1) + ")";
+}
+
 function renderMatrix(item, state, step) {
   ui["matrix-empty"].hidden = Boolean(item);
   ui["matrix-wrap"].hidden = !item;
@@ -262,6 +292,8 @@ function renderMatrix(item, state, step) {
   const latest = accesses.at(-1);
   const lastAccess = state.traversal.get(item.storage);
   const invalid = latest?.target.invalid;
+  const best = matrix && step?.kind === "finish" ? state.bestRegions.get(item.storage) : null;
+  const region = matrix ? (best ? {...best, status: "best"} : state.regions.get(item.storage)) : null;
   ui["matrix-caption"].textContent = title;
   ui["matrix-note"].hidden = !invalid;
   if (invalid) ui["matrix-note"].textContent = "Tentativa de acesso ao índice " + latest.target.indices.join(", ") + ".";
@@ -293,11 +325,12 @@ function renderMatrix(item, state, step) {
     }
     ui.matrix.replaceChildren(table);
     highlightedMatrix = {
-      key, cells, leftHeaders, topHeaders, values: null, active: [],
+      key, cells, leftHeaders, topHeaders, values: null, active: [], regionCells: [],
       row: -1, column: -1, rowCells: [], columnCells: [], axisHeaders: []
     };
   }
-  const [rowAxis = -1, columnAxis = -1] = matrixAxes(item, state, step, latest?.target);
+  markRegion(highlightedMatrix, region, bounds, width);
+  const [rowAxis = -1, columnAxis = -1] = best ? [] : matrixAxes(item, state, step, latest?.target);
   markMatrixAxes(highlightedMatrix, rowAxis, columnAxis, width);
   const {cells, leftHeaders, topHeaders, active} = highlightedMatrix;
   for (const element of active) {
@@ -315,7 +348,7 @@ function renderMatrix(item, state, step) {
   }
   const focus = step?.focus.filter(event => event.target.storage === item.storage) ?? [];
   const marked = new Map();
-  for (const access of focus.length ? focus : lastAccess ? [lastAccess] : []) {
+  for (const access of best ? [] : focus.length ? focus : lastAccess ? [lastAccess] : []) {
     const offset = access.target.offset;
     if (offset === undefined) continue;
     const operation = access.kind === "diagnostic" ? "error" : access.kind === "write" ? "write" : "read";

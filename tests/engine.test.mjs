@@ -96,7 +96,7 @@ test("keeps syntax, unsupported constructs and resource limits distinguishable",
   assert.equal(unsupported.status, "unsupported");
   const limited = run("int main(void) { for (;;) {} }", "c");
   assert.equal(limited.status, "limit");
-  assert.equal(limited.events.length, 12001);
+  assert.equal(limited.events.length, 24001);
 });
 
 test("returns scanf conversion results and honors Pascal readln line boundaries", () => {
@@ -192,4 +192,25 @@ test("C default finds the unique largest square in the 10 × 10 exam case", () =
     }
   }
   assert.deepEqual(candidates, [[4, 3, 4]]);
+});
+
+test("playback shows each window in the original traversal order", () => {
+  const {events} = run(defaultPrograms.c, "c");
+  const regions = events.filter(event => event.kind === "return" && event.region).map(event => event.region);
+  const steps = buildPlaybackSteps(events);
+  const windows = steps.filter(step => step.kind === "window");
+  assert.equal(windows.length, 330);
+  assert.equal(regions.length, windows.length);
+  assert.deepEqual(Array.from(new Set(regions.map(region => region.size))), [1, 2, 3, 4, 5]);
+  const fourth = regions.find(region => region.size === 4 && region.status === "valid");
+  assert.deepEqual([fourth.row, fourth.column], [3, 4]);
+  assert.ok(regions.filter(region => region.size === 5).every(region => region.status === "invalid"));
+  for (const step of windows) {
+    assert.equal(step.targets.length, 1);
+    const region = events.slice(step.from, step.end + 1).find(event => event.kind === "return" && event.region).region;
+    const [row, column] = step.target.indices;
+    assert.ok(row >= region.row && row < region.row + region.size);
+    assert.ok(column >= region.column && column < region.column + region.size);
+  }
+  assert.equal(steps.at(-1).end, events.length - 1);
 });

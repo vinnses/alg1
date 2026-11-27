@@ -29,16 +29,25 @@ function buildPlaybackSteps(events) {
     return [texts[0], texts[1], texts[third], texts.at(-1)].join(" ");
   }
 
+  const endings = new Map();
+  events.forEach((event, index) => {
+    if (event.kind === "return" && event.region) endings.set(event.region.id, index);
+  });
   const steps = [];
   let pending = 0;
   let focus = [];
   for (let from = 0; from < events.length;) {
     const activity = events[from].activity;
     let to = from + 1;
-    if (activity) {
-      while (events[to]?.activity?.id === activity.id) to++;
+    const window = events[from].kind === "call" ? events[from].region : null;
+    const windowEnd = window ? endings.get(window.id) : undefined;
+    if (windowEnd !== undefined) {
+      to = windowEnd + 1;
+      while (events[to]?.activity?.id === activity?.id && events[to]?.kind === "branch") to++;
+    } else if (activity) {
+      while (events[to]?.activity?.id === activity.id && !events[to].region) to++;
     } else {
-      while (events[to] && !events[to].activity && !["start", "finish", "diagnostic"].includes(events[to].kind)
+      while (events[to] && !events[to].activity && !events[to].region && !["start", "finish", "diagnostic"].includes(events[to].kind)
         && !["start", "finish", "diagnostic"].includes(events[from].kind)) to++;
     }
     const records = events.slice(from, to);
@@ -48,7 +57,9 @@ function buildPlaybackSteps(events) {
     }
 
     const last = steps.at(-1);
-    const targets = records.filter(event => event.target);
+    const accessed = records.filter(event => event.target);
+    const lastRead = accessed.at(-1);
+    const targets = windowEnd === undefined ? accessed : lastRead ? [lastRead] : [];
     const echo = primary?.kind === "read" && pending === from && last?.kind === "write"
       && records.some(event => event.kind === "output") && records.every(event => ["read", "output"].includes(event.kind))
       && targets.every(({target}) => last.targets.some(event => event.kind === "write" && event.target.storage === target.storage && event.target.offset === target.offset));
@@ -66,11 +77,13 @@ function buildPlaybackSteps(events) {
       const visible = primary.kind === "call" ? descriptions(records.filter(event => event.kind !== "declare")) : texts;
       const message = primary.kind === "read" && visible.length === 1 ? visible[0].replace(/^Leitura de /, "") : summary(visible, primary);
       steps.push({
-        from: pending, end: to - 1, kind: primary.kind,
+        from: pending, end: to - 1, kind: window ? "window" : primary.kind,
         at: boundary ? primary.at : activity?.at ?? primary.at,
         category: primary.category, target: targets.at(-1)?.target, targets, focus,
         frame: events[to - 1].frame,
-        message: boundary ? primary.message : message || primary.message,
+        message: window ? (events[windowEnd]?.region.status === "valid" ? "A função aceitou a janela." :
+          events[windowEnd]?.region.status === "invalid" ? "A função rejeitou a janela." : "Verificação da janela.") :
+          boundary ? primary.message : message || primary.message,
         details
       });
       pending = to;

@@ -124,6 +124,14 @@ input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .matrix td.is-read { border-color: var(--read); color: #e8e0ff; background: #473777; box-shadow: 0 0 .9rem #b39dff2b; }
 .matrix td.is-write { border-color: var(--write); color: #ffe0ad; background: #564023; }
 .matrix td.is-error { border-color: var(--error); color: var(--error); background: #522a3d; }
+.matrix td[data-window] { outline: 1px solid #9e8bea; outline-offset: -1px; background-color: #343052; }
+.matrix td[data-window="invalid"] { outline-color: #dc879b; background-color: #3d293e; }
+.matrix td[data-window="valid"], .matrix td[data-window="best"] { outline-color: #78d7ad; background-color: #23453f; }
+.matrix td[data-window].is-read { border: 2px solid #e9d9ff; background-color: #563e7b; }
+.matrix td[data-window="invalid"].is-read { border-color: #ffd0d7; background-color: #7a354c; }
+.matrix-region { margin-top: .3rem; font: .82rem/1.4 var(--mono); color: #d5c7ff; text-align: center; }
+.matrix-region[data-status="invalid"] { color: var(--error); }
+.matrix-region[data-status="valid"], .matrix-region[data-status="best"] { color: var(--success); }
 .matrix td.matrix-corner { min-width: 1.4rem; border-color: transparent; background: transparent; }
 .matrix th.header-error { color: var(--error); }
 .matrix td.undefined { color: var(--quiet); }
@@ -269,6 +277,7 @@ dialog::backdrop { background: #070a13c9; }
               <div id="matrix-wrap" hidden>
                 <p id="matrix-caption" class="matrix-caption"></p>
                 <div id="matrix"></div>
+                <p id="matrix-region" class="matrix-region" hidden></p>
                 <p id="matrix-note" class="matrix-note" hidden></p>
               </div>
             </div>
@@ -335,7 +344,7 @@ dialog::backdrop { background: #070a13c9; }
       <h3>Pascal</h3>
       <p>Perfil didático ObjFPC, com checagem de índices e inteiros de 32 bits. Aceita <code>Integer</code>, <code>LongInt</code>, <code>Boolean</code>, <code>array</code> com limites declarados, funções e procedimentos com parâmetros por valor ou <code>var</code>, laços e <code>read</code>, <code>readln</code>, <code>write</code> e <code>writeln</code>.</p>
       <h3>Limites da sessão</h3>
-      <p>Até 1.024 células por estrutura e 12.000 registros por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O realce de linhas e colunas acompanha os índices observados na matriz. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
+      <p>Até 1.024 células por estrutura e 24.000 registros por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O realce de linhas e colunas acompanha os índices observados na matriz. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
     </div>
   </dialog>
 <script>
@@ -875,7 +884,7 @@ function createAlgSyntax() {
 "use strict";
 
 function createAlgRuntime(syntax) {
-  const EVENT_LIMIT = 12000;
+  const EVENT_LIMIT = 24000;
   const UNSET = null;
 
   function run({source, language, input = ""}, onEvent) {
@@ -1296,6 +1305,20 @@ function createAlgRuntime(syntax) {
         && expected.bounds.every(({lo, hi}, i) => lo === actual.bounds[i].lo && (hi === actual.bounds[i].hi || (!pascal && i === 0)));
     }
 
+    function candidateRegion(routine, arguments_) {
+      if (!routine.window) return null;
+      const [array, top, left, side] = routine.window.map(name => arguments_.find(arg => arg.param.name === name));
+      const ref = array?.ref;
+      const row = top?.values?.[0];
+      const column = left?.values?.[0];
+      const size = side?.values?.[0];
+      if (!array?.param.reference || ref?.type.bounds?.length !== 2 ||
+          ![row, column, size].every(Number.isInteger) || size < 1) return null;
+      const [rows, columns] = ref.type.bounds;
+      if (row < rows.lo || column < columns.lo || row + size - 1 > rows.hi || column + size - 1 > columns.hi) return null;
+      return {id: frame, storage: ref.storage.id, row, column, size, status: "checking"};
+    }
+
     function invoke(routine, args, at, entryPoint = false) {
       if (++calls > 45) fail("limit", at, "Limite de chamadas aninhadas atingido.");
       const resolved = routine.signature;
@@ -1311,7 +1334,8 @@ function createAlgRuntime(syntax) {
       });
       const parent = frame;
       frame = ++serial;
-      emit("call", at, "Entrou em " + routine.label + ".", {internal: entryPoint});
+      const region = candidateRegion(routine, arguments_);
+      emit("call", at, "Entrou em " + routine.label + ".", {internal: entryPoint, region});
       const local = {symbols: new Map(), bindings: [], base: true};
       scopes.push(local);
       let bodyResult;
@@ -1349,7 +1373,9 @@ function createAlgRuntime(syntax) {
       if (!entryPoint) frame = parent;
       calls--;
       emit("return", at, "Retornou de " + routine.label + (bodyResult === undefined ? "." : " → " + format(bodyResult) + "."), {
-        internal: entryPoint, changes: entryPoint ? [] : local.bindings.map(id => ({op: "remove", id}))
+        internal: entryPoint,
+        region: region ? {...region, status: bodyResult === 1 ? "valid" : bodyResult === 0 ? "invalid" : "checked"} : null,
+        changes: entryPoint ? [] : local.bindings.map(id => ({op: "remove", id}))
       });
       return bodyResult;
     }
@@ -1466,7 +1492,10 @@ function createAlgRuntime(syntax) {
       if (source.length > 40000 || input.length > 16000) fail("limit", lastAt, "O código ou a entrada excedeu o limite de tamanho.");
       const program = syntax.parse(source, language);
       emit("start", {line: 1, col: 1}, "Início da simulação.");
+      const lines = pascal ? [] : source.split("\n");
       for (const routine of program.routines) {
+        const annotation = /^\s*\/\/\s*@janela\s+(\w+)\s+(\w+)\s+(\w+)\s+(\w+)\s*$/.exec(lines[routine.at.line - 2] ?? "");
+        if (annotation) routine.window = annotation.slice(1);
         if (routines.has(routine.name)) fail("syntax", routine.at, "Rotina duplicada: " + routine.label + ".");
         routines.set(routine.name, routine);
       }
@@ -1516,9 +1545,12 @@ const defaultPrograms = {
   c: `#include <stdio.h>
 #define N 10
 
+// @janela matriz topo esquerda lado
 int quadrado_de_uns(int matriz[][N], int topo, int esquerda, int lado) {
-    for (int linha = topo; linha < topo + lado; linha++) {
-        for (int coluna = esquerda; coluna < esquerda + lado; coluna++) {
+    int fim_linha = topo + lado;
+    int fim_coluna = esquerda + lado;
+    for (int linha = topo; linha < fim_linha; linha++) {
+        for (int coluna = esquerda; coluna < fim_coluna; coluna++) {
             if (matriz[linha][coluna] == 0) {
                 return 0;
             }
@@ -1541,21 +1573,34 @@ int main(void) {
         {0, 1, 0, 1, 1, 0, 0, 1, 1, 0}
     };
 
-    // O primeiro quadrado válido é o maior.
-    for (int lado = N; lado >= 1; lado--) {
-        for (int topo = 0; topo <= N - lado; topo++) {
-            for (int esquerda = 0; esquerda <= N - lado; esquerda++) {
-                if (quadrado_de_uns(matriz, topo, esquerda, lado)) {
-                    // O enunciado numera linhas e colunas a partir de 1.
-                    printf("(%d,%d) (%d,%d)\\n",
-                           topo + 1, esquerda + 1,
-                           topo + lado, esquerda + lado);
-                    return 0;
+    int maior = 0, melhor_topo = 0, melhor_esquerda = 0;
+
+    // Testa todas as posições de cada tamanho, começando por 1 × 1.
+    for (int lado = 1; lado <= N; lado++) {
+        int ultimo = N - lado;
+        int encontrou = 0;
+        for (int topo = 0; topo <= ultimo; topo++) {
+            for (int esquerda = 0; esquerda <= ultimo; esquerda++) {
+                if (quadrado_de_uns(matriz, topo, esquerda, lado) && !encontrou) {
+                    encontrou = 1;
+                    melhor_topo = topo;
+                    melhor_esquerda = esquerda;
                 }
             }
         }
+        // Uma janela maior conteria uma janela válida deste tamanho.
+        if (!encontrou) break;
+        maior = lado;
     }
-    printf("A matriz não contém 1.\\n");
+
+    if (maior > 0) {
+        // O enunciado numera linhas e colunas a partir de 1.
+        printf("(%d,%d) (%d,%d)\\n",
+               melhor_topo + 1, melhor_esquerda + 1,
+               melhor_topo + maior, melhor_esquerda + maior);
+    } else {
+        printf("A matriz não contém 1.\\n");
+    }
     return 0;
 }`,
   pascal: `program PercorreMatriz;
@@ -1610,16 +1655,25 @@ function buildPlaybackSteps(events) {
     return [texts[0], texts[1], texts[third], texts.at(-1)].join(" ");
   }
 
+  const endings = new Map();
+  events.forEach((event, index) => {
+    if (event.kind === "return" && event.region) endings.set(event.region.id, index);
+  });
   const steps = [];
   let pending = 0;
   let focus = [];
   for (let from = 0; from < events.length;) {
     const activity = events[from].activity;
     let to = from + 1;
-    if (activity) {
-      while (events[to]?.activity?.id === activity.id) to++;
+    const window = events[from].kind === "call" ? events[from].region : null;
+    const windowEnd = window ? endings.get(window.id) : undefined;
+    if (windowEnd !== undefined) {
+      to = windowEnd + 1;
+      while (events[to]?.activity?.id === activity?.id && events[to]?.kind === "branch") to++;
+    } else if (activity) {
+      while (events[to]?.activity?.id === activity.id && !events[to].region) to++;
     } else {
-      while (events[to] && !events[to].activity && !["start", "finish", "diagnostic"].includes(events[to].kind)
+      while (events[to] && !events[to].activity && !events[to].region && !["start", "finish", "diagnostic"].includes(events[to].kind)
         && !["start", "finish", "diagnostic"].includes(events[from].kind)) to++;
     }
     const records = events.slice(from, to);
@@ -1629,7 +1683,9 @@ function buildPlaybackSteps(events) {
     }
 
     const last = steps.at(-1);
-    const targets = records.filter(event => event.target);
+    const accessed = records.filter(event => event.target);
+    const lastRead = accessed.at(-1);
+    const targets = windowEnd === undefined ? accessed : lastRead ? [lastRead] : [];
     const echo = primary?.kind === "read" && pending === from && last?.kind === "write"
       && records.some(event => event.kind === "output") && records.every(event => ["read", "output"].includes(event.kind))
       && targets.every(({target}) => last.targets.some(event => event.kind === "write" && event.target.storage === target.storage && event.target.offset === target.offset));
@@ -1647,11 +1703,13 @@ function buildPlaybackSteps(events) {
       const visible = primary.kind === "call" ? descriptions(records.filter(event => event.kind !== "declare")) : texts;
       const message = primary.kind === "read" && visible.length === 1 ? visible[0].replace(/^Leitura de /, "") : summary(visible, primary);
       steps.push({
-        from: pending, end: to - 1, kind: primary.kind,
+        from: pending, end: to - 1, kind: window ? "window" : primary.kind,
         at: boundary ? primary.at : activity?.at ?? primary.at,
         category: primary.category, target: targets.at(-1)?.target, targets, focus,
         frame: events[to - 1].frame,
-        message: boundary ? primary.message : message || primary.message,
+        message: window ? (events[windowEnd]?.region.status === "valid" ? "A função aceitou a janela." :
+          events[windowEnd]?.region.status === "invalid" ? "A função rejeitou a janela." : "Verificação da janela.") :
+          boundary ? primary.message : message || primary.message,
         details
       });
       pending = to;
@@ -1678,7 +1736,7 @@ const canLoadWorkerFile = Boolean(document.currentScript?.src) && location.proto
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(element => [element.id, element]));
 const eventLabels = {
   start: "Início", finish: "Fim", declare: "Declaração", read: "Leitura", write: "Atribuição",
-  compare: "Comparação", compute: "Cálculo", branch: "Controle", call: "Chamada", return: "Retorno",
+  window: "Janela", compare: "Comparação", compute: "Cálculo", branch: "Controle", call: "Chamada", return: "Retorno",
   scope: "Escopo", input: "Entrada", output: "Saída", statement: "Instrução"
 };
 const diagnostics = {
@@ -1806,11 +1864,11 @@ function markLine(at, fault) {
 }
 
 function blankState() {
-  return {bindings: new Map(), stores: new Map(), traversal: new Map(), output: ""};
+  return {bindings: new Map(), stores: new Map(), traversal: new Map(), regions: new Map(), bestRegions: new Map(), output: ""};
 }
 
 function cloneState(state) {
-  return {bindings: new Map(state.bindings), stores: new Map(state.stores), traversal: new Map(state.traversal), output: state.output};
+  return {bindings: new Map(state.bindings), stores: new Map(state.stores), traversal: new Map(state.traversal), regions: new Map(state.regions), bestRegions: new Map(state.bestRegions), output: state.output};
 }
 
 function applyEvent(state, event) {
@@ -1823,6 +1881,8 @@ function applyEvent(state, event) {
       if (binding && ![...state.bindings.values()].some(item => item.storage === binding.storage)) {
         state.stores.delete(binding.storage);
         state.traversal.delete(binding.storage);
+        state.regions.delete(binding.storage);
+        state.bestRegions.delete(binding.storage);
       }
     }
     if (change.op === "set") {
@@ -1837,6 +1897,12 @@ function applyEvent(state, event) {
   if (event.target && !event.target.invalid) {
     state.traversal.delete(event.target.storage);
     state.traversal.set(event.target.storage, {target: event.target, frame: event.frame, kind: event.kind});
+  }
+  if (event.region) {
+    const region = event.region;
+    state.regions.set(region.storage, region);
+    const best = state.bestRegions.get(region.storage);
+    if (region.status === "valid" && (!best || region.size > best.size)) state.bestRegions.set(region.storage, region);
   }
   state.output += event.output ?? "";
 }
@@ -1917,6 +1983,28 @@ function markMatrixAxes(matrix, row, column, width) {
   }
 }
 
+function markRegion(grid, region, bounds, width) {
+  for (const cell of grid.regionCells) delete cell.dataset.window;
+  grid.regionCells = [];
+  const caption = ui["matrix-region"];
+  caption.hidden = !region;
+  if (!region) return;
+  const {row, column, size, status} = region;
+  const rowOffset = row - bounds[0].lo;
+  const columnOffset = column - bounds[1].lo;
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const cell = grid.cells[(rowOffset + r) * width + columnOffset + c];
+      cell.dataset.window = status;
+      grid.regionCells.push(cell);
+    }
+  }
+  const label = {checking: "Em verificação", valid: "Válida", invalid: "Inválida", checked: "Verificada", best: "Maior janela válida"};
+  caption.dataset.status = status;
+  caption.textContent = label[status] + " · " + size + " × " + size +
+    " · (" + row + ", " + column + ") a (" + (row + size - 1) + ", " + (column + size - 1) + ")";
+}
+
 function renderMatrix(item, state, step) {
   ui["matrix-empty"].hidden = Boolean(item);
   ui["matrix-wrap"].hidden = !item;
@@ -1936,6 +2024,8 @@ function renderMatrix(item, state, step) {
   const latest = accesses.at(-1);
   const lastAccess = state.traversal.get(item.storage);
   const invalid = latest?.target.invalid;
+  const best = matrix && step?.kind === "finish" ? state.bestRegions.get(item.storage) : null;
+  const region = matrix ? (best ? {...best, status: "best"} : state.regions.get(item.storage)) : null;
   ui["matrix-caption"].textContent = title;
   ui["matrix-note"].hidden = !invalid;
   if (invalid) ui["matrix-note"].textContent = "Tentativa de acesso ao índice " + latest.target.indices.join(", ") + ".";
@@ -1967,11 +2057,12 @@ function renderMatrix(item, state, step) {
     }
     ui.matrix.replaceChildren(table);
     highlightedMatrix = {
-      key, cells, leftHeaders, topHeaders, values: null, active: [],
+      key, cells, leftHeaders, topHeaders, values: null, active: [], regionCells: [],
       row: -1, column: -1, rowCells: [], columnCells: [], axisHeaders: []
     };
   }
-  const [rowAxis = -1, columnAxis = -1] = matrixAxes(item, state, step, latest?.target);
+  markRegion(highlightedMatrix, region, bounds, width);
+  const [rowAxis = -1, columnAxis = -1] = best ? [] : matrixAxes(item, state, step, latest?.target);
   markMatrixAxes(highlightedMatrix, rowAxis, columnAxis, width);
   const {cells, leftHeaders, topHeaders, active} = highlightedMatrix;
   for (const element of active) {
@@ -1989,7 +2080,7 @@ function renderMatrix(item, state, step) {
   }
   const focus = step?.focus.filter(event => event.target.storage === item.storage) ?? [];
   const marked = new Map();
-  for (const access of focus.length ? focus : lastAccess ? [lastAccess] : []) {
+  for (const access of best ? [] : focus.length ? focus : lastAccess ? [lastAccess] : []) {
     const offset = access.target.offset;
     if (offset === undefined) continue;
     const operation = access.kind === "diagnostic" ? "error" : access.kind === "write" ? "write" : "read";
