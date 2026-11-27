@@ -109,7 +109,7 @@ test("returns scanf conversion results and honors Pascal readln line boundaries"
 });
 
 test("default programs traverse all matrix cells and trace the index variables", () => {
-  for (const [language, source] of Object.entries(defaultPrograms)) {
+  for (const [language, source] of Object.entries({pascal: defaultPrograms.pascal})) {
     const result = run(source, language);
     assert.equal(result.status, "complete", result.events.at(-1).message);
     const reads = result.events.filter(event => event.kind === "read");
@@ -124,7 +124,7 @@ test("default programs traverse all matrix cells and trace the index variables",
 });
 
 test("playback combines loop checks and display output with one visit per matrix cell", () => {
-  for (const [language, source] of Object.entries(defaultPrograms)) {
+  for (const [language, source] of Object.entries({pascal: defaultPrograms.pascal})) {
     const {events} = run(source, language);
     const steps = buildPlaybackSteps(events);
     assert.equal(steps.length, 15);
@@ -172,4 +172,24 @@ test("playback keeps the final diagnostic and the last valid location", () => {
   assert.equal(terminal.target.indices[0], 2);
   assert.equal(terminal.focus.at(-1).target.offset, 1);
   assert.equal(terminal.end, events.length - 1);
+});
+
+test("C default finds the unique largest square in the 10 × 10 exam case", () => {
+  const result = run(defaultPrograms.c, "c");
+  assert.equal(result.status, "complete", result.events.at(-1).message);
+  assert.equal(output(result), "(4,5) (7,8)\n");
+  const allocation = result.events.flatMap(event => event.changes ?? []).find(change => Array.isArray(change.value));
+  assert.equal(allocation.value.length, 100);
+  const candidates = [];
+  for (let size = 10; size >= 4; size--) {
+    for (let row = 0; row <= 10 - size; row++) {
+      for (let col = 0; col <= 10 - size; col++) {
+        const rows = Array.from({length: size}, (_, index) => (row + index) * 10 + col);
+        if (rows.every(start => allocation.value.slice(start, start + size).every(value => value === 1))) {
+          candidates.push([size, row, col]);
+        }
+      }
+    }
+  }
+  assert.deepEqual(candidates, [[4, 3, 4]]);
 });

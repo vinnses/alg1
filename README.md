@@ -1,6 +1,6 @@
 # Laboratório de Algoritmos
 
-Teste de mesa visual para vetores e matrizes. Escolha C ou Pascal, abra um arquivo-fonte ou edite o percurso de matriz inicial. A visualização acompanha a linha e a coluna do percurso e mantém em destaque a última célula até o próximo acesso. O player reúne as operações da mesma instrução em um passo. As checagens do laço aparecem nos detalhes e a saída se atualiza ao longo da reprodução. **Salvar código** baixa o texto do editor como arquivo da linguagem selecionada. Use **Entrada e saída esperada** para fornecer dados lidos pelo programa e comparar sua saída com um caso de teste.
+Teste de mesa visual para vetores e matrizes. Escolha C ou Pascal, abra um arquivo-fonte ou edite o código inicial. Em C, o laboratório abre com a busca da maior submatriz quadrada de uns em uma matriz 10 × 10. O resultado esperado tem cantos em `(4,5)` e `(7,8)`, com a numeração do enunciado a partir de 1. A visualização acompanha a linha e a coluna do percurso e mantém em destaque a última célula até o próximo acesso. O player reúne as operações da mesma instrução em um passo. As checagens do laço aparecem nos detalhes e a saída se atualiza ao longo da reprodução. **Salvar código** baixa o texto do editor como arquivo da linguagem selecionada. Use **Entrada e saída esperada** para fornecer dados lidos pelo programa e comparar sua saída com um caso de teste.
 
 ## Abrir
 

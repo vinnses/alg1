@@ -112,7 +112,7 @@ input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .viewport-card { display: flex; flex-direction: column; }
 .matrix-viewport { flex: 1; overflow: auto; max-height: 30rem; display: grid; align-content: safe center; justify-items: start; padding: .65rem 1rem .85rem; background: radial-gradient(ellipse at 50% 25%, #1d2237, var(--surface) 78%); }
 .matrix-viewport > .empty { align-self: center; justify-self: center; max-width: 23rem; text-align: center; }
-#matrix-wrap { width: 100%; display: grid; justify-items: center; }
+#matrix-wrap { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 #matrix { position: relative; max-width: 100%; overflow: auto; }
 .matrix-caption { color: var(--muted); font: .81rem var(--mono); margin-bottom: .25rem; }
 .matrix { border-spacing: .3rem; font: .79rem var(--mono); text-align: center; }
@@ -1514,20 +1514,48 @@ function createAlgRuntime(syntax) {
 
 const defaultPrograms = {
   c: `#include <stdio.h>
+#define N 10
+
+int quadrado_de_uns(int matriz[][N], int topo, int esquerda, int lado) {
+    for (int linha = topo; linha < topo + lado; linha++) {
+        for (int coluna = esquerda; coluna < esquerda + lado; coluna++) {
+            if (matriz[linha][coluna] == 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 int main(void) {
-    int matriz[3][4] = {
-        {1,  2,  3,  4},
-        {5,  6,  7,  8},
-        {9, 10, 11, 12}
+    int matriz[N][N] = {
+        {1, 0, 1, 1, 0, 1, 0, 1, 0, 1},
+        {1, 1, 0, 1, 0, 0, 1, 1, 0, 0},
+        {0, 1, 1, 0, 1, 1, 0, 1, 1, 0},
+        {1, 0, 1, 0, 1, 1, 1, 1, 0, 1},
+        {0, 1, 0, 1, 1, 1, 1, 1, 1, 0},
+        {1, 1, 1, 0, 1, 1, 1, 1, 0, 1},
+        {1, 1, 0, 0, 1, 1, 1, 1, 1, 0},
+        {0, 1, 1, 1, 0, 1, 1, 0, 1, 1},
+        {1, 0, 1, 0, 1, 0, 1, 1, 0, 1},
+        {0, 1, 0, 1, 1, 0, 0, 1, 1, 0}
     };
 
-    for (int linha = 0; linha < 3; linha++) {
-        for (int coluna = 0; coluna < 4; coluna++) {
-            printf("%d ", matriz[linha][coluna]);
+    // O primeiro quadrado válido é o maior.
+    for (int lado = N; lado >= 1; lado--) {
+        for (int topo = 0; topo <= N - lado; topo++) {
+            for (int esquerda = 0; esquerda <= N - lado; esquerda++) {
+                if (quadrado_de_uns(matriz, topo, esquerda, lado)) {
+                    // O enunciado numera linhas e colunas a partir de 1.
+                    printf("(%d,%d) (%d,%d)\\n",
+                           topo + 1, esquerda + 1,
+                           topo + lado, esquerda + lado);
+                    return 0;
+                }
+            }
         }
-        printf("\\n");
     }
+    printf("A matriz não contém 1.\\n");
     return 0;
 }`,
   pascal: `program PercorreMatriz;

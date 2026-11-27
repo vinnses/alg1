@@ -103,7 +103,7 @@ input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .viewport-card { display: flex; flex-direction: column; }
 .matrix-viewport { flex: 1; overflow: auto; max-height: 30rem; display: grid; align-content: safe center; justify-items: start; padding: .65rem 1rem .85rem; background: radial-gradient(ellipse at 50% 25%, #1d2237, var(--surface) 78%); }
 .matrix-viewport > .empty { align-self: center; justify-self: center; max-width: 23rem; text-align: center; }
-#matrix-wrap { width: 100%; display: grid; justify-items: center; }
+#matrix-wrap { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 #matrix { position: relative; max-width: 100%; overflow: auto; }
 .matrix-caption { color: var(--muted); font: .81rem var(--mono); margin-bottom: .25rem; }
 .matrix { border-spacing: .3rem; font: .79rem var(--mono); text-align: center; }

@@ -2,20 +2,48 @@
 
 const defaultPrograms = {
   c: `#include <stdio.h>
+#define N 10
+
+int quadrado_de_uns(int matriz[][N], int topo, int esquerda, int lado) {
+    for (int linha = topo; linha < topo + lado; linha++) {
+        for (int coluna = esquerda; coluna < esquerda + lado; coluna++) {
+            if (matriz[linha][coluna] == 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 int main(void) {
-    int matriz[3][4] = {
-        {1,  2,  3,  4},
-        {5,  6,  7,  8},
-        {9, 10, 11, 12}
+    int matriz[N][N] = {
+        {1, 0, 1, 1, 0, 1, 0, 1, 0, 1},
+        {1, 1, 0, 1, 0, 0, 1, 1, 0, 0},
+        {0, 1, 1, 0, 1, 1, 0, 1, 1, 0},
+        {1, 0, 1, 0, 1, 1, 1, 1, 0, 1},
+        {0, 1, 0, 1, 1, 1, 1, 1, 1, 0},
+        {1, 1, 1, 0, 1, 1, 1, 1, 0, 1},
+        {1, 1, 0, 0, 1, 1, 1, 1, 1, 0},
+        {0, 1, 1, 1, 0, 1, 1, 0, 1, 1},
+        {1, 0, 1, 0, 1, 0, 1, 1, 0, 1},
+        {0, 1, 0, 1, 1, 0, 0, 1, 1, 0}
     };
 
-    for (int linha = 0; linha < 3; linha++) {
-        for (int coluna = 0; coluna < 4; coluna++) {
-            printf("%d ", matriz[linha][coluna]);
+    // O primeiro quadrado válido é o maior.
+    for (int lado = N; lado >= 1; lado--) {
+        for (int topo = 0; topo <= N - lado; topo++) {
+            for (int esquerda = 0; esquerda <= N - lado; esquerda++) {
+                if (quadrado_de_uns(matriz, topo, esquerda, lado)) {
+                    // O enunciado numera linhas e colunas a partir de 1.
+                    printf("(%d,%d) (%d,%d)\\n",
+                           topo + 1, esquerda + 1,
+                           topo + lado, esquerda + lado);
+                    return 0;
+                }
+            }
         }
-        printf("\\n");
     }
+    printf("A matriz não contém 1.\\n");
     return 0;
 }`,
   pascal: `program PercorreMatriz;
