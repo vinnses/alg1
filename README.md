@@ -23,7 +23,7 @@ docker compose -f compose.funnel.yaml up -d --build
 docker compose -f compose.funnel.yaml exec -T tailscale tailscale funnel status
 ```
 
-A chave de cadastro é lida do arquivo `/work/arg1_tailscale`. O volume `tailscale-state` preserva a identidade `alg1` entre reinicializações. O laboratório é servido pelo Funnel em [alg1.tail6629d6.ts.net](https://alg1.tail6629d6.ts.net/).
+A chave de cadastro é lida do arquivo `/work/alg1_tailscale`. O volume `tailscale-state` preserva a identidade `alg1` entre reinicializações. O laboratório é servido pelo Funnel em [alg1.tail6629d6.ts.net](https://alg1.tail6629d6.ts.net/).
 
 ## Caderno, provas e ajuda de estudo
 

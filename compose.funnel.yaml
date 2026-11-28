@@ -24,7 +24,7 @@ services:
 
 secrets:
   alg1_tailscale:
-    file: /work/arg1_tailscale
+    file: /work/alg1_tailscale
 
 volumes:
   tailscale-state:
