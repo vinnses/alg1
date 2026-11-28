@@ -1,0 +1,14 @@
+{
+  "id": "prova-2012-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2012.1 · Prova 2 · Questão 1",
+  "enunciado": "Calcule a média dos algarismos do inteiro lido. Imprima com duas casas decimais.",
+  "referencia": "Prova 2012.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2012.1.2.pdf",
+  "caso": {
+    "entrada": "19825\n",
+    "saida": "5.00\n"
+  },
+  "solucao": "solucoes/prova-2012-1-2-q1.pas"
+}

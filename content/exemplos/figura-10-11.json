@@ -1,0 +1,24 @@
+{
+  "id": "figura-10-11",
+  "capitulo": 10,
+  "secao": "10.2.4",
+  "pagina": 238,
+  "paginaPdf": 249,
+  "figura": "10.11",
+  "titulo": "Produto escalar de uma linha da matriz por uma coluna da outra",
+  "tipos": [
+    "fragmento"
+  ],
+  "nomes": [],
+  "fonte": "            (* considerando I e J fixos *) begin\n        soma:= 0;\n         for k:= 1 to m do\n                 soma:= soma + A[I ,k] * B[k,J];\n         prod_escalar:= soma;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.2.4, p. 238, figura 10.11. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=249\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_11;\n{$mode objfpc}{$R+}\ntype matriz = array[0..2, 0..2] { No livro: 0..8, 0..8. Reduzido para a amostra. } of Integer;\nvar a,b: matriz;\nfunction prod_escalar(i,j,m: Integer): Integer;\nvar soma,k: Integer;\n(* considerando I e J fixos *) begin\n        soma:= 0;\n         for k:= 1 to m do\n                 soma:= soma + A[I ,k] * B[k,J];\n         prod_escalar:= soma;\nend;\n\nbegin\n  a[1,1]:=2; a[1,2]:=3; b[1,1]:=4; b[2,1]:=5;\n  writeln(prod_escalar(1,1,2))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "23\n"
+}

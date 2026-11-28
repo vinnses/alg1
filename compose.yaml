@@ -1,0 +1,7 @@
+name: laboratorio-alg1
+services:
+  web:
+    build: .
+    ports:
+      - "${ALG1_BIND:-127.0.0.1}:${ALG1_PORT:-8086}:8080"
+    restart: unless-stopped

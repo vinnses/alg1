@@ -1,0 +1,26 @@
+{
+  "id": "figura-10-13",
+  "capitulo": 10,
+  "secao": "10.2.5",
+  "pagina": 239,
+  "paginaPdf": 250,
+  "figura": "10.13",
+  "titulo": "Copiando matrizes",
+  "tipos": [
+    "program"
+  ],
+  "nomes": [
+    "copiando_matriz"
+  ],
+  "fonte": "program copiando_matriz;\nvar m, w: array [1..50 ,1..10] of real;\n       i , j : integer;\nbegin\n       for i:= 1 to 10 do\n              for j:= 1 to 10 do\n                    m[ i , j]:= w[ i , j ];\nend.\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.2.5, p. 239, figura 10.13. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=250\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram copiando_matriz;\nvar m, w: array[1..10, 1..10] { No livro: 1..50 ,1..10. Reduzido para a amostra. } of real;\n       i , j : integer;\nbegin\n  w[1,1]:=2; w[10,10]:=8;\n       for i:= 1 to 10 do\n              for j:= 1 to 10 do\n                    m[ i , j]:= w[ i , j ];\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "Dois elementos da origem foram preenchidos para tornar a cópia visível no teste de mesa.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": ""
+}

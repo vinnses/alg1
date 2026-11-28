@@ -1,0 +1,14 @@
+{
+  "id": "prova-2005-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2005.2 · Prova 2 · Questão 1",
+  "enunciado": "Aplique as operações de inserção e remoção a um vetor de reais e mantenha a ordem crescente. O código 0 encerra a leitura.",
+  "referencia": "Prova 2005.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2005.2.2.pdf",
+  "caso": {
+    "entrada": "1 45.3\n1 34.3\n1 40.8\n2 34.3\n0\n",
+    "saida": "Vetor resultante\n40.80 45.30\n"
+  },
+  "solucao": "solucoes/prova-2005-2-2-q1.pas"
+}

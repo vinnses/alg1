@@ -1,0 +1,14 @@
+{
+  "id": "prova-2008-1-3-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2008.1 · Prova 3 · Questão 2",
+  "enunciado": "Dobre a velocidade das gotas que começam na primeira linha. Quando uma gota rápida alcança uma lenta, mantenha somente a rápida. O programa recebe a mesma entrada da questão 1.",
+  "referencia": "Prova 2008.1.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2008.1.3.pdf",
+  "caso": {
+    "entrada": "4 3\n1 2\n2 2\n8 7\n0 0\n",
+    "saida": "Tempo 0\n.G.\n.G.\n...\n...\nTempo 1\n...\n...\n.G.\n...\nTempo 2\n...\n...\n...\n...\n"
+  },
+  "solucao": "solucoes/livro-10-6-5-5.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2020-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2020.2 · Prova 2 · Questão 1",
+  "enunciado": "Remova uma quantidade de elementos consecutivos a partir de uma posição. Leia o vetor até zero e depois a quantidade e a posição. Se o trecho não couber no vetor, conserve-o.",
+  "referencia": "Prova 2020.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2020.2.2.pdf",
+  "caso": {
+    "entrada": "10 56 12 15 8 33 98 13 0\n3 2\n",
+    "saida": "10 8 33 98 13\n"
+  },
+  "solucao": "solucoes/prova-2020-2-2-q1.pas"
+}

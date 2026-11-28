@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-15",
+  "capitulo": 12,
+  "secao": "12.1.2",
+  "pagina": 297,
+  "paginaPdf": 308,
+  "figura": "12.15",
+  "titulo": "Diferença entre conjuntos",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "diferenca"
+  ],
+  "fonte": "function diferenca (c1, c2: conjunto): conjunto;\n(* Obtem a diferenca dos conjuntos c1 e c2 (c1 - c2). *)\n(* Custo: linear por causa da ordenacao. *)\nvar i ,j ,k: longint; dif : conjunto;\nbegin\n       inicializar_conjunto (dif);\n       i:= 1; j:= 1; k:= 0;\n       while (i <= c1.card) and (j <= c2.card) do\n              if c1.v[ i ] < c2.v[ j ] then\n             begin\n                    k:= k + 1;\n                    dif .v[k]:= c1.v[ i ];\n                     i:= i + 1;\n             end\n              else if c1.v[ i ] > c2.v[ j ] then\n                    j:= j + 1\n              else (* sao iguais *)\n             begin\n                     i:= i + 1;\n                    j:= j + 1;\n             end;\n              (* se ainda tem elementos em c1, copia *)\n              for j:= i to c1.card do\n             begin\n                    k:= k + 1;\n                    dif .v[k]:= c1.v[ j ];\n             end;\n              dif .card:= k;\n       diferenca:= dif ;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.2, p. 297, figura 12.15. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=308\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_15;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..2] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nprocedure inicializar_conjunto (var c: conjunto);\n(* Cria um conjunto vazio. Deve ser chamado antes de qualquer operacao no conjunto. *)\n(* Custo: constante. *)\nbegin\n       c.card:= 0;\nend;\nfunction diferenca (c1, c2: conjunto): conjunto;\n(* Obtem a diferenca dos conjuntos c1 e c2 (c1 - c2). *)\n(* Custo: linear por causa da ordenacao. *)\nvar i ,j ,k: longint; dif : conjunto;\nbegin\n       inicializar_conjunto (dif);\n       i:= 1; j:= 1; k:= 0;\n       while (i <= c1.card) and (j <= c2.card) do\n              if c1.v[ i ] < c2.v[ j ] then\n             begin\n                    k:= k + 1;\n                    dif .v[k]:= c1.v[ i ];\n                     i:= i + 1;\n             end\n              else if c1.v[ i ] > c2.v[ j ] then\n                    j:= j + 1\n              else (* sao iguais *)\n             begin\n                     i:= i + 1;\n                    j:= j + 1;\n             end;\n              (* se ainda tem elementos em c1, copia *)\n              for j:= i to c1.card do\n             begin\n                    k:= k + 1;\n                    dif .v[k]:= c1.v[ j ];\n             end;\n              dif .card:= k;\n       diferenca:= dif ;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  r:=diferenca(a,b); writeln(r.card)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "1\n"
+}

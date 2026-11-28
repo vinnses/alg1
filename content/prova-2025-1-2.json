@@ -1,0 +1,15 @@
+{
+  "id": "prova-2025-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2025.1 · Prova 2",
+  "enunciado": "     Segunda Prova de Algoritmos e Estruturas de Dados 1\n                                            28/05/2025\n\n      Questão 1. [50 pontos] Dado um vetor Contendo apenas números inteiros não negativos,\nsua tarefa é encontrar uma subsequência do vetor (uma sequência contígua de elementos) cuja\nsoma seja igual a um valor especificado, chamado de alvo. Você deve escrever um programa\ncompleto em Free Pascal que leia uma sequência de inteiros não negativos terminada com\no valor zero e um valor alvo. A sequência tem no máximo 200 elementos. Como saída, o\nprograma deve escrever se a subsequência foi encontrada ou não. Caso a soma seja encontrada,\ndevem ser escritos também os índices dos elementos que iniciam e terminam a subsequência. Se\nhouver mais de uma subsequência, a saída deve ser aquela que tem o menor índice de início.\nNo primeiro exemplo abaixo, as subsequências [2,4] e [4,5] tem soma 12. A saída esperada é\n2,4).                                               E\nentrada:                           entrada:\n1 203) 70556)                      12    3.4   57607)\n12                                 15\n\nsaída:                             saída:\n 24                                abs\n\n\n\n     Questão 2. [50 pontos) Escreva uma função e\n que recebe um vetor de tamanho (n — 1), contendo\n clusive).    Este vetor representa uma sequênciadde\n repetidos, em uma ordem arbitrária, e com.\n valor faltante e retorná-lo como resultado)\n\n      emplo    1:\n\n V=      [1,2,3,5]\n\n Saída       esperad",
+  "referencia": "Prova 2025.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2025.1.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2025-1-2-q1",
+    "prova-2025-1-2-q2"
+  ],
+  "solucao": null
+}

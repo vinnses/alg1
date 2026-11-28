@@ -1,0 +1,14 @@
+{
+  "id": "prova-2005-2-2-q3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2005.2 · Prova 2 · Questão 3",
+  "enunciado": "Leia duas sequências de caracteres, cada uma terminada por ponto, e procure a primeira ocorrência da segunda na primeira.",
+  "referencia": "Prova 2005.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2005.2.2.pdf",
+  "caso": {
+    "entrada": "metodo.todo.\n",
+    "saida": "O segundo string comeca na posicao 3 do primeiro.\n"
+  },
+  "solucao": "solucoes/prova-2005-2-2-q3.pas"
+}

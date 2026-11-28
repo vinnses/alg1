@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-9",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 9",
+  "enunciado": "9. Faça um programa em Pascal que leia um número inteiro positivo n e em se-\n     quida leia uma sequência de N números quaisquer e imprima quantos números\n     distintos compõe a sequência e o número de vezes que cada um deles ocorre na\n     mesma. Use ao máximo funções e procedimentos adequados.\n\n         Exemplo de entrada     Saída esperada\n         5\n         12323                  a sequência tem três números distintos, 1, 2 e 3.\n                                Ocorrências:\n                                1 ocorre 1 vez\n                                2 ocorre 2 vezes\n                                3 ocorre 2 vezes",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 215. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=226",
+  "caso": {
+    "entrada": "5\n1 2 3 2 3\n",
+    "saida": "3 distintos\n1 ocorre 1 vez(es)\n2 ocorre 2 vez(es)\n3 ocorre 2 vez(es)\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-9.pas"
+}

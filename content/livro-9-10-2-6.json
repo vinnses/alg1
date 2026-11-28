@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-6",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 6",
+  "enunciado": "6. Este problema é muito parecido com o anterior, mas desta o vetor lido do te-\n     clado está garantidamente em ordem crescente de valores e você deve modificar\n     o procedimento feito no exercício anterior para garantir que a saída continue\n     ordenada.\n\n                       Exemplos de entradas    Saídas esperadas\n                       4\n                       -2 -7 7 2\n                       -7                      -2 2 7\n                       7\n                       1 3 4 8 8 10 15\n                       4                       1 3 8 8 10 15",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 215. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=226",
+  "caso": {
+    "entrada": "7\n1 3 4 8 8 10 15\n4\n",
+    "saida": "1 3 4 8 10 15\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-6.pas"
+}

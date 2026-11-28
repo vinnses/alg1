@@ -1,0 +1,16 @@
+{
+  "id": "prova-2006-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2006.1 · Prova 2",
+  "enunciado": "    Segunda Prova de Algoritmos e Estruturas de Dados I\n                                        19/05/2006\n\nPerguntas comuns e suas respostas:\n\n   • P: Tenho uma dúvida na questão tal.\n     R: A compreensão do enunciado faz parte da prova.\n\n   • P: Posso consultar algum material próprio ou de algum colega?\n     R: A prova é individual e sem consulta. Qualquer tentativa de fraude acarretará\n     abertura de processo administrativo na UFPR.\n\n   • P: Posso fazer a prova a lapis?\n     A prova é um documento, portanto deve ser feita à caneta.\n\n   • P: O que será corrigido?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração\n     dos tipos, os nomes das variáveis, a endentação, e, evidentemente, a clareza. Modu-\n     laridade, funções e procedimentos, são de particular importância nesta prova, ainda\n     que o enunciado não deixe isto explı́cito.\n\nQuestões (Valores entre parênteses. Total 100 pontos):\n\n  1. (20 pontos) Escreva um programa em Pascal que leia os seguintes valores: um inteiro\n     B, um inteiro N (1 ≤ N ≤ 10), e N valores inteiros. A idéa é que estes valores\n     sejam entendidos como a representação de um número não negativo na base B. Estes\n     valores deverão ser inseridos em um vetor de tamanho N + 1, onde a primeira posição\n     armazena a base B e as outras N posições o restante dos números lidos. Note que o\n     intervalo de valores possı́veis para cada dı́gito na base B é [0, B − 1]. Seu programa\n     deve retornar o valor em decimal do número representado no vetor. Se o número\n     representado no vetor não for válido na base B então deverá ser retornado o código de\n     erro “-1”. Por exemplo, se B = 3 o número 2102 na base 3 equivale ao valor decimal\n     65; se B = 4 o número 35 é inválido na base 4.\n\n  2. (35 pontos) Escreva um programa em Pascal que leia uma sequência de N valores reais\n     (N ≤ 100) e os insira num vetor. A sequência termina quando o valor lido for 0. O\n     programa deve escrever o valor da divisão da soma dos valores positivos pela soma dos\n     valores negativos que estão armazenados no vetor. Cuidado com divisões por zero.\n\n  3. (45 pontos) Faça um programa em Pascal que leia dois vetores de números reais e\n     descubra se um deles é permutação do outro, isto é, se eles tem os mesmos elementos,\n     ainda que em ordem diferente. A quantidade de elementos lidos em cada vetor é no\n     máximo 100, e cada sequência termina quando o valor 0 é digitado. Seu programa\n     deverá ordenar os vetores e em seguida compará-los.",
+  "referencia": "Prova 2006.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2006.1.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2006-1-2-q1",
+    "prova-2006-1-2-q2",
+    "prova-2006-1-2-q3"
+  ],
+  "solucao": null
+}

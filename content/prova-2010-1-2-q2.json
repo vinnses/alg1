@@ -1,0 +1,14 @@
+{
+  "id": "prova-2010-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2010.1 · Prova 2 · Questão 2",
+  "enunciado": "Acrescente uma pista de ultrapassagem. Um veículo pode usá-la se houver espaço, e volta à pista original depois de passar o veículo mais lento.",
+  "referencia": "Prova 2010.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2010.1.2.pdf",
+  "caso": {
+    "entrada": "2 35 1\n0\n1 27 4\n0\n0\n1 16 2\n0\n0\n0\n0\n",
+    "saida": "6 27\n8 35\n10 16\n"
+  },
+  "solucao": "solucoes/livro-9-10-4-7.pas"
+}

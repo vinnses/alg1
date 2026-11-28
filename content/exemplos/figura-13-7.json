@@ -1,0 +1,26 @@
+{
+  "id": "figura-13-7",
+  "capitulo": 13,
+  "secao": "13.1",
+  "pagina": 320,
+  "paginaPdf": 331,
+  "figura": "13.7",
+  "titulo": "Testa se uma coordenada faz parte da borda",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "eh_borda"
+  ],
+  "fonte": "function eh_borda (i , j : longint; c: campo_minado): boolean;\n(* retorna true quando uma linha ou coluna eh uma borda *)\nbegin\n       eh_borda:= (i = 0) or (i = c.x+1) or (j = 0) or (j = c.y+1);\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 13.1, p. 320, figura 13.7. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=331\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_13_7;\n{$mode objfpc}{$R+}\nconst MAX=3; { No livro: 9. Reduzido para a amostra. }\nMINA=-1; NADA=0; BORDA=-2; VITORIA=1; DERROTA=2; EM_ANDAMENTO=3;\nSIMBOLO_MINA='@ '; SIMBOLO_SEM_MINA_VIZ=' '; SIMBOLO_ESCONDIDO='* ';\ntype quadrado = record info: LongInt; revelado: Boolean end;\nmatriz = array[0..MAX+1,0..MAX+1] of quadrado;\ncampo_minado = record\n  x,y,total_minas,falta_abrir,status: LongInt;\n  m: matriz\nend;\ncoordenada = record x,y: LongInt end;\npilha = record ini: LongInt; v: array[1..128] of coordenada end;\nvar c: campo_minado; p: pilha; e: coordenada; x,y: LongInt;\nfunction eh_borda (i , j : longint; c: campo_minado): boolean;\n(* retorna true quando uma linha ou coluna eh uma borda *)\nbegin\n       eh_borda:= (i = 0) or (i = c.x+1) or (j = 0) or (j = c.y+1);\nend;\n\nbegin\n  c.x:=3; c.y:=3; c.total_minas:=1; c.falta_abrir:=8; c.m[2,2].info:=MINA;\n  writeln(eh_borda(0,1,c)); writeln(eh_borda(2,2,c))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração compartilhada corresponde à fase de uso da rotina."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "TRUE\nFALSE\n"
+}

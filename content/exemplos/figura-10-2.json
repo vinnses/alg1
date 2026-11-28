@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-2",
+  "capitulo": 10,
+  "secao": "10.2.1",
+  "pagina": 234,
+  "paginaPdf": 245,
+  "figura": "10.2",
+  "titulo": "Procedimento para ler uma matriz",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "ler_matriz"
+  ],
+  "fonte": "procedure ler_matriz (var w: matriz; var n,m: integer);\nvar i , j : integer;\nbegin\n       read (n); (* n deve estar no intervalo 0..maxLin *)\n       read (m); (* m deve estar no intervalo 1..maxCol *)\n       for i:= 1 to n do\n              for j:= 1 to m do\n                    read (w[ i , j ]) ;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.2.1, p. 234, figura 10.2. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=245\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_2;\n{$mode objfpc}{$R+}\ntype matriz = array[0..2, 0..3] { No livro: 0..8, 0..8. Reduzido para a amostra. } of Integer;\ntype vetor_i = array[0..10] of Integer;\nvar a,b,r: matriz; v: vetor_i; n,m: Integer;\nprocedure ler_matriz (var w: matriz; var n,m: integer);\nvar i , j : integer;\nbegin\n       read (n); (* n deve estar no intervalo 0..maxLin *)\n       read (m); (* m deve estar no intervalo 1..maxCol *)\n       for i:= 1 to n do\n              for j:= 1 to m do\n                    read (w[ i , j ]) ;\nend;\n\nbegin\n  ler_matriz(a,n,m); writeln(a[1,1])\nend.\n",
+  "integral": false,
+  "entrada": "2 3\n1 4 2\n6 3 8\n",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração da matriz foi dimensionada para a demonstração.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "1\n"
+}

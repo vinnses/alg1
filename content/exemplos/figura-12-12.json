@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-12",
+  "capitulo": 12,
+  "secao": "12.1.2",
+  "pagina": 294,
+  "paginaPdf": 305,
+  "figura": "12.12",
+  "titulo": "Verifica se dois conjuntos são iguais em vetores ordenados",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "sao_iguais"
+  ],
+  "fonte": "function sao_iguais (c1, c2: conjunto): boolean;\n(* Retorna true se o conjunto c1 = c2 e false caso contrario. *)\n(* Custo: dada a ordenacao, linear. *)\nvar i : longint;\nbegin\n       if c1.card <> c2.card then\n              sao_iguais:= false\n       else\n       begin\n              i:= 1;\n             while (i <= c1.card) and (c1.v[ i ] = c2.v[ i ]) do\n                     i:= i + 1;\n              if i <= c1.card then\n                    sao_iguais:= false\n              else\n                    sao_iguais:= true;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.2, p. 294, figura 12.12. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=305\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_12;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..2] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nfunction sao_iguais (c1, c2: conjunto): boolean;\n(* Retorna true se o conjunto c1 = c2 e false caso contrario. *)\n(* Custo: dada a ordenacao, linear. *)\nvar i : longint;\nbegin\n       if c1.card <> c2.card then\n              sao_iguais:= false\n       else\n       begin\n              i:= 1;\n             while (i <= c1.card) and (c1.v[ i ] = c2.v[ i ]) do\n                     i:= i + 1;\n              if i <= c1.card then\n                    sao_iguais:= false\n              else\n                    sao_iguais:= true;\n       end;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  writeln(sao_iguais(a,b))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "FALSE\n"
+}

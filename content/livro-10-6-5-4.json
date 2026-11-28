@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-5-4",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.5 · exercício 4",
+  "enunciado": "4. Considere uma matriz A de tamanho n × m utilizada para representar gotas\n     de água (caractere G) em uma janela. A cada unidade de tempo t, as gotas\n     descem uma posição na matriz, até que atinjam a base da janela e desapareçam.\n     Considere que a chuva parou no momento em que seu programa iniciou.\n\n      Exemplo:\n\n              tempo t=0             tempo t=1                   tempo T=4\n          -----------------     -----------------           -----------------\n          |   G        G |      |               |           |               |\n          |       G       |     |   G         G |           |               |\n          |               |     |       G       |           |               |\n          |     G   G     |     |               |     ...   |               |   ...\n          |               |     |     G   G     |           |   G        G |\n          |               |     |               |           |       G       |\n          |               |     |               |           |               |\n          +++++++++++++++++     +++++++++++++++++           +++++++++++++++++\n\n      Faça um programa em Pascal que:\n\n      (a) Leia as dimensões da matriz, dois números inteiros positivos n e m e em\n          seguida leia as coordenadas iniciais das gotas de água na matriz. O canto\n          superior esquerdo da matriz (desconsiderando as bordas) possui coorde-\n          nada (1, 1). A coordenada (0, 0) indica o término da leitura. Coordenadas\n          inválidas devem ser desconsideradas.\n          Exemplo de entrada para a matriz acima (em t = 0):\n                 1 4\n                 1 13\n                 4 6\n                 2 8\n                 100 98\n                 4 10\n                 0 0\n          Note que a entrada (100, 98) deve ser descartada pois é inválida para a\n          matriz do exemplo.\n      (b) Imprima, a cada unidade de tempo t, o conteúdo da matriz A, atualizando\n          a posição das gotas G até que não reste nenhuma gota na janela.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.5, p. 263. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=274",
+  "caso": {
+    "entrada": "4 3\n1 2\n2 2\n8 7\n0 0\n",
+    "saida": "Tempo 0\n.G.\n.G.\n...\n...\nTempo 1\n...\n.G.\n.G.\n...\nTempo 2\n...\n...\n.G.\n.G.\nTempo 3\n...\n...\n...\n.G.\nTempo 4\n...\n...\n...\n...\n"
+  },
+  "solucao": "solucoes/livro-10-6-5-4.pas"
+}

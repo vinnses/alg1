@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-3-7",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.3 · exercício 7",
+  "enunciado": "7. Faça um programa em Pascal que leia um certo número indefinido de sequências\n     de números e armazene cada uma em um vetor. Para cada vetor diferente, seu\n     programa deve imprimir na saída a sequência original e a sequência gerada após\n     um processo de compactação que consiste na eliminação de todos os elementos\n     repetidos de cada sequência. Considere que a entrada de dados é feita em\n     uma sequência por linha, sendo que o primeiro elemento da linha é o tamanho\n     da sequência e os elementos restantes da linha são os elementos da sequência\n     propriamente ditos. Quando o tamanho for zero significa que terminou a entrada\n     de dados. Use ao máximo funções e procedimentos adequados.\n\n                         Exemplo de entrada     Saída esperada\n                         5 2 4 7 -1 2           2 4 7 -1 2\n                                                2 4 7 -1\n                         3111                   111\n                                                1\n                         73453451               3453451\n                                                3451\n                         0",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.3, p. 220. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=231",
+  "caso": {
+    "entrada": "5 2 4 7 -1 2\n3 1 1 1\n0\n",
+    "saida": "2 4 7 -1 2\n2 4 7 -1\n1 1 1\n1\n"
+  },
+  "solucao": "solucoes/livro-9-10-3-7.pas"
+}

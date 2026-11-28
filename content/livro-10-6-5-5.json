@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-5-5",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.5 · exercício 5",
+  "enunciado": "5. Modifique seu programa da questão anterior de modo que as gotas que estão\n     inicialmente na primeira linha da janela desçam com o dobro da velocidade das\n     outras gotas. Ou seja, as gotas que iniciam na primeira linha descem duas linhas\n     na matriz a cada instante t. As gotas mais rápidas podem encontrar gotas mais\n     lentas pelo caminho, neste caso a gota mais lenta desaparece ficando somente a\n     mais rápida.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.5, p. 264. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=275",
+  "caso": {
+    "entrada": "4 3\n1 2\n2 2\n8 7\n0 0\n",
+    "saida": "Tempo 0\n.G.\n.G.\n...\n...\nTempo 1\n...\n...\n.G.\n...\nTempo 2\n...\n...\n...\n...\n"
+  },
+  "solucao": "solucoes/livro-10-6-5-5.pas"
+}

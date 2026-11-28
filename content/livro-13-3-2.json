@@ -1,0 +1,14 @@
+{
+  "id": "livro-13-3-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 13.3 · exercício 2",
+  "enunciado": "2. Fazendo uso das boas técnicas de programação vistas durante o curso, faça um\n     programa em Pascal que implemente um jogo da velha:\n       • O jogo possui um tabuleiro composto de nove posições, na forma de uma\n         matriz de tamanho 3 por 3; cada posição pode estar vazia ou pode ser\n         ocupada pelo símbolo de um dos jogadores.\n       • Dois jogadores participam do jogo, sendo que a cada um destes é associado\n         um símbolo distinto, por exemplo: “X” e “0”.\n       • A primeira jogada é efetuada pelo jogador X; em cada jogada um dos\n         jogadores ocupa uma posição vazia do tabuleiro; os jogadores se alternam\n         a cada jogada.\n       • Um dos jogadores vence quando ocupa uma posição que completa uma\n         sequencia de três símbolos iguais em uma linha, coluna ou diagonal.\n       • O jogo termina empatado quando todas as posições do tabuleiro foram\n         ocupadas e não houve vencedor.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 13.3, p. 339. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=350",
+  "caso": {
+    "entrada": "1 1\n2 1\n1 2\n2 2\n1 3\n",
+    "saida": "X X X\n0 0 .\n. . .\nVencedor: X\n"
+  },
+  "solucao": "solucoes/livro-13-3-2.pas"
+}

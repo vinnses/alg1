@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-26",
+  "capitulo": 12,
+  "secao": "12.1.2",
+  "pagina": 303,
+  "paginaPdf": 314,
+  "figura": "12.26",
+  "titulo": "Procedure para inserir elemento em conjunto não ordenado",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "inserir_no_conjunto"
+  ],
+  "fonte": "procedure inserir_no_conjunto (x: longint; var c: conjunto);\n(* Insere o elemento x no conjunto c, na ultima posicao do vetor. *)\n(* Custo: linear por causa do teste de pertinencia. *)\nvar i : longint;\nbegin\n       if not pertence (x,c) then\n       begin\n              c.card:= c.card + 1;\n              c.v[c.card]:= x;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.2, p. 303, figura 12.26. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=314\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_26;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..3] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nfunction pertence (x: longint; c: conjunto): boolean;\n(* Retorna true se x pertence ao conjunto c e false caso contrario. *)\n(* Custo: linear. *)\nvar i : longint;\nbegin\n       pertence:= true;\n       c.v[c.card+1]:= x;\n       i:= 1;\n       while c.v[ i ] <> x do\n              i:= i + 1;\n       if i > c.card then\n              pertence:= false;\nend;\nprocedure inserir_no_conjunto (x: longint; var c: conjunto);\n(* Insere o elemento x no conjunto c, na ultima posicao do vetor. *)\n(* Custo: linear por causa do teste de pertinencia. *)\nvar i : longint;\nbegin\n       if not pertence (x,c) then\n       begin\n              c.card:= c.card + 1;\n              c.v[c.card]:= x;\n       end;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  inserir_no_conjunto(3,a); writeln(a.card)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n"
+}

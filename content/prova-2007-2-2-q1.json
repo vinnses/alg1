@@ -1,0 +1,14 @@
+{
+  "id": "prova-2007-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2007.2 · Prova 2 · Questão 1",
+  "enunciado": "Encontre a primeira ocorrência da palavra no texto a partir da posição dada. Leia os dois comprimentos e a posição, depois uma linha por texto.",
+  "referencia": "Prova 2007.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2007.2.2.pdf",
+  "caso": {
+    "entrada": "30 3 2\nANA E MARIANA GOSTAM DE BANANA\nANA\n",
+    "saida": "11\n"
+  },
+  "solucao": "solucoes/prova-2007-2-2-q1.pas"
+}

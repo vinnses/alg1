@@ -1,0 +1,14 @@
+{
+  "id": "prova-2013-1-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2013.1 · Prova 3",
+  "enunciado": "    3a Prova de Algoritmos e Estruturas de Dados I (07/08/2013)\nQuestão única (100 pontos)\n     Fazer um programa em Pascal para determinar o tamanho da sequência (contı́gua) crescente de maior com-\nprimento em uma lista de números dada na forma de uma matriz bidimensional. Ou seja, a sequência linearizada\nde comprimento máximo está “embutida” em uma submatriz da matriz original. Por definição, a linearização\nde uma submatriz bidimensional é a justaposição de suas linhas, da primeira à última. Adicionalmente, uma\nsubmatriz é uma região retangular da matriz (de lados paralelos aos da matriz). O tamanho de uma submatriz\né seu número de elementos. Assim, o programa recebe como dado de entrada uma matriz de números inteiros,\ndetermina a maior submatriz que, quando linearizada, resulta em uma sequência crescente e, ao final, imprime\no tamanho dessa sequência.\n     A Figura 1 mostra alguns exemplos de submatrizes de tamanho máximo que contêm sequências crescentes.\nNote que mais de uma submatriz que contém uma sequência de comprimento máximo pode estar presente em\numa mesma matriz. Note ainda que em uma sequência crescente não pode haver elementos repetidos. Assim,\npor exemplo, 22, 31, 31, 33 não é uma sequência crescente.\n\n\n\n\n         Figura 1: Exemplos de submatrizes de tamanho máximo que contêm sequências crescentes.\n\n   Entrada:\n   A entrada de dados contém vários casos de teste. A primeira linha de um caso de teste contém dois inteiros\nM e N indicando, respectivamente, as dimensões em linhas e colunas da matriz (1 ≤ M, N ≤ 600). Cada uma\ndas M linhas de dados seguintes contém N inteiros, separados por um espaço, descrevendo os elementos da\nmatriz. O final da entrada é indicado por uma linha que contém apenas dois zeros, separados por um espaço\nem branco.\n   Saı́da:\n   Para cada um dos casos de teste da entrada, o programa deve imprimir uma única linha, contendo o número\nde elementos da maior submatriz que, quando linearizada, resulta em uma sequência crescente. Veja a seguir\num exemplo de entrada e saı́da do programa com quatro matrizes:\n3 3 <ENTER>\n1 2 5 <ENTER>\n4 6 7 <ENTER>\n10 8 3 <ENTER>\n4\n3 4 <ENTER>\n1 2 1 2 <ENTER>\n9 6 7 3 <ENTER>\n8 7 2 8 <ENTER>\n3\n4 2 <ENTER>\n-23 -12 <ENTER>\n0 2 <ENTER>\n16 15 <ENTER>\n57 33 <ENTER>\n4\n4 4 <ENTER>\n2 2 2 2 <ENTER>\n2 2 2 2 <ENTER>\n2 2 2 2 <ENTER>\n2 2 2 2 <ENTER>\n1\n0 0 <ENTER>",
+  "referencia": "Prova 2013.1.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2013.1.3.pdf",
+  "caso": {
+    "entrada": "3 3\n1 2 5\n4 6 7\n10 8 3\n3 4\n1 2 1 2\n9 6 7 3\n8 7 2 8\n4 2\n-23 -12\n0 2\n16 15\n57 33\n4 4\n2 2 2 2\n2 2 2 2\n2 2 2 2\n2 2 2 2\n0 0\n",
+    "saida": "4\n3\n4\n1\n"
+  },
+  "solucao": "solucoes/prova-2013-1-3.pas"
+}

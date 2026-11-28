@@ -1,0 +1,26 @@
+{
+  "id": "figura-13-10",
+  "capitulo": 13,
+  "secao": "13.1",
+  "pagina": 322,
+  "paginaPdf": 333,
+  "figura": "13.10",
+  "titulo": "Contando os vizinhos com minas para um quadrado",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "num_vizinhos_com_mina"
+  ],
+  "fonte": "function num_vizinhos_com_mina (x,y: longint; c: campo_minado): longint;\n(* para um quadrado valido conta as minas nos 8 vizinhos *)\n(* so entra aqui quando o proprio quadrado nao tem mina *)\nvar i ,j , cont: longint;\nbegin\n       cont:= 0;\n       for i:= x-1 to x+1 do\n              for j:= y-1 to y+1 do\n                     if c.m[ i , j ]. info = MINA then\n                           cont:= cont + 1;\n       num_vizinhos_com_mina:= cont;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 13.1, p. 322, figura 13.10. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=333\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_13_10;\n{$mode objfpc}{$R+}\nconst MAX=3; { No livro: 9. Reduzido para a amostra. }\nMINA=-1; NADA=0; BORDA=-2; VITORIA=1; DERROTA=2; EM_ANDAMENTO=3;\nSIMBOLO_MINA='@ '; SIMBOLO_SEM_MINA_VIZ=' '; SIMBOLO_ESCONDIDO='* ';\ntype quadrado = record info: LongInt; revelado: Boolean end;\nmatriz = array[0..MAX+1,0..MAX+1] of quadrado;\ncampo_minado = record\n  x,y,total_minas,falta_abrir,status: LongInt;\n  m: matriz\nend;\ncoordenada = record x,y: LongInt end;\npilha = record ini: LongInt; v: array[1..128] of coordenada end;\nvar c: campo_minado; p: pilha; e: coordenada; x,y: LongInt;\nfunction num_vizinhos_com_mina (x,y: longint; c: campo_minado): longint;\n(* para um quadrado valido conta as minas nos 8 vizinhos *)\n(* so entra aqui quando o proprio quadrado nao tem mina *)\nvar i ,j , cont: longint;\nbegin\n       cont:= 0;\n       for i:= x-1 to x+1 do\n              for j:= y-1 to y+1 do\n                     if c.m[ i , j ]. info = MINA then\n                           cont:= cont + 1;\n       num_vizinhos_com_mina:= cont;\nend;\n\nbegin\n  c.x:=3; c.y:=3; c.total_minas:=1; c.falta_abrir:=8; c.m[2,2].info:=MINA;\n  writeln(num_vizinhos_com_mina(1,1,c))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração compartilhada corresponde à fase de uso da rotina."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "1\n"
+}

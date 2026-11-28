@@ -1,0 +1,24 @@
+{
+  "id": "figura-9-2",
+  "capitulo": 9,
+  "secao": "9.3.1",
+  "pagina": 173,
+  "paginaPdf": 184,
+  "figura": "9.2",
+  "titulo": "Lendo elementos e colocando no vetor, usando for",
+  "tipos": [
+    "fragmento"
+  ],
+  "nomes": [],
+  "fonte": "begin\n         for i:= 1 to 10 do\n                 read (v[ i ]) ;\nend.\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.1, p. 173, figura 9.2. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=184\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram LeituraVetor;\nvar v: array[1..10] { No livro: 1..200. Reduzido para a amostra. } of Real; i: Integer;\nbegin\n         for i:= 1 to 10 do\n                 read (v[ i ]) ;\nend.\n",
+  "integral": false,
+  "entrada": "8.5 2 11 4.25 1 9 3 6 5 7\n",
+  "notas": [
+    "As declarações foram incluídas para executar o bloco do livro.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": ""
+}

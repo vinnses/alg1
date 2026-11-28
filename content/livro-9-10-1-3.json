@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-1-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.1 · exercício 3",
+  "enunciado": "3. Faça uma procedure que leia um número positivo n do teclado e em seguida\n     leia exatamente outros n números inteiros quaisquer. Teste sua procedure no\n     mesmo programa do exercício anterior.\n\n                       Exemplos de entradas      Saídas esperadas\n                       8\n                       4 7 3 1 9 12 5 3          4 7 3 1 9 12 5 3\n                       11\n                       7 -8 -6 0 9 -9 3 3 -1 2 0 7 -8 -6 0 9 -9 3 3 -1 2 0",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.1, p. 212. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=223",
+  "caso": {
+    "entrada": "8\n4 7 3 1 9 12 5 3\n",
+    "saida": "4 7 3 1 9 12 5 3\n"
+  },
+  "solucao": "solucoes/livro-9-10-1-3.pas"
+}

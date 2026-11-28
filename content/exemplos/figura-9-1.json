@@ -1,0 +1,25 @@
+{
+  "id": "figura-9-1",
+  "capitulo": 9,
+  "secao": "9.3.1",
+  "pagina": 172,
+  "paginaPdf": 183,
+  "figura": "9.1",
+  "titulo": "Lendo elementos e colocando no vetor",
+  "tipos": [
+    "program"
+  ],
+  "nomes": [
+    "lendo_vetores"
+  ],
+  "fonte": "program lendo_vetores;\nvar v: array [1..200] of real; (* define um vetor de reais *)\n       i : integer;\nbegin\n       i:= 1;\n       while i <= 10 do\n       begin\n             read (v[ i ]) ;\n              i:= i + 1;\n       end;\nend.\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.1, p. 172, figura 9.1. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=183\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram lendo_vetores;\nvar v: array[1..10] { No livro: 1..200. Reduzido para a amostra. } of real; (* define um vetor de reais *)\n       i : integer;\nbegin\n       i:= 1;\n       while i <= 10 do\n       begin\n             read (v[ i ]) ;\n              i:= i + 1;\n       end;\nend.\n",
+  "integral": false,
+  "entrada": "8.5 2 11 4.25 1 9 3 6 5 7\n",
+  "notas": [
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": ""
+}

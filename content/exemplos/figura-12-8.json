@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-8",
+  "capitulo": 12,
+  "secao": "12.1.2",
+  "pagina": 292,
+  "paginaPdf": 303,
+  "figura": "12.8",
+  "titulo": "Função interna ao TAD: busca binária",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "busca_binaria"
+  ],
+  "fonte": "function busca_binaria (x: longint; c: conjunto): longint;\n(* Retorna o indice do vetor que contem x, senao retorna zero. *)\n(* Custo: logaritmico. *)\nvar ini , fim, meio: longint;\nbegin\n       ini:= 1;\n       fim:= c.card;\n       meio:= (ini + fim) div 2;\n       while (ini <= fim) and (x <> c.v[meio]) do\n       begin\n              if x < c.v[meio] then\n                    fim:= meio - 1\n              else\n                    ini:= meio + 1;\n             meio:= (ini + fim) div 2;\n       end;\n       if fim < ini then\n              busca_binaria:= 0\n       else\n              busca_binaria:= meio;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.2, p. 292, figura 12.8. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=303\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_8;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..2] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nfunction busca_binaria (x: longint; c: conjunto): longint;\n(* Retorna o indice do vetor que contem x, senao retorna zero. *)\n(* Custo: logaritmico. *)\nvar ini , fim, meio: longint;\nbegin\n       ini:= 1;\n       fim:= c.card;\n       meio:= (ini + fim) div 2;\n       while (ini <= fim) and (x <> c.v[meio]) do\n       begin\n              if x < c.v[meio] then\n                    fim:= meio - 1\n              else\n                    ini:= meio + 1;\n             meio:= (ini + fim) div 2;\n       end;\n       if fim < ini then\n              busca_binaria:= 0\n       else\n              busca_binaria:= meio;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  writeln(busca_binaria(4,a))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2\n"
+}

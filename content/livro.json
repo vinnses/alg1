@@ -1,0 +1,1904 @@
+{
+  "titulo": "Algoritmos e Estruturas de Dados I",
+  "edicao": "1.0.3",
+  "autores": [
+    "Marcos Alexandre Castilho",
+    "Fabiano Silva",
+    "Daniel Weingaertner"
+  ],
+  "pdf": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf",
+  "licenca": "https://creativecommons.org/licenses/by-nc-nd/2.5/br/",
+  "exemplos": [
+    {
+      "id": "figura-9-1",
+      "capitulo": 9,
+      "secao": "9.3.1",
+      "pagina": 172,
+      "figura": "9.1",
+      "titulo": "Lendo elementos e colocando no vetor",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "lendo_vetores"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-2",
+      "capitulo": 9,
+      "secao": "9.3.1",
+      "pagina": 173,
+      "figura": "9.2",
+      "titulo": "Lendo elementos e colocando no vetor, usando for",
+      "tipos": [
+        "fragmento"
+      ],
+      "nomes": [],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-3",
+      "capitulo": 9,
+      "secao": "9.3.1",
+      "pagina": 173,
+      "figura": "9.3",
+      "titulo": "Lendo elementos e colocando no vetor, usando repeat",
+      "tipos": [
+        "fragmento"
+      ],
+      "nomes": [],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-4",
+      "capitulo": 9,
+      "secao": "9.3.2",
+      "pagina": 174,
+      "figura": "9.4",
+      "titulo": "Lendo e imprimindo usando vetores",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "lendo_e_imprimindo_vetores"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-5",
+      "capitulo": 9,
+      "secao": "9.3.2",
+      "pagina": 174,
+      "figura": "9.5",
+      "titulo": "Lendo e imprimindo sem usar vetores",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "lendo_e_imprimindo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-6",
+      "capitulo": 9,
+      "secao": "9.3.2",
+      "pagina": 175,
+      "figura": "9.6",
+      "titulo": "Lendo e imprimindo: outra versão",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "lendo_e_imprimindo_vetores"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-7",
+      "capitulo": 9,
+      "secao": "9.3.2",
+      "pagina": 176,
+      "figura": "9.7",
+      "titulo": "Lendo e imprimindo, agora com procedimentos",
+      "tipos": [
+        "program",
+        "procedure"
+      ],
+      "nomes": [
+        "ler_e_imprimir_com_procedures",
+        "ler_vetor",
+        "imprimir_vetor"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-8",
+      "capitulo": 9,
+      "secao": "9.3.2",
+      "pagina": 176,
+      "figura": "9.8",
+      "titulo": "Procedimento que imprime os elementos do vetor ao contrário",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_ao_contrario"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-9",
+      "capitulo": 9,
+      "secao": "9.3.2",
+      "pagina": 177,
+      "figura": "9.9",
+      "titulo": "Lendo e imprimindo ao contrário, versão final",
+      "tipos": [
+        "program",
+        "procedure"
+      ],
+      "nomes": [
+        "ler_e_imprimir_ao_contrario",
+        "ler",
+        "imprimir_ao_contrario"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-10",
+      "capitulo": 9,
+      "secao": "9.3.3",
+      "pagina": 178,
+      "figura": "9.10",
+      "titulo": "Imprimindo os elementos do vetor que são pares",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_pares"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-11",
+      "capitulo": 9,
+      "secao": "9.3.4",
+      "pagina": 179,
+      "figura": "9.11",
+      "titulo": "Encontrando o menor de N números lidos, sem vetor",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "menor_dos_lidos"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-12",
+      "capitulo": 9,
+      "secao": "9.3.4",
+      "pagina": 179,
+      "figura": "9.12",
+      "titulo": "Encontrando o menor de N números lidos, com vetor",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "menor_dos_lidos"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-13",
+      "capitulo": 9,
+      "secao": "9.3.5",
+      "pagina": 180,
+      "figura": "9.13",
+      "titulo": "Copiando vetores",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "copiando_vetores"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-14",
+      "capitulo": 9,
+      "secao": "9.4.1",
+      "pagina": 181,
+      "figura": "9.14",
+      "titulo": "Somando dois vetores",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "somar_vetores"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-15",
+      "capitulo": 9,
+      "secao": "9.4.2",
+      "pagina": 182,
+      "figura": "9.15",
+      "titulo": "Produto escalar de dois vetores",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "prod_escalar"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-16",
+      "capitulo": 9,
+      "secao": "9.5.1",
+      "pagina": 183,
+      "figura": "9.16",
+      "titulo": "Busca em vetores, primeira versão",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "busca_simples"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-17",
+      "capitulo": 9,
+      "secao": "9.5.1",
+      "pagina": 184,
+      "figura": "9.17",
+      "titulo": "Busca em vetores, segunda versão",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "busca_simples_v2"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-18",
+      "capitulo": 9,
+      "secao": "9.5.1",
+      "pagina": 185,
+      "figura": "9.18",
+      "titulo": "Busca em vetores com sentinela",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "busca_com_sentinela"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-19",
+      "capitulo": 9,
+      "secao": "9.5.1",
+      "pagina": 186,
+      "figura": "9.19",
+      "titulo": "Busca em vetores ordenados",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "busca_vetor_ordenado"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-21",
+      "capitulo": 9,
+      "secao": "9.5.2",
+      "pagina": 189,
+      "figura": "9.21",
+      "titulo": "Busca binária",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "busca_binaria"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-22",
+      "capitulo": 9,
+      "secao": "9.6",
+      "pagina": 190,
+      "figura": "9.22",
+      "titulo": "Removendo de um vetor ordenado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "remove_vetor_ordenado"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-23",
+      "capitulo": 9,
+      "secao": "9.6",
+      "pagina": 191,
+      "figura": "9.23",
+      "titulo": "Inserindo em um vetor ordenado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "insere_vetor_ordenado"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-24",
+      "capitulo": 9,
+      "secao": "9.6",
+      "pagina": 193,
+      "figura": "9.24",
+      "titulo": "Fundindo dois vetores ordenados",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "merge_vetores"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-25",
+      "capitulo": 9,
+      "secao": "9.8.1",
+      "pagina": 196,
+      "figura": "9.25",
+      "titulo": "Método de ordenação por seleção",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "selecao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-26",
+      "capitulo": 9,
+      "secao": "9.8.2",
+      "pagina": 200,
+      "figura": "9.26",
+      "titulo": "Método de ordenação por inserção",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "insercao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-27",
+      "capitulo": 9,
+      "secao": "9.9.1",
+      "pagina": 202,
+      "figura": "9.27",
+      "titulo": "Verifica se um vetor define uma permutação",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "testa_permutacao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-28",
+      "capitulo": 9,
+      "secao": "9.9.1",
+      "pagina": 203,
+      "figura": "9.28",
+      "titulo": "Verifica linearmente se um vetor define uma permutação",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "testa_permutacao_v2"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-29",
+      "capitulo": 9,
+      "secao": "9.9.1",
+      "pagina": 203,
+      "figura": "9.29",
+      "titulo": "Gerando uma permutação, versão 1",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "gerar_permutacao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-30",
+      "capitulo": 9,
+      "secao": "9.9.1",
+      "pagina": 204,
+      "figura": "9.30",
+      "titulo": "Gerando uma permutação, versão 2",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "gerar_permutacao_v2"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-31",
+      "capitulo": 9,
+      "secao": "9.9.1",
+      "pagina": 205,
+      "figura": "9.31",
+      "titulo": "Gerando uma permutação, versão 3",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "gerar_permutacao_v3"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-32",
+      "capitulo": 9,
+      "secao": "9.9.1",
+      "pagina": 206,
+      "figura": "9.32",
+      "titulo": "Gerando uma permutação, versão 4",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "gerar_permutacao_v4"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-33",
+      "capitulo": 9,
+      "secao": "9.9.1",
+      "pagina": 207,
+      "figura": "9.33",
+      "titulo": "Calcula a ordem de uma permutação",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "ordem_permutacao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-34",
+      "capitulo": 9,
+      "secao": "9.9.2",
+      "pagina": 208,
+      "figura": "9.34",
+      "titulo": "Calcula o valor de P(x) para um dado x ∈R",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "valor_no_ponto"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-35",
+      "capitulo": 9,
+      "secao": "9.9.2",
+      "pagina": 209,
+      "figura": "9.35",
+      "titulo": "Calcula o polinômio derivada de P(x)",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "derivar"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-36",
+      "capitulo": 9,
+      "secao": "9.9.2",
+      "pagina": 209,
+      "figura": "9.36",
+      "titulo": "Calcula o valor de P′(x) para um dado x ∈R",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "valor_derivada_no_ponto"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-37",
+      "capitulo": 9,
+      "secao": "9.9.2",
+      "pagina": 210,
+      "figura": "9.37",
+      "titulo": "Calcula a soma de P(x) com Q(x)",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "somar"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-9-38",
+      "capitulo": 9,
+      "secao": "9.9.2",
+      "pagina": 211,
+      "figura": "9.38",
+      "titulo": "Calcula o produto de P(x) com Q(x)",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "multiplicar"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-1",
+      "capitulo": 10,
+      "secao": "10.2.1",
+      "pagina": 233,
+      "figura": "10.1",
+      "titulo": "Lendo uma matriz",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "ler_matriz"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-2",
+      "capitulo": 10,
+      "secao": "10.2.1",
+      "pagina": 234,
+      "figura": "10.2",
+      "titulo": "Procedimento para ler uma matriz",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "ler_matriz"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-3",
+      "capitulo": 10,
+      "secao": "10.2.1",
+      "pagina": 234,
+      "figura": "10.3",
+      "titulo": "Procedimento para imprimir uma matriz",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_matriz"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-4",
+      "capitulo": 10,
+      "secao": "10.2.1",
+      "pagina": 235,
+      "figura": "10.4",
+      "titulo": "Procedimento para imprimir a transposta de uma matriz",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_transposta"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-5",
+      "capitulo": 10,
+      "secao": "10.2.1",
+      "pagina": 235,
+      "figura": "10.5",
+      "titulo": "Procedimento para imprimir uma única linha da matriz",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_uma_linha"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-6",
+      "capitulo": 10,
+      "secao": "10.2.1",
+      "pagina": 235,
+      "figura": "10.6",
+      "titulo": "Procedimento para imprimir uma única coluna da matriz",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_uma_coluna"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-7",
+      "capitulo": 10,
+      "secao": "10.2.1",
+      "pagina": 236,
+      "figura": "10.7",
+      "titulo": "Procedimento para imprimir os elementos pares matriz",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_os_pares"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-8",
+      "capitulo": 10,
+      "secao": "10.2.1",
+      "pagina": 236,
+      "figura": "10.8",
+      "titulo": "Procedimento para imprimir os elementos cujos índices são pares",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_as_linhas_e_colunas_pares"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-9",
+      "capitulo": 10,
+      "secao": "10.2.2",
+      "pagina": 237,
+      "figura": "10.9",
+      "titulo": "Encontrando o menor elemento de uma matriz",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "acha_menor_matriz"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-10",
+      "capitulo": 10,
+      "secao": "10.2.3",
+      "pagina": 237,
+      "figura": "10.10",
+      "titulo": "Somando duas matrizes",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "somar_matrizes"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-11",
+      "capitulo": 10,
+      "secao": "10.2.4",
+      "pagina": 238,
+      "figura": "10.11",
+      "titulo": "Produto escalar de uma linha da matriz por uma coluna da outra",
+      "tipos": [
+        "fragmento"
+      ],
+      "nomes": [],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-12",
+      "capitulo": 10,
+      "secao": "10.2.4",
+      "pagina": 239,
+      "figura": "10.12",
+      "titulo": "Multiplicação de duas matrizes",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "multiplicar_matrizes"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-13",
+      "capitulo": 10,
+      "secao": "10.2.5",
+      "pagina": 239,
+      "figura": "10.13",
+      "titulo": "Copiando matrizes",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "copiando_matriz"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-14",
+      "capitulo": 10,
+      "secao": "10.3",
+      "pagina": 240,
+      "figura": "10.14",
+      "titulo": "Busca em uma matriz",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "busca"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-15",
+      "capitulo": 10,
+      "secao": "10.3",
+      "pagina": 241,
+      "figura": "10.15",
+      "titulo": "Verifica se uma matriz tem elementos repetidos",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "tem_repetidos"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-16",
+      "capitulo": 10,
+      "secao": "10.4",
+      "pagina": 242,
+      "figura": "10.16",
+      "titulo": "Insere um vetor como última coluna de uma matriz",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "inserir_coluna_no_fim"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-17",
+      "capitulo": 10,
+      "secao": "10.5",
+      "pagina": 243,
+      "figura": "10.17",
+      "titulo": "Insere um vetor como K-ésima coluna de uma matriz",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "insere_coluna_k"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-19",
+      "capitulo": 10,
+      "secao": "10.5.1",
+      "pagina": 245,
+      "figura": "10.19",
+      "titulo": "Leitura de uma imagem PGM",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "ler_pgm"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-20",
+      "capitulo": 10,
+      "secao": "10.5.1",
+      "pagina": 245,
+      "figura": "10.20",
+      "titulo": "Impressão de uma imagem PGM",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_pgm"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-22",
+      "capitulo": 10,
+      "secao": "10.5.1",
+      "pagina": 246,
+      "figura": "10.22",
+      "titulo": "Procedure para clarear uma imagem PGM",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "clarear_pgm"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-25",
+      "capitulo": 10,
+      "secao": "10.5.1",
+      "pagina": 248,
+      "figura": "10.25",
+      "titulo": "Procedure para fazer zoom em uma imagem PGM",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "zoom_pgm"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-26",
+      "capitulo": 10,
+      "secao": "10.5.1",
+      "pagina": 249,
+      "figura": "10.26",
+      "titulo": "Função que calcula média dos quatro vizinhos de um pixel",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "media_4_vizinhos"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-27",
+      "capitulo": 10,
+      "secao": "10.5.1",
+      "pagina": 249,
+      "figura": "10.27",
+      "titulo": "Cálculo do valor do maior pixel",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "maior_valor"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-10-29",
+      "capitulo": 10,
+      "secao": "10.5.1",
+      "pagina": 251,
+      "figura": "10.29",
+      "titulo": "Procedure para detectar bordas de uma imagem PGM",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "detectar_bordas_pgm"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-11-1",
+      "capitulo": 11,
+      "secao": "11.1",
+      "pagina": 272,
+      "figura": "11.1",
+      "titulo": "Imprimindo registros",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprime_reg"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-11-2",
+      "capitulo": 11,
+      "secao": "11.2",
+      "pagina": 273,
+      "figura": "11.2",
+      "titulo": "Lendo vetores implementados em registros",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "ler_vetor"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-11-3",
+      "capitulo": 11,
+      "secao": "11.3",
+      "pagina": 274,
+      "figura": "11.3",
+      "titulo": "Lendo os clientes do banco",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "ler_cliente",
+        "carregar_todos_clientes"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-11-4",
+      "capitulo": 11,
+      "secao": "11.3",
+      "pagina": 275,
+      "figura": "11.4",
+      "titulo": "Imprime o telefone do cliente que tem um certo CPF",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "busca_telefone"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-11-5",
+      "capitulo": 11,
+      "secao": "11.3",
+      "pagina": 275,
+      "figura": "11.5",
+      "titulo": "Ordena pelo CPF",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "ordena_por_cpf"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-11-6",
+      "capitulo": 11,
+      "secao": "11.3",
+      "pagina": 276,
+      "figura": "11.6",
+      "titulo": "Troca os elementos do banco de dados",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "troca"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-1",
+      "capitulo": 12,
+      "secao": "12.1.1",
+      "pagina": 288,
+      "figura": "12.1",
+      "titulo": "Programa que usa o TAD conjunto para o problema da megassena",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "megasena"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-2",
+      "capitulo": 12,
+      "secao": "12.1.1",
+      "pagina": 289,
+      "figura": "12.2",
+      "titulo": "Lendo os números apostados ou sorteados",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "ler"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-3",
+      "capitulo": 12,
+      "secao": "12.1.1",
+      "pagina": 290,
+      "figura": "12.3",
+      "titulo": "Encontrando uma celebridade usando conjuntos",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "eliminar_nao_celebridade"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-4",
+      "capitulo": 12,
+      "secao": "12.1.1",
+      "pagina": 290,
+      "figura": "12.4",
+      "titulo": "Confirmando se um presente é uma celebridade",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "eh_celebridade"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-5",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 291,
+      "figura": "12.5",
+      "titulo": "Inicializar um conjunto",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "inicializar_conjunto"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-6",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 291,
+      "figura": "12.6",
+      "titulo": "Testa se um conjunto é vazio",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "conjunto_vazio"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-7",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 292,
+      "figura": "12.7",
+      "titulo": "Encontra a cardinalidade do conjunto c",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "cardinalidade"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-8",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 292,
+      "figura": "12.8",
+      "titulo": "Função interna ao TAD: busca binária",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "busca_binaria"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-9",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 293,
+      "figura": "12.9",
+      "titulo": "Tenta encontrar um elemento no conjunto usando busca binária",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "pertence"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-10",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 293,
+      "figura": "12.10",
+      "titulo": "Procedure para inserir elemento em conjunto ordenado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "inserir_no_conjunto"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-11",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 294,
+      "figura": "12.11",
+      "titulo": "Procedure para remover elemento em conjunto ordenado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "remover_do_conjunto"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-12",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 294,
+      "figura": "12.12",
+      "titulo": "Verifica se dois conjuntos são iguais em vetores ordenados",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "sao_iguais"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-13",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 295,
+      "figura": "12.13",
+      "titulo": "União de conjuntos usando fusão",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "uniao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-14",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 296,
+      "figura": "12.14",
+      "titulo": "Intersecção de conjuntos",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "interseccao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-15",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 297,
+      "figura": "12.15",
+      "titulo": "Diferença entre conjuntos",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "diferenca"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-16",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 298,
+      "figura": "12.16",
+      "titulo": "Verifica se um conjunto está contido em outro",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "contido"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-17",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 298,
+      "figura": "12.17",
+      "titulo": "Copia um conjunto em outro",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "copiar_conjunto"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-18",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 299,
+      "figura": "12.18",
+      "titulo": "Incrementa o iterador",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "incrementar_iterador"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-19",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 299,
+      "figura": "12.19",
+      "titulo": "Inicializa o iterador",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "iniciar_iterador"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-20",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 299,
+      "figura": "12.20",
+      "titulo": "Retira um elememento qualquer do conjunto",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "retirar_um_elemento"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-21",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 300,
+      "figura": "12.21",
+      "titulo": "Tenta encontrar um elemento no conjunto usando busca com sentinela",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "pertence"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-22",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 301,
+      "figura": "12.22",
+      "titulo": "União de conjuntos com vetores não ordenados",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "uniao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-23",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 301,
+      "figura": "12.23",
+      "titulo": "Intersecção de conjuntos com vetores não ordenados",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "interseccao"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-24",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 302,
+      "figura": "12.24",
+      "titulo": "Diferença entre conjuntos com vetores não ordenados",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "diferenca"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-25",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 302,
+      "figura": "12.25",
+      "titulo": "Verifica se um conjunto está contido em outro com vetores não ordenados",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "contido"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-26",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 303,
+      "figura": "12.26",
+      "titulo": "Procedure para inserir elemento em conjunto não ordenado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "inserir_no_conjunto"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-27",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 303,
+      "figura": "12.27",
+      "titulo": "Procedure para remover elemento em conjunto não ordenado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "remover_conjunto"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-28",
+      "capitulo": 12,
+      "secao": "12.1.2",
+      "pagina": 304,
+      "figura": "12.28",
+      "titulo": "Verifica se dois conjuntos são iguais em vetores não ordenados",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "sao_iguais"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-29",
+      "capitulo": 12,
+      "secao": "12.2.1",
+      "pagina": 307,
+      "figura": "12.29",
+      "titulo": "Programa que testa se os parênteses lidos são bem formados",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "testa_parenteses_bem_formados"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-30",
+      "capitulo": 12,
+      "secao": "12.2.2",
+      "pagina": 308,
+      "figura": "12.30",
+      "titulo": "Encontrando uma celebridade usando pilha",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "eliminar_nao_celebridade"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-31",
+      "capitulo": 12,
+      "secao": "12.2.2",
+      "pagina": 308,
+      "figura": "12.31",
+      "titulo": "Cria uma pilha vazia",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "inicializar_pilha"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-32",
+      "capitulo": 12,
+      "secao": "12.2.2",
+      "pagina": 309,
+      "figura": "12.32",
+      "titulo": "Testa se uma pilha é vazia",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "pilha_vazia"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-33",
+      "capitulo": 12,
+      "secao": "12.2.2",
+      "pagina": 309,
+      "figura": "12.33",
+      "titulo": "Retorna se a pilha tem um único elemento",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "pilha_unitaria"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-34",
+      "capitulo": 12,
+      "secao": "12.2.2",
+      "pagina": 309,
+      "figura": "12.34",
+      "titulo": "Insere um elemento na pilha",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "empilhar"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-35",
+      "capitulo": 12,
+      "secao": "12.2.2",
+      "pagina": 310,
+      "figura": "12.35",
+      "titulo": "Remove, e retorna, o elemento do topo da pilha",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "desempilhar"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-12-36",
+      "capitulo": 12,
+      "secao": "12.2.2",
+      "pagina": 310,
+      "figura": "12.36",
+      "titulo": "Retorna o elemento do topo da pilha, sem removê-lo",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "topo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-1",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 316,
+      "figura": "13.1",
+      "titulo": "Programa principal para o jogo campo minado",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "mines"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-5",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 319,
+      "figura": "13.5",
+      "titulo": "Inicializar campo minado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "inicializar_campo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-6",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 320,
+      "figura": "13.6",
+      "titulo": "Zerar o campo minado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "zerar_campo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-7",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 320,
+      "figura": "13.7",
+      "titulo": "Testa se uma coordenada faz parte da borda",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "eh_borda"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-8",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 321,
+      "figura": "13.8",
+      "titulo": "Distribuindo as minas",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "gerar_minas"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-9",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 321,
+      "figura": "13.9",
+      "titulo": "Contando vizinhos com minas",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "contar_vizinhos_com_mina"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-10",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 322,
+      "figura": "13.10",
+      "titulo": "Contando os vizinhos com minas para um quadrado",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "num_vizinhos_com_mina"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-11",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 322,
+      "figura": "13.11",
+      "titulo": "Lendo uma jogada",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "ler_jogada"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-13",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 323,
+      "figura": "13.13",
+      "titulo": "Imprimindo o campo minado",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_campo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-14",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 324,
+      "figura": "13.14",
+      "titulo": "Procedure que executa as regras do jogo",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "executar_jogada"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-15",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 325,
+      "figura": "13.15",
+      "titulo": "Revela todos os quadrados para impressao final",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "revelar_tudo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-16",
+      "capitulo": 13,
+      "secao": "13.1",
+      "pagina": 328,
+      "figura": "13.16",
+      "titulo": "Revela todos os vizinhos sem minas ao redor",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "abrir_vizinhos_sem_mina"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-17",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 330,
+      "figura": "13.17",
+      "titulo": "Código inicial para o floodfill.pas",
+      "tipos": [
+        "program"
+      ],
+      "nomes": [
+        "openflood_v0"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-18",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 332,
+      "figura": "13.18",
+      "titulo": "Procedure que lê as configurações iniciais do jogo",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "ler_conf_tabuleiro"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-19",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 333,
+      "figura": "13.19",
+      "titulo": "Procedure que inicializa o TAD tipo_jogo",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "iniciar_jogo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-20",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 333,
+      "figura": "13.20",
+      "titulo": "Função que verifica o término do jogo",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "acabou"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-21",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 333,
+      "figura": "13.21",
+      "titulo": "Função que verifica se o jogador ganhou o jogo",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "ganhou"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-22",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 334,
+      "figura": "13.22",
+      "titulo": "Função que lê uma cor válida",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "ler_cor"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-23",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 334,
+      "figura": "13.23",
+      "titulo": "Procedure que imprime o jogo na tela",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "imprimir_jogo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-24",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 335,
+      "figura": "13.24",
+      "titulo": "Procedure que inunda o jogo após escolha da nova cor",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "inunda"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-25",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 336,
+      "figura": "13.25",
+      "titulo": "Procedure que inicia o jogo modificada",
+      "tipos": [
+        "procedure"
+      ],
+      "nomes": [
+        "iniciar_jogo"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-26",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 336,
+      "figura": "13.26",
+      "titulo": "Função que aplica a inundação no vizinho",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "inunda_vizinho"
+      ],
+      "execucao": "browser"
+    },
+    {
+      "id": "figura-13-27",
+      "capitulo": 13,
+      "secao": "13.2",
+      "pagina": 337,
+      "figura": "13.27",
+      "titulo": "Função que testa se houve vitória",
+      "tipos": [
+        "function"
+      ],
+      "nomes": [
+        "testa_vitoria"
+      ],
+      "execucao": "browser"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-5",
+  "capitulo": 10,
+  "secao": "10.2.1",
+  "pagina": 235,
+  "paginaPdf": 246,
+  "figura": "10.5",
+  "titulo": "Procedimento para imprimir uma única linha da matriz",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "imprimir_uma_linha"
+  ],
+  "fonte": "procedure imprimir_uma_linha (var w: matriz; n,m: integer; K: integer);\n(* imprime a linha K da matriz *)\nvar j : integer;\nbegin\n       for j:= 1 to m do\n             write (w[K, j ] ,' '); (* K fixo na primeira posicao *)\n       writeln;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.2.1, p. 235, figura 10.5. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=246\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_5;\n{$mode objfpc}{$R+}\ntype matriz = array[0..2, 0..3] { No livro: 0..8, 0..8. Reduzido para a amostra. } of Integer;\ntype vetor_i = array[0..10] of Integer;\nvar a,b,r: matriz; v: vetor_i; n,m: Integer;\nprocedure imprimir_uma_linha (var w: matriz; n,m: integer; K: integer);\n(* imprime a linha K da matriz *)\nvar j : integer;\nbegin\n       for j:= 1 to m do\n             write (w[K, j ] ,' '); (* K fixo na primeira posicao *)\n       writeln;\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  imprimir_uma_linha(a,2,3,1)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração da matriz foi dimensionada para a demonstração.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "1 4 2 \n"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "prova-1995-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "1995.1 · Prova 2",
+  "enunciado": "Segunda Prova de Programação de Computadores (CI-208A)\n\n                          Prof. Marcos Alexandre Castilho\n\n                                  14 de junho de 1995\n\n\n1. (30 pontos)\n  Suponha que um exército tenha 20 regimentos e que eles estão em processo de formação.\n  Inicialmente o primeiro tem 1000 homens, o segundo 950, o terceiro 900, e assim por\n  diante, até o vigésimo que tem 50. Suponhamos que a cada semana 100 homens são\n  enviados para cada regimento, e no final da semana o maior regimento é enviado para\n  o front. Imaginemos que o general do quinto regimento é companheiro de xadrez do co-\n  mandante supremo, e que eles estão no meio de uma partida. O comandante supremo\n  então envia apenas 30 homens para o quinte regimento a cada semana, esperando com\n  isto poder acabar o jogo com seu colega.\n\n     • Escreva um programa em C que diga, a cada semana, qual é o regimento enviado\n       ao front e mostre o status dos outros regimentos. O programa deve também deter-\n       minar exatamente quantas semanas levará o quinto regimento para ser deslocado\n       ao front.\n\n2. (10 pontos)\n  Suponha que você esteja usando o método de ordenamento por seleção estudado em\n  sala. Qual das seqências abaixo requerirá o menor número de trocas? Quantas? Qual\n  requerirá o maior número de trocas? Quantas? Explique.\n\n   (a) 10, 9, 8, 7, 6, 5, 4, 3, 2, 1.\n   (b) 5, 4, 3, 2, 1, 10, 9, 8, 7, 6.\n   (c) 10, 1, 9, 2, 8, 3, 7, 4, 6, 5.\n   (d) 2, 3, 4, 5, 6, 7, 8, 9, 10, 1.\n   (e) 1, 10, 2, 9, 3, 8, 4, 7, 5, 6.\n\n3. (20 pontos)\n  Suponha que você tem uma variável do tipo array declarada como: float vet[50];.\n  Faça uma função em C que inicialize o array de modo que os elementos de ı́ndices\n  ı́mpares recebam o valor inicial -2.0 e os elementos de ı́ndices pares recebam o valor\n  inicial 7.0. Sua funcção deve fazer uso de apenas um comando for, que incrementa de\n  um em um, e de nenhum comando if.\n\n4. (10 pontos)\n  Qual dos seguintes problemas requer o uso de arrays para uma solução elegante?\n\n   (a) Ler certa de duzentos números e imprimir os que estão em uma certa faixa.\n   (b) Computar a soma de uma seqüência de números;\n   (c) Ler exatamente duzentos números e ordenálos em ordem crescente;\n   (d) Encontrar o segundo menor elemento de uma seqüência de entrada;\n   (e) Encontrar o menor inteiro de uma seqüência de inteiros;\n\n5. (20 pontos)\n  Considere um array declarado como: int float vet[30] que tem a particularidade\n  de todos os elementos estarem entre 1 e 30, sendo que nenhum é repetido. Faça um",
+  "referencia": "Prova 1995.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/1995.1.2.pdf",
+  "caso": null,
+  "aviso": "As quatro primeiras questões têm solução. O PDF original termina no meio da questão 5.",
+  "questoes": [
+    "prova-1995-1-2-q1",
+    "prova-1995-1-2-q2",
+    "prova-1995-1-2-q3",
+    "prova-1995-1-2-q4"
+  ],
+  "solucao": null
+}

@@ -1,0 +1,27 @@
+{
+  "id": "figura-13-16",
+  "capitulo": 13,
+  "secao": "13.1",
+  "pagina": 328,
+  "paginaPdf": 339,
+  "figura": "13.16",
+  "titulo": "Revela todos os vizinhos sem minas ao redor",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "abrir_vizinhos_sem_mina"
+  ],
+  "fonte": "function abrir_vizinhos_sem_mina (var c: campo_minado; var p: pilha): longint;\n(* usa a pilha de coordenadas para abrir todos os vizinhos que nao tem mina *)\n(* retorna o numero de quadrados abertos *)\nvar quadrado, vizinho: coordenada; i , j , cont: longint;\nbegin\n       cont:= 1;\n       while not pilha_vazia (p) do\n       begin\n              quadrado:= desempilhar (p);\n              for i:= quadrado.x-1 to quadrado.x+1 do\n                    for j:= quadrado.y-1 to quadrado.y+1 do\n                           if not c.m[ i , j ]. revelado and (c.m[ i , j ]. info =NADA)\n                           and not eh_borda (i ,j ,c) then\n                           begin\n                                  vizinho.x:= i ;\n                                  vizinho.y:= j ;\n                                  empilhar (vizinho , p);\n                                  c.m[ i , j ]. revelado:= true;\n                                  cont:= cont + 1;\n                           end;\n       end;\n       abrir_vizinhos_sem_mina:= cont;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 13.1, p. 328, figura 13.16. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=339\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_13_16;\n{$mode objfpc}{$R+}\nconst MAX=3; { No livro: 9. Reduzido para a amostra. }\nMINA=-1; NADA=0; BORDA=-2; VITORIA=1; DERROTA=2; EM_ANDAMENTO=3;\nSIMBOLO_MINA='@ '; SIMBOLO_SEM_MINA_VIZ=' '; SIMBOLO_ESCONDIDO='* ';\ntype quadrado = record info: LongInt; revelado: Boolean end;\nmatriz = array[0..MAX+1,0..MAX+1] of quadrado;\ncampo_minado = record\n  x,y,total_minas,falta_abrir,status: LongInt;\n  m: matriz\nend;\ncoordenada = record x,y: LongInt end;\npilha = record ini: LongInt; v: array[1..5] { No livro: 1..128. Reduzido para a amostra. } of coordenada end;\nvar c: campo_minado; p: pilha; e: coordenada; x,y: LongInt;\nprocedure inicializar_pilha(var p: pilha);\nbegin p.ini := 0 end;\nfunction pilha_vazia(p: pilha): Boolean;\nbegin pilha_vazia := p.ini = 0 end;\nprocedure empilhar(e: coordenada; var p: pilha);\nbegin p.ini := p.ini + 1; p.v[p.ini] := e end;\nfunction desempilhar(var p: pilha): coordenada;\nbegin desempilhar := p.v[p.ini]; p.ini := p.ini - 1 end;\n\nfunction eh_borda (i , j : longint; c: campo_minado): boolean;\n(* retorna true quando uma linha ou coluna eh uma borda *)\nbegin\n       eh_borda:= (i = 0) or (i = c.x+1) or (j = 0) or (j = c.y+1);\nend;\nfunction abrir_vizinhos_sem_mina (var c: campo_minado; var p: pilha): longint;\n(* usa a pilha de coordenadas para abrir todos os vizinhos que nao tem mina *)\n(* retorna o numero de quadrados abertos *)\nvar quadrado, vizinho: coordenada; i , j , cont: longint;\nbegin\n       cont:= 1;\n       while not pilha_vazia (p) do\n       begin\n              quadrado:= desempilhar (p);\n              for i:= quadrado.x-1 to quadrado.x+1 do\n                    for j:= quadrado.y-1 to quadrado.y+1 do\n                           if not c.m[ i , j ]. revelado and (c.m[ i , j ]. info =NADA)\n                           and not eh_borda (i ,j ,c) then\n                           begin\n                                  vizinho.x:= i ;\n                                  vizinho.y:= j ;\n                                  empilhar (vizinho , p);\n                                  c.m[ i , j ]. revelado:= true;\n                                  cont:= cont + 1;\n                           end;\n       end;\n       abrir_vizinhos_sem_mina:= cont;\nend;\n\nbegin\n  c.x:=3; c.y:=3; c.total_minas:=1; c.falta_abrir:=8; c.m[2,2].info:=MINA;\n  inicializar_pilha(p); e.x:=1; e.y:=1; empilhar(e,p); writeln(abrir_vizinhos_sem_mina(c,p))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração compartilhada corresponde à fase de uso da rotina.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "9\n"
+}

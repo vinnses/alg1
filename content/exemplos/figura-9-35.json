@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-35",
+  "capitulo": 9,
+  "secao": "9.9.2",
+  "pagina": 209,
+  "paginaPdf": 220,
+  "figura": "9.35",
+  "titulo": "Calcula o polinômio derivada de P(x)",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "derivar"
+  ],
+  "fonte": "procedure derivar (var p: polinomio; graup: integer;\n                                var d: polinomio; var graud: integer);\nvar i : integer;\nbegin\n    if graup = 0 then\n   begin\n       graud:= 0;\n       d[0]:= 0;\n   end\n    else\n   begin\n       graud:= graup - 1;\n       for i:= 0 to graud do\n          d[ i]:= (i+1) * p[ i+1];\n   end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.2, p. 209, figura 9.35. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=220\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_35;\n{$mode objfpc}{$R+}\ntype polinomio = array[0..2] { No livro: 0..20. Reduzido para a amostra. } of Real;\nvar p,q,r: polinomio; g: Integer;\nprocedure derivar (var p: polinomio; graup: integer;\n                                var d: polinomio; var graud: integer);\nvar i : integer;\nbegin\n    if graup = 0 then\n   begin\n       graud:= 0;\n       d[0]:= 0;\n   end\n    else\n   begin\n       graud:= graup - 1;\n       for i:= 0 to graud do\n          d[ i]:= (i+1) * p[ i+1];\n   end;\nend;\n\nbegin\n  p[0]:=1; p[1]:=-2; p[2]:=3; q[0]:=2; q[1]:=1;\n  derivar(p,2,r,g); writeln(g); writeln(r[1]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "1\n6.00\n"
+}

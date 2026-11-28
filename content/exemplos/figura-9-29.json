@@ -1,0 +1,27 @@
+{
+  "id": "figura-9-29",
+  "capitulo": 9,
+  "secao": "9.9.1",
+  "pagina": 203,
+  "paginaPdf": 214,
+  "figura": "9.29",
+  "titulo": "Gerando uma permutação, versão 1",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "gerar_permutacao"
+  ],
+  "fonte": "procedure gerar_permutacao (var v: vetor_i; n: integer);\nvar i : integer;\nbegin\n       randomize;\n                      (* repete ate conseguir construir uma permutacao valida *) repeat\n              for i:= 1 to n do\n                    v[ i]:= random (n) + 1; (* sorteia numero entre 1 e n *)\n       until testa_permutacao_v2 (v, n);\nend; (* gera_permutacao *)\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.1, p. 203, figura 9.29. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=214\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_29;\n{$mode objfpc}{$R+}\ntype vetor_i = array[0..4] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar v: vetor_i; i: Integer;\nprocedure zerar_vetor_i(var v: vetor_i; n: Integer);\nvar i: Integer;\nbegin\n  for i := 1 to n do v[i] := 0\nend;\n\nfunction testa_permutacao_v2 (var v: vetor_i; n: integer): boolean;\nvar i : integer;\n       aux: vetor_i;\n       eh_permutacao: boolean;\nbegin\n       zerar_vetor_i (aux,n);\n       eh_permutacao:= true;\n       i:= 1;\n       while eh_permutacao and (i <= n) do\n       begin\n              if (v[ i ] >= 1) and (v[ i ] <= n) and (aux[v[ i ]] = 0) then\n                    aux[v[ i ]]:= v[ i ]\n              else\n                    eh_permutacao:= false;\n              i:= i + 1;\n       end;\n       testa_permutacao_v2:= eh_permutacao;\nend; (* testa_permutacao_v2 *)\nprocedure gerar_permutacao (var v: vetor_i; n: integer);\nvar i : integer;\nbegin\n       randomize;\n                      (* repete ate conseguir construir uma permutacao valida *) repeat\n              for i:= 1 to n do\n                    v[ i]:= random (n) + 1; (* sorteia numero entre 1 e n *)\n       until testa_permutacao_v2 (v, n);\nend; (* gera_permutacao *)\n\nbegin\n  gerar_permutacao(v,4); for i:=1 to 4 do writeln(v[i])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": null,
+  "criterio": "A execução imprime uma permutação de 1 a 4. A ordem varia."
+}

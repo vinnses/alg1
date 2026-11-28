@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-10",
+  "capitulo": 9,
+  "secao": "9.3.3",
+  "pagina": 178,
+  "paginaPdf": 189,
+  "figura": "9.10",
+  "titulo": "Imprimindo os elementos do vetor que são pares",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "imprimir_pares"
+  ],
+  "fonte": "procedure imprimir_pares (var v: vetor_i; tam: integer);\nvar i : integer;\nbegin\n       for i:= 1 to tam do\n              if eh_par (v[ i ]) then\n                    write (v[ i ] ,' ');\n       writeln;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.3, p. 178, figura 9.10. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=189\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_10;\n{$mode objfpc}{$R+}\ntype vetor_i = array[0..6] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar v: vetor_i; i: Integer;\nfunction eh_par(n: Integer): Boolean;\nbegin\n  eh_par := n mod 2 = 0\nend;\nprocedure imprimir_pares (var v: vetor_i; tam: integer);\nvar i : integer;\nbegin\n       for i:= 1 to tam do\n              if eh_par (v[ i ]) then\n                    write (v[ i ] ,' ');\n       writeln;\nend;\n\nbegin\n  for i := 1 to 6 do read(v[i]);\n  imprimir_pares(v, 6)\nend.\n",
+  "integral": false,
+  "entrada": "15 12 27 23 7 2\n",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "12 2 \n"
+}

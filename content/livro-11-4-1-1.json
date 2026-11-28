@@ -1,0 +1,14 @@
+{
+  "id": "livro-11-4-1-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 11.4.1 · exercício 1",
+  "enunciado": "1. Verdadeiro ou falso:\n\n         • um record deve ter pelo menos dois campos;\n         • os campos de um record tem que ter nomes diferentes;\n         • um record deve ter um nome diferente de qualquer um dos seus campos.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 11.4.1, p. 277. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=288",
+  "caso": {
+    "entrada": "",
+    "saida": "7 2 9\n"
+  },
+  "solucao": "solucoes/livro-11-4-1-1.pas"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-17",
+  "capitulo": 10,
+  "secao": "10.5",
+  "pagina": 243,
+  "paginaPdf": 254,
+  "figura": "10.17",
+  "titulo": "Insere um vetor como K-ésima coluna de uma matriz",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "insere_coluna_k"
+  ],
+  "fonte": "procedure insere_coluna_k (var w: matriz; var v: vetor_i; var n,m: integer; K: integer)\n       ;\n(* recebe uma matriz e um vetor e insere o vetor na coluna K da matriz *)\nvar i , j : integer;\nbegin\n       (* primeiro abre espaco *)\n       for j:= m downto K do (* para cada coluna, iniciando na ultima *)\n              for i:= 1 to n do (* move elementos uma coluna para frente *)\n                    w[ i , j+1]:= w[ i , j ];\n       (* depois insere na coluna K *)\n       for i:= 1 to n do\n             w[ i ,K] := v[ i ]; (* K eh fixo , queremos sempre a K-esima coluna *)\n      m:= m + 1; (* altera o numero de colunas *)\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.5, p. 243, figura 10.17. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=254\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_17;\n{$mode objfpc}{$R+}\ntype matriz = array[0..2, 0..4] { No livro: 0..8, 0..8. Reduzido para a amostra. } of Integer;\ntype vetor_i = array[0..2] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar a,b,r: matriz; v: vetor_i; n,m: Integer;\nprocedure insere_coluna_k (var w: matriz; var v: vetor_i; var n,m: integer; K: integer)\n       ;\n(* recebe uma matriz e um vetor e insere o vetor na coluna K da matriz *)\nvar i , j : integer;\nbegin\n       (* primeiro abre espaco *)\n       for j:= m downto K do (* para cada coluna, iniciando na ultima *)\n              for i:= 1 to n do (* move elementos uma coluna para frente *)\n                    w[ i , j+1]:= w[ i , j ];\n       (* depois insere na coluna K *)\n       for i:= 1 to n do\n             w[ i ,K] := v[ i ]; (* K eh fixo , queremos sempre a K-esima coluna *)\n      m:= m + 1; (* altera o numero de colunas *)\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  n:=2; m:=3; v[1]:=11; v[2]:=12; insere_coluna_k(a,v,n,m,2); writeln(a[2,2])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração da matriz foi dimensionada para a demonstração.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "12\n"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "figura-9-31",
+  "capitulo": 9,
+  "secao": "9.9.1",
+  "pagina": 205,
+  "paginaPdf": 216,
+  "figura": "9.31",
+  "titulo": "Gerando uma permutação, versão 3",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "gerar_permutacao_v3"
+  ],
+  "fonte": "procedure gerar_permutacao_v3 (var v: vetor_i; n: integer);\nvar i , j , k, aux, max: integer;\nbegin\n       for i:= 1 to n do\n             v[ i ] := i ;\n       randomize;\n       max:= random (1000); (* vai trocar dois elementos de 0 a 999 vezes *)\n       for i:= 1 to max do\n       begin\n              j:= random (n) + 1;\n             k:= random (n) + 1;\n             aux:= v[ j ];\n             v[ j]:= v[k];\n             v[k]:= aux;\n       end;\nend; (* gera_permutacao_v3 *)\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.1, p. 205, figura 9.31. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=216\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_31;\n{$mode objfpc}{$R+}\ntype vetor_i = array[0..4] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar v: vetor_i; i: Integer;\nprocedure gerar_permutacao_v3 (var v: vetor_i; n: integer);\nvar i , j , k, aux, max: integer;\nbegin\n       for i:= 1 to n do\n             v[ i ] := i ;\n       randomize;\n       max:= random (1000); (* vai trocar dois elementos de 0 a 999 vezes *)\n       for i:= 1 to max do\n       begin\n              j:= random (n) + 1;\n             k:= random (n) + 1;\n             aux:= v[ j ];\n             v[ j]:= v[k];\n             v[k]:= aux;\n       end;\nend; (* gera_permutacao_v3 *)\n\nbegin\n  gerar_permutacao_v3(v,4); for i:=1 to 4 do writeln(v[i])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": null,
+  "criterio": "A execução imprime uma permutação de 1 a 4. A ordem varia."
+}

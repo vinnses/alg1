@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-4-7",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.4 · exercício 7",
+  "enunciado": "7. Você deve incluir no enunciado da questão anterior a existência de uma pista de\n     ultrapassagem. Agora, veículos mais rápidos podem mover-se para a pista de\n     ultrapassagem ao alcançarem veículos mais lentos, desde que não haja ninguém\n     ocupando aquele trecho de pista. Eles devem retornar à pista original assim\n     que tiverem completado a ultrapassagem, retomando a velocidade original. os\n     procedimentos modificados ou novos que levam em conta este novo fato.\n    Exemplo da nova saída para a entrada original:\n\n      • Representação gráfica:\n\n          – t=1:\n                    351      351\n\n          – t=2:\n                             351    351\n\n          – t=3:\n                    274             351    351\n                                           274\n          – t=4:\n                                           351     351\n\n          – t=5:\n                                                   351    351   274\n\n          – t=6:\n                    162                                   351   351\n\n          – t=7:\n                                    162                         351\n\n          – t=8:\n                                                   162\n\n          – t=9:\n                                                                162\n\n          – t=10:\n\n      • Saída:\n          – t=6: 27\n          – t=8: 35\n          – t=10: 16\n\n                          Exemplo de entrada   Saída esperada\n                          2 35 1\n                          0\n                          1 27 4\n                          0\n                          0\n                          1 16 2\n                          0\n                          0\n                          0\n                                               6 27\n                                               8 35\n                                               10 16",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.4, p. 225. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=236",
+  "caso": {
+    "entrada": "2 35 1\n0\n1 27 4\n0\n0\n1 16 2\n0\n0\n0\n0\n",
+    "saida": "6 27\n8 35\n10 16\n"
+  },
+  "solucao": "solucoes/livro-9-10-4-7.pas"
+}

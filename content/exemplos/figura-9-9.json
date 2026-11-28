@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-9",
+  "capitulo": 9,
+  "secao": "9.3.2",
+  "pagina": 177,
+  "paginaPdf": 188,
+  "figura": "9.9",
+  "titulo": "Lendo e imprimindo ao contrário, versão final",
+  "tipos": [
+    "program",
+    "procedure"
+  ],
+  "nomes": [
+    "ler_e_imprimir_ao_contrario",
+    "ler",
+    "imprimir_ao_contrario"
+  ],
+  "fonte": "program ler_e_imprimir_ao_contrario;\nconst min = 1; max = 200;\ntype vetor= array [min..max] of real;\nvar v: vetor;\n       n: integer;\nprocedure ler (var v: vetor; var tam: integer); (* leitura *)\nvar i : integer;\nbegin\n       read (tam); (* 1 <= tam <= 200, define o tamanho util *)\n       for i:= 1 to tam do\n             read (v[ i ]) ;\nend;\nprocedure imprimir_ao_contrario (var v: vetor; tam: integer); (* impressao *)\nvar i : integer;\nbegin\n       for i:= tam downto 1 do\n              write (v[ i ]) ;\nend;\nbegin (* programa principal *)\n       ler (v, n);\n       imprimir_ao_contrario (v, n);\nend.\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.2, p. 177, figura 9.9. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=188\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram ler_e_imprimir_ao_contrario;\nconst min = 1; max = 200;\ntype vetor= array [min..max] of real;\nvar v: vetor;\n       n: integer;\nprocedure ler (var v: vetor; var tam: integer); (* leitura *)\nvar i : integer;\nbegin\n       read (tam); (* 1 <= tam <= 200, define o tamanho util *)\n       for i:= 1 to tam do\n             read (v[ i ]) ;\nend;\nprocedure imprimir_ao_contrario (var v: vetor; tam: integer); (* impressao *)\nvar i : integer;\nbegin\n       for i:= tam downto 1 do\n              write (v[ i ]) ;\nend;\nbegin (* programa principal *)\n       ler (v, n);\n       imprimir_ao_contrario (v, n);\nend.\n",
+  "integral": true,
+  "entrada": "6\n8.5 2 11 4.25 1 9\n",
+  "notas": [],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": " 9.0000000000000000E+000 1.0000000000000000E+000 4.2500000000000000E+000 1.1000000000000000E+001 2.0000000000000000E+000 8.5000000000000000E+000"
+}

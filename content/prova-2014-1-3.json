@@ -1,0 +1,14 @@
+{
+  "id": "prova-2014-1-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2014.1 · Prova 3",
+  "enunciado": "                3a Prova de Algoritmos e Estruturas de Dados I\n                                                 06/06/2014\n\nPerguntas comuns e suas respostas:\n   • P: Tenho uma dúvida na questão tal.\n     R: A compreensão do enunciado faz parte da prova.\n   • P: Se eu consultar algum material próprio ou de algum colega, o que acontecerá comigo?\n     R: A prova é individual e sem consulta. Qualquer tentativa de fraude acarretará abertura de processo\n     administrativo na UFPR.\n   • P: Posso entregar a prova a lápis?\n     R: Uma prova é um documento, portanto deve ser entregue a caneta.\n   • P: O que será corrigido?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração dos tipos, os nomes\n     das variáveis, a indentação, o uso equilibrado de comentários no código e, evidentemente, a clareza. A\n     modularidade, o correto uso de funções e procedimentos, incluindo passagem de parâmetros e o bom uso\n     de variáveis locais e globais serão especialmente observados.\n\n\n   • (100 pontos) Faça um programa que leia N datas, 1 ≤ N ≤ 20000, e as coloque em uma matriz\n     DATASN ×3 , onde a primeira coluna corresponde ao dia, a segunda ao mês e a terceira ao ano.\n     Seu programa deve imprimir na saı́da a matriz resultante da operação de colocar essas datas em\n     ordem cronológica crescente. Por exemplo:\n                                                                \n                                   15 1 1996             16 3 1951\n                                  5 11 1965           25 6 1965 \n                                                                \n                        DAT AS = \n                                  16 3 1951  SAIDA =  5 11 1965 \n                                                                 \n                                  5 1 1996            5 1 1996 \n                                   25 6 1965             15 1 1996",
+  "referencia": "Prova 2014.1.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2014.1.3.pdf",
+  "caso": {
+    "entrada": "5\n15 1 1996\n5 11 1965\n16 3 1951\n5 1 1996\n25 6 1965\n",
+    "saida": "16 3 1951\n25 6 1965\n5 11 1965\n5 1 1996\n15 1 1996\n"
+  },
+  "solucao": "solucoes/prova-2014-1-3.pas"
+}

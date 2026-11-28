@@ -1,0 +1,14 @@
+{
+  "id": "prova-2002-2-3-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2002.2 · Prova 3 · Questão 1",
+  "enunciado": "Compare duas palavras de até vinte caracteres e retorne -1, 0 ou 1, conforme a ordem lexicográfica.",
+  "referencia": "Prova 2002.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2002.2.3.pdf",
+  "caso": {
+    "entrada": "PATO\nPATOS\n",
+    "saida": "-1\n"
+  },
+  "solucao": "solucoes/prova-2002-2-3-q1.pas"
+}

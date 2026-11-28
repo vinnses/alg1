@@ -1,0 +1,14 @@
+{
+  "id": "prova-2002-2-3-q4",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2002.2 · Prova 3 · Questão 4",
+  "enunciado": "Implemente multiplicação pelos passos de dobrar e dividir por dois, sem vetor.",
+  "referencia": "Prova 2002.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2002.2.3.pdf",
+  "caso": {
+    "entrada": "53 26\n",
+    "saida": "1378\n"
+  },
+  "solucao": "solucoes/prova-2002-2-3-q4.pas"
+}

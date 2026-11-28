@@ -1,0 +1,14 @@
+{
+  "id": "prova-2003-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2003.2 · Prova 2 · Questão 2",
+  "enunciado": "Explique por que Pascal é fortemente tipada. Mostre exemplos de atribuições compatíveis e indique as incompatíveis.",
+  "referencia": "Prova 2003.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2003.2.2.pdf",
+  "caso": {
+    "entrada": "",
+    "saida": "3 1.50 TRUE\n"
+  },
+  "solucao": "solucoes/prova-2003-2-2-q2.pas"
+}

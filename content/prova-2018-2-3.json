@@ -1,0 +1,14 @@
+{
+  "id": "prova-2018-2-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2018.2 · Prova 3",
+  "enunciado": "                 3a Prova de Algoritmos e Estruturas de Dados I\n                                                  11/12/2013\n\nPerguntas comuns e suas respostas:\n    • P: Tenho uma dúvida na questão tal.\n      R: A compreensão do enunciado faz parte da prova.\n    • P: Se eu consultar algum material próprio ou de algum colega, o que acontecerá comigo?\n      R: A prova é individual e sem consulta. Qualquer tentativa de fraude acarretará abertura de processo\n      administrativo na UFPR.\n    • P: Posso entregar a prova a lápis?\n      R: Uma prova é um documento, portanto deve ser entregue a caneta.\n    • P: O que será corrigido?\n      R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração dos tipos, os nomes\n      das variáveis, a indentação, o uso equilibrado de comentários no código e, evidentemente, a clareza. A\n      modularidade, o correto uso de funções e procedimentos, incluindo passagem de parâmetros e o bom uso\n      de variáveis locais e globais serão especialmente observados.\n\nPreâmbulo\n\n    Polling é uma técnica utilizada em Redes Neurais Convolucionais (CNN’s) que reduz a dimensio-\nnalidade da imagem visando agrupar caracterı́sticas similares em uma única informação. A funciona-\nlidade é similar a convolução, porém mais simples.\n    Uma variação é a MaxPooling que aplica um filtro de máxima para cada pedaço da imagem. A\nFigura 1 ilustra o processo. Neste caso o passo aplicado foi de tamanho 2, ou seja, é analizada uma\nárea 2 × 2 que é saltada e nenhum elemento é novamente analizado. Uma outra possibilidade é que\no passo seja de tamanho 1, assim a dimensão da imagem é reduzida somente em uma linha e uma\ncoluna (ver exemplo de saı́da 2).\n\n\n\n\n                                  Figura 1: Funcionamento do MaxPooling\n\nQuestão única (valor 100 pontos.)\n\n    Faça um programa em Free Pascal que leia um tamanho N , 0 < N ≤ 1024, sendo N um número\npar e lê também qual o tamanho passo (1 ou 2). E que leia uma uma matriz quadrada N × N de\nnúmeros inteiros. O programa realiza uma operação de MaxPooling com o passo definido na matriz\nlida e imprime a matriz resultante. Montar as funções e/ou procedimentos necessários para a execução\ndo programa.\n\nExemplo1:\n\n4\n2\n 12 20 30 0\n  8 12 2 0\n 34 70 37 4\n112 100 25 12\n\nSaı́da:\n\n 20 30\n112 37\n\nExemplo2:\n\n4\n1\n 12 20 30 0\n  8 12 2 0\n 34 70 37 4\n112 100 25 12\n\nSaı́da:\n\n 20 30 30\n 70 70 37\n112 100 37\n\n\n\n\n                2",
+  "referencia": "Prova 2018.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2018.2.3.pdf",
+  "caso": {
+    "entrada": "4\n2\n12 20 30 0\n8 12 2 0\n34 70 37 4\n112 100 25 12\n",
+    "saida": "20 30\n112 37\n"
+  },
+  "solucao": "solucoes/prova-2018-2-3.pas"
+}

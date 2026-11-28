@@ -1,0 +1,14 @@
+{
+  "id": "livro-12-3-9",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 12.3 · exercício 9",
+  "enunciado": "9. Resolva o exercício que está na seguinte URL:\n     http://www.inf.ufpr.br/cursos/ci1055/Provas_antigas/final-20191.pdf\n314   CAPÍTULO 12. TIPOS ABSTRATOS DE DADOS",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 12.3, p. 313. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=324",
+  "caso": {
+    "entrada": "3 4 7 2 1 8 5 6 9\n8 2 9 3 5 6 4 7 1\n6 1 5 9 7 4 2 3 8\n4 6 1 7 9 2 8 5 3\n5 8 2 4 3 1 6 9 7\n9 7 3 8 6 5 1 4 2\n1 9 4 5 8 7 3 2 6\n7 5 8 6 2 3 9 1 4\n2 3 6 1 4 9 7 8 5\n",
+    "saida": "Correto\n"
+  },
+  "solucao": "solucoes/livro-12-3-9.pas"
+}

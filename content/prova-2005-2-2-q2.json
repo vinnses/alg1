@@ -1,0 +1,14 @@
+{
+  "id": "prova-2005-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2005.2 · Prova 2 · Questão 2",
+  "enunciado": "Conte as trocas da bolha e da seleção. Explique como os totais se generalizam para um vetor em ordem decrescente.",
+  "referencia": "Prova 2005.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2005.2.2.pdf",
+  "caso": {
+    "entrada": "10\n108 97 86 83 75 68 54 33 21 15\n",
+    "saida": "Bolha: 45\nSelecao: 5\n"
+  },
+  "solucao": "solucoes/prova-2005-2-2-q2.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2009-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2009.1 · Prova 2 · Questão 1",
+  "enunciado": "Remova a posição p de um vetor de reais. No programa de demonstração, leia o tamanho e os elementos antes da posição.",
+  "referencia": "Prova 2009.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2009.1.2.pdf",
+  "caso": {
+    "entrada": "4\n-2.3 1.25 2.5 0.0\n2\n",
+    "saida": "-2.30 2.50 0.00\n"
+  },
+  "solucao": "solucoes/prova-2009-1-2-q1.pas"
+}

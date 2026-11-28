@@ -1,0 +1,14 @@
+{
+  "id": "livro-12-3-7",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 12.3 · exercício 7",
+  "enunciado": "7. Defina em Pascal o Tipo Abstrato de Dados polinomio. A estrutura tem que ser\n     capaz de armazenar o grau e os coeficientes de um polinômio\n\n                                a0 + a1 x + a2 x 2 + . . . + an x n .\n\n      Implemente o conjunto de operações abaixo na forma de funções e procedimen-\n      tos:\n\n      (a) inicializar a estrutura polinômio;\n      (b) ler um polinômio de grau n;\n       (c) dado x ∈ R, calcular o valor de P (x);\n      (d) obter o polinômio derivada de P , P 0 .\n       (e) dado x ∈ R, calcular o valor de P 0 (x);\n       (f) obter o polinômio soma de P e Q;\n      (g) obter o polinômio multiplicação de P e Q;\n\n    Faça um programa em Pascal que utilize o tipo abstrato de dados definido,\n    leia dois polinômios p e q, calcule o produto r de p e q, imprima o polinômio\n    resultante, leia um certo número real x, calcule o valor de r(x) e o imprima.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 12.3, p. 312. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=323",
+  "caso": {
+    "entrada": "1\n1 2\n2\n0 3 1\n2\n",
+    "saida": "0.00 3.00 7.00 2.00\n50.00\n"
+  },
+  "solucao": "solucoes/livro-12-3-7.pas"
+}

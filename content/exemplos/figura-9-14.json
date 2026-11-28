@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-14",
+  "capitulo": 9,
+  "secao": "9.4.1",
+  "pagina": 181,
+  "paginaPdf": 192,
+  "figura": "9.14",
+  "titulo": "Somando dois vetores",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "somar_vetores"
+  ],
+  "fonte": "procedure somar_vetores (var v, w, soma_v_w: vetor_i; tam: integer);\n(* este procedimento considera que os dois vetores tem o mesmo tamanho *)\nvar i : integer;\nbegin\n       for i:= 1 to tam do\n             soma_v_w[ i]:= v[ i ] + w[ i ];\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.4.1, p. 181, figura 9.14. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=192\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_14;\n{$mode objfpc}{$R+}\ntype vetor_i = array[0..3] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar v,w,r: vetor_i; i: Integer;\nprocedure somar_vetores (var v, w, soma_v_w: vetor_i; tam: integer);\n(* este procedimento considera que os dois vetores tem o mesmo tamanho *)\nvar i : integer;\nbegin\n       for i:= 1 to tam do\n             soma_v_w[ i]:= v[ i ] + w[ i ];\nend;\n\nbegin\n  for i:=1 to 3 do begin v[i]:=i; w[i]:=2*i end;\n  somar_vetores(v,w,r,3);\n  for i:=1 to 3 do writeln(r[i])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n6\n9\n"
+}

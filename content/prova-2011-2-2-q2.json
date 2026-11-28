@@ -1,0 +1,14 @@
+{
+  "id": "prova-2011-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2011.2 · Prova 2 · Questão 2",
+  "enunciado": "Simule formigas no graveto da esquerda para a direita. Cada formiga move uma vez por período, inverte a direção quando a casa à frente está ocupada e cai ao sair do graveto.",
+  "referencia": "Prova 2011.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2011.2.2.pdf",
+  "caso": {
+    "entrada": "9 4\n3 1\n6 -1\n7 1\n9 -1\n",
+    "saida": "__>__<>_<\n___><__>>\n___<>__<_\n__<__><__\n_<___<>__\n<___<__>_\n___<____>\n__<______\n_<_______\n<________\n_________\n11\n"
+  },
+  "solucao": "solucoes/prova-2011-2-2-q2.pas"
+}

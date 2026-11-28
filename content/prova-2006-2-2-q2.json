@@ -1,0 +1,14 @@
+{
+  "id": "prova-2006-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2006.2 · Prova 2 · Questão 2",
+  "enunciado": "Combine dois vetores dados dois pontos de corte. Cada resultado contém o prefixo de um vetor e o sufixo do outro.",
+  "referencia": "Prova 2006.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2006.2.2.pdf",
+  "caso": {
+    "entrada": "11 1 1 1 2 2 2 2 2 2 2 2\n10 3 3 3 3 3 4 4 4 4 4\n4 6\n",
+    "saida": "8 1 1 1 4 4 4 4 4\n13 3 3 3 3 3 2 2 2 2 2 2 2 2\n"
+  },
+  "solucao": "solucoes/livro-9-10-4-5.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-13",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 13",
+  "enunciado": "13. Faça um programa em Pascal que leia uma sequência de código de operação e\n     valor, onde o código de operação é um inteiro com os seguintes valores:\n\n       • 0 (zero): fim\n       • 1 (um): inserção\n       • 2 (dois): remoção\n\n    O valor lido é um número real que deve ser inserido em um vetor (caso a operação\n    seja 1), ou removido do vetor (caso a operação seja 2). As inserções no vetor\n    devem ser realizadas de forma que o vetor esteja sempre ordenado. O programa\n    deve imprimir todos os vetores resultantes de cada operação e ao final deve\n    imprimir o vetor resultante.\n    Detalhamento:\n\n         • a quantidade máxima de valores que pode ser inserida é 100;\n         • se a quantidade máxima for ultrapassada o programa deve dar uma men-\n           sagem de erro (imprima a string erro);\n         • se for requisitada a remoção de um número não existente o programa deve\n           dar uma mensagem de erro (imprima erro);\n         • se o código de operação for inválido o programa deve continuar lendo um\n           novo código até que ele seja 0 (zero), 1 (um) ou 2 (dois).\n         • use ao máximo funções e procedimentos apropriados.\n\n                         Exemplos de entradas           Saídas esperadas\n                         1\n                         45.3                           45.3\n                         1\n                         34.3                           34.3 45.3\n                         4\n                         9\n                         1\n                         40.8                           34.3 40.8 45.3\n                         2\n                         11.9                           erro\n                         2\n                         34.3                           40.8 45.3\n                         0                              40.8 45.3",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 217. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=228",
+  "caso": {
+    "entrada": "1 45.3\n1 34.3\n4 9\n1 40.8\n2 11.9\n2 34.3\n0\n",
+    "saida": "45.3\n34.3 45.3\n34.3 40.8 45.3\nerro\n40.8 45.3\n40.8 45.3\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-13.pas"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-12",
+  "capitulo": 9,
+  "secao": "9.3.4",
+  "pagina": 179,
+  "paginaPdf": 190,
+  "figura": "9.12",
+  "titulo": "Encontrando o menor de N números lidos, com vetor",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "menor_dos_lidos"
+  ],
+  "fonte": "function menor_dos_lidos (var v: vetor_r; n: integer): real;\nvar i : integer; menor: real;\nbegin\n       menor:= v[1];\n       for i:= 2 to n do\n              if v[ i ] < menor then\n                    menor:= v[ i ];\n       menor_dos_lidos:= menor;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.4, p. 179, figura 9.12. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=190\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_12;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..4] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nfunction menor_dos_lidos (var v: vetor_r; n: integer): real;\nvar i : integer; menor: real;\nbegin\n       menor:= v[1];\n       for i:= 2 to n do\n              if v[ i ] < menor then\n                    menor:= v[ i ];\n       menor_dos_lidos:= menor;\nend;\n\nbegin\n  v[1] := 7.5; v[2] := 2; v[3] := 9; v[4] := 4.25;\n  writeln(menor_dos_lidos(v, 4):0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2.00\n"
+}

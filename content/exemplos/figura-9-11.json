@@ -1,0 +1,23 @@
+{
+  "id": "figura-9-11",
+  "capitulo": 9,
+  "secao": "9.3.4",
+  "pagina": 179,
+  "paginaPdf": 190,
+  "figura": "9.11",
+  "titulo": "Encontrando o menor de N números lidos, sem vetor",
+  "tipos": [
+    "program"
+  ],
+  "nomes": [
+    "menor_dos_lidos"
+  ],
+  "fonte": "program menor_dos_lidos;\nvar n, i : integer; x, menor: real;\nbegin\n       read (n);\n       read (x);\n       menor:= x;\n       for i:= 2 to n do\n       begin\n             read (x);\n              if x < menor then\n                    menor:= x;\n       end;\n       writeln (menor);\nend.\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.4, p. 179, figura 9.11. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=190\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram menor_dos_lidos;\nvar n, i : integer; x, menor: real;\nbegin\n       read (n);\n       read (x);\n       menor:= x;\n       for i:= 2 to n do\n       begin\n             read (x);\n              if x < menor then\n                    menor:= x;\n       end;\n       writeln (menor);\nend.\n",
+  "integral": true,
+  "entrada": "5\n8.5 2 11 4.25 1\n",
+  "notas": [],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": " 1.0000000000000000E+000\n"
+}

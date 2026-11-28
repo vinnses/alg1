@@ -1,0 +1,27 @@
+{
+  "id": "figura-13-24",
+  "capitulo": 13,
+  "secao": "13.2",
+  "pagina": 335,
+  "paginaPdf": 346,
+  "figura": "13.24",
+  "titulo": "Procedure que inunda o jogo após escolha da nova cor",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "inunda"
+  ],
+  "fonte": "procedure inunda(var jogo: tipo_jogo; cor_nova: integer);\nvar p: pilha;\n       e: elemento;\n       cor_velha: integer;\nbegin\n       jogo.num_jogadas:= jogo.num_jogadas + 1;\n       inicializa_pilha(p);\n       e.x:= 1;\n       e.y:= 1;\n       cor_velha:= jogo.matriz[1 ,1];\n       jogo.matriz[1,1]:= cor_nova;\n       empilha(e,p);\n       while not pilha_vazia(p) do\n       begin\n              e:= desempilha(p);\n              e.x:= e.x - 1; (* vizinho de cima *)\n              if inunda_vizinho (jogo,cor_velha,cor_nova,e.x,e.y) then\n                    empilha (e,p);\n              e.x:= e.x + 2; (* vizinho de baixo *)\n              if inunda_vizinho (jogo,cor_velha,cor_nova,e.x,e.y) then\n                    empilha (e,p);\n              e.x:= e.x - 1; (* vizinho da esquerda *)\n              e.y:= e.y - 1;\n              if inunda_vizinho (jogo,cor_velha,cor_nova,e.x,e.y) then\n                    empilha (e,p);\n              e.y:= e.y + 2; (* vizinho da direita *)\n              if inunda_vizinho (jogo,cor_velha,cor_nova,e.x,e.y) then\n                    empilha (e,p);\n       end;\n       if testa_vitoria(jogo) then\n              jogo.estado_jogo:= GANHOU\n       else if jogo.num_jogadas > jogo.max_jogadas then\n              jogo.estado_jogo:= PERDEU;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 13.2, p. 335, figura 13.24. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=346\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_13_24;\n{$mode objfpc}{$R+}\nconst MAX=2; { No livro: 30. Reduzido para a amostra. }\nESTADO_GANHOU=1; NAO_ACABOU=2; PERDEU=3;\ntype tipo_jogo = record\n  matriz: array[0..MAX+1,0..MAX+1] of Integer;\n  tam,num_jogadas,max_jogadas,num_cores,estado_jogo: Integer;\nend;\nelemento = record x,y: Integer end;\npilha = record ini: Integer; v: array[1..1] { No livro: 1..1024. Reduzido para a amostra. } of elemento end;\nvar jogo: tipo_jogo;\nprocedure inicializa_pilha(var p: pilha);\nbegin p.ini := 0 end;\nfunction pilha_vazia(p: pilha): Boolean;\nbegin pilha_vazia := p.ini = 0 end;\nprocedure empilha(e: elemento; var p: pilha);\nbegin p.ini := p.ini + 1; p.v[p.ini] := e end;\nfunction desempilha(var p: pilha): elemento;\nbegin desempilha := p.v[p.ini]; p.ini := p.ini - 1 end;\n\nfunction inunda_vizinho (var jogo: tipo_jogo;cor_velha,cor_nova,x,y: integer): boolean;\nbegin\n       inunda_vizinho:= false;\n       if jogo.matriz[x,y] = cor_velha then\n       begin\n              jogo.matriz[x,y]:= cor_nova;\n              inunda_vizinho:= true;\n       end;\nend;\n\nfunction testa_vitoria (var jogo: tipo_jogo): boolean;\nvar i , j : integer;\n       ok: boolean;\nbegin\n       ok:= true;\n       i:= 1;\n       while (i <= jogo.tam) and ok do\n       begin\n              j:= 1;\n             while (j <= jogo.tam) and ok do\n             begin\n                     if jogo.matriz[ i , j ] <> jogo.matriz[1 ,1] then\n                           ok:= false;\n                    j:= j + 1;\n             end;\n              i:= i + 1;\n       end;\n       testa_vitoria:= ok;\nend;\nprocedure inunda(var jogo: tipo_jogo; cor_nova: integer);\nvar p: pilha;\n       e: elemento;\n       cor_velha: integer;\nbegin\n       jogo.num_jogadas:= jogo.num_jogadas + 1;\n       inicializa_pilha(p);\n       e.x:= 1;\n       e.y:= 1;\n       cor_velha:= jogo.matriz[1 ,1];\n       jogo.matriz[1,1]:= cor_nova;\n       empilha(e,p);\n       while not pilha_vazia(p) do\n       begin\n              e:= desempilha(p);\n              e.x:= e.x - 1; (* vizinho de cima *)\n              if inunda_vizinho (jogo,cor_velha,cor_nova,e.x,e.y) then\n                    empilha (e,p);\n              e.x:= e.x + 2; (* vizinho de baixo *)\n              if inunda_vizinho (jogo,cor_velha,cor_nova,e.x,e.y) then\n                    empilha (e,p);\n              e.x:= e.x - 1; (* vizinho da esquerda *)\n              e.y:= e.y - 1;\n              if inunda_vizinho (jogo,cor_velha,cor_nova,e.x,e.y) then\n                    empilha (e,p);\n              e.y:= e.y + 2; (* vizinho da direita *)\n              if inunda_vizinho (jogo,cor_velha,cor_nova,e.x,e.y) then\n                    empilha (e,p);\n       end;\n       if testa_vitoria(jogo) then\n              jogo.estado_jogo:= ESTADO_GANHOU\n       else if jogo.num_jogadas > jogo.max_jogadas then\n              jogo.estado_jogo:= PERDEU;\nend;\n\nbegin\n  jogo.tam:=2; jogo.num_cores:=3; jogo.max_jogadas:=5; jogo.estado_jogo:=NAO_ACABOU;\n  jogo.matriz[1,1]:=1; jogo.matriz[1,2]:=1; jogo.matriz[2,1]:=2; jogo.matriz[2,2]:=3;\n  inunda(jogo,3); writeln(jogo.matriz[1,2])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A demonstração usa a declaração com borda mostrada no refinamento da página 335.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n"
+}

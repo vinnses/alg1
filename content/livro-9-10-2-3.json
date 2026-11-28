@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 3",
+  "enunciado": "3. Faça um programa em Pascal que leia uma sequência de inteiros terminada em\n     zero e armazene esta sequência em um vetor. O zero não deve ser processado\n     pois serve para marcar o final da entrada de dados. Em seguida o programa\n     deve ler uma outra sequência de inteiros também terminada em zero e, para cada\n     valor lido, o programa deve dizer se ele pertence ou não ao vetor armazenado\n     previamente. Esta segunda sequência não precisa ser armazenada em vetores.\n     Use ao máximo funções e procedimentos apropriados.\n\n                          Exemplo de entrada     Saída esperada\n                          -2 -6 7 2 0\n                          7                      pertence\n                          3                      nao pertence\n                          0                      nao pertence\n                          2                      pertence",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 214. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=225",
+  "caso": {
+    "entrada": "-2 -6 7 2 0\n7 3 2 0\n",
+    "saida": "pertence\nnao pertence\npertence\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-3.pas"
+}

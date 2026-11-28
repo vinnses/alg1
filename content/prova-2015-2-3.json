@@ -1,0 +1,14 @@
+{
+  "id": "prova-2015-2-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2015.2 · Prova 3",
+  "enunciado": "UNIVERSIDADE FEDERAL DO PARANÁ                                                        16 de dezembro de 2015\nCI055: Algoritmos e Estruturas de Dados I                                 Profs. Carmem Hara e Carlos Maziero\n\nNome:\n                                        Prova individual, sem consulta.\n\nQuestão 1: (50 pontos)\nEscrever um procedimento em Pascal que, dada uma matriz quadrada de inteiros com dimensão d × d, onde\nd ≤ 50, coloque em um vetor os valores da matriz que sejam iguais e que estejam nas mesmas posições das\nlinhas e colunas correspondentes.\n    Por exemplo, dada a matriz 4 × 4 ao lado, o vetor 9 (valor da quarta posição da linha 3 e coluna 3) e\nresultante deve conter os valores seguintes:            18 (valor da quarta posição da linha 4 e coluna 4).\n7 (valor da primeira posição da linha 1 e coluna 1),\n                                                                         \n32 (valor da terceira posição da linha 1 e coluna 1),    7 89 32 12\n9 (valor da segunda posição da linha 2 e coluna 2),    13 9 21 4           \u0002                              \u0003\n                                                         32 21 10 9  → 7 32 9 21 10 9 18\n                                                                         \n21 (valor na terceira posição da linha 2 e coluna 2),\n10 (valor da terceira posição da linha 3 e coluna 3),   10 77 9 18\n   O procedimento deve receber a matriz com suas dimensões e retornar o vetor preenchido e o seu tamanho\ncomo parâmetros. Defina os tipos e constantes utilizados no procedimento, mas não é necessário escrever o\nprograma principal que faz chamada ao procedimento.\n\nQuestão 2: (50 pontos)\nEscreva um programa em Pascal que lê uma matriz quadrada de dimensão d × d, onde d também é dado\ncomo entrada e tem valor no máximo 50. O programa deve chamar o procedimento da questão 1 para obter\nos valores da matriz em posições correspondentes nas linhas e colunas e em seguida imprimi-los em ordem\nascendente. Use procedimentos para minimizar o tamanho do programa principal; não é necessário repetir\nas definições de constantes e tipos.\nExemplo: dada a matriz da Q1 como entrada, o programa deve gerar esta saı́da: 7 9 9 10 18 21 32",
+  "referencia": "Prova 2015.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2015.2.3.pdf",
+  "caso": {
+    "entrada": "4\n7 89 32 12\n13 9 21 4\n32 21 10 9\n10 77 9 18\n",
+    "saida": "7 9 9 10 18 21 32\n"
+  },
+  "solucao": "solucoes/prova-2015-2-3.pas"
+}

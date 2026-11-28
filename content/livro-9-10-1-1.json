@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-1-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.1 · exercício 1",
+  "enunciado": "1. Qual dos seguintes problemas requer o uso de vetores para uma solução elegante?\n         • Ler cerca de duzentos números e imprimir os que estão em uma certa faixa;\n         • Computar a soma de uma sequência de números;\n         • Ler exatamente duzentos números e ordená-los em ordem crescente;\n         • Encontrar o segundo menor elemento de uma sequência de entrada;\n         • Encontrar o menor inteiro de uma sequência de inteiros.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.1, p. 212. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=223",
+  "caso": {
+    "entrada": "5\n7 3 8 2 3\n",
+    "saida": "2 3 3 7 8\n"
+  },
+  "solucao": "solucoes/livro-9-10-1-1.pas"
+}

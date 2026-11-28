@@ -1,0 +1,14 @@
+{
+  "id": "prova-2005-1-2-q4",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2005.1 · Prova 2 · Questão 4",
+  "enunciado": "Leia dez letras de A a Z e imprima cada letra repetida uma única vez.",
+  "referencia": "Prova 2005.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2005.1.2.pdf",
+  "caso": {
+    "entrada": "A J G A D F G A A K\n",
+    "saida": "A G\n"
+  },
+  "solucao": "solucoes/prova-2005-1-2-q4.pas"
+}

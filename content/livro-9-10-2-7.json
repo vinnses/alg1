@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-7",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 7",
+  "enunciado": "7. Faça um programa em Pascal que leia uma sequência de valores inteiros quais-\n     quer terminada em zero. O zero não deve ser processado pois serve para marcar\n     o final da entrada de dados. Em seguida, leia um número qualquer do teclado e\n     imprima a posição em que ele se encontra no vetor, ou então a mensagem nao\n     esta presente se ele não estiver presente no vetor. Você deve implementar uma\n     variante da busca binária na qual, ao invés de achar a primeira ocorrência do\n     valor na lista, imprima o menor índice do vetor no qual o valor ocorra. Use ao\n     máximo funções e procedimentos apropriados. Lembre-se que a busca binária só\n     pode ocorrer se o vetor estiver ordenado. Então, se a entrada de dados não es-\n     tiver ordenada, ordene-a. Você pode usar funções e procedimentos de exercícios\n     anteriores aqui.\n\n                       Exemplos de entradas    Saídas esperadas\n                       -2 -7 2 2 7 0\n                       2                       3\n                       1 8 8 8 8 10 15 0\n                       8                       2",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 215. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=226",
+  "caso": {
+    "entrada": "1 8 8 8 8 10 15 0\n8\n",
+    "saida": "2\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-7.pas"
+}

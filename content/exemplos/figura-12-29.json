@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-29",
+  "capitulo": 12,
+  "secao": "12.2.1",
+  "pagina": 307,
+  "paginaPdf": 318,
+  "figura": "12.29",
+  "titulo": "Programa que testa se os parênteses lidos são bem formados",
+  "tipos": [
+    "program"
+  ],
+  "nomes": [
+    "testa_parenteses_bem_formados"
+  ],
+  "fonte": "program testa_parenteses_bem_formados;\n// Aqui definimos o TAD pilha , ainda com implementacao desconhecida.\n// Esta definicao vem juntamente com as funcoes e procedimentos acima definidos.\nvar p: pilha;\n       n, x: longint;\n       bem_formada: boolean;\nbegin\n         inicializar_pilha (p);\n        bem_formada:= true;\n        read (n);\n         while (n <> 0) and bem_formada do // pode parar assim que encontrar erro\n         begin\n                 if n > 0 then\n                         empilhar (n,p)\n                 else if pilha_vazia (p) or (-n <> desempilhar (p)) then\n                         bem_formada:= false;\n                 read (n);\n        end;\n         if bem_formada and pilha_vazia(p) then\n                 writeln ('a expressao lida eh bem formada')\n         else\n                 writeln ('a expressao lida nao eh bem formada')\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.2.1, p. 307, figura 12.29. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=318\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram testa_parenteses_bem_formados;\n{$mode objfpc}{$R+}\ntype pilha = record ini: LongInt; v: array[1..2] { No livro: 1..101. Reduzido para a amostra. } of LongInt end;\nmatriz = array[0..8,0..8] of Integer;\n\n// Aqui definimos o TAD pilha , ainda com implementacao desconhecida.\n// Esta definicao vem juntamente com as funcoes e procedimentos acima definidos.\nvar p: pilha;\n       n, x: longint;\n       bem_formada: boolean;\nprocedure inicializar_pilha (var p: pilha);\n(* Inicializa a estrutura. *)\n(* Custo: constante. *)\nbegin\n       p. ini:= 0;\nend;\n\nfunction pilha_vazia (p: pilha): boolean;\n(* Retorna true se a pilha esta vazia e false caso contrario. *)\n(* Custo: constante. *)\nbegin\n       pilha_vazia:= p. ini = 0;\nend;\n\nprocedure empilhar (x: longint; var p: pilha);\n(* Insere x no inicio da pilha. *)\n(* Custo: constante. *)\nbegin\n       p. ini:= p. ini + 1;\n       p.v[p. ini]:= x;\nend;\n\nfunction desempilhar (var p: pilha): longint;\n(* Retorna o elemento do inicio da pilha e o remove dela. *)\n(* Custo: constante. *)\nbegin\n       desempilhar:= p.v[p. ini ];\n       p. ini:= p. ini - 1;\nend;\nbegin\n         inicializar_pilha (p);\n        bem_formada:= true;\n        read (n);\n         while (n <> 0) and bem_formada do // pode parar assim que encontrar erro\n         begin\n                 if n > 0 then\n                         empilhar (n,p)\n                 else if pilha_vazia (p) or (-n <> desempilhar (p)) then\n                         bem_formada:= false;\n                 read (n);\n        end;\n         if bem_formada and pilha_vazia(p) then\n                 writeln ('a expressao lida eh bem formada')\n         else\n                 writeln ('a expressao lida nao eh bem formada')\nend.\n",
+  "integral": false,
+  "entrada": "1 2 -2 -1 0\n",
+  "notas": [
+    "Foram acrescentadas as rotinas da pilha e a pontuação final do programa.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "a expressao lida eh bem formada\n"
+}

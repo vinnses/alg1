@@ -1,0 +1,14 @@
+{
+  "id": "prova-2007-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2007.1 · Prova 2 · Questão 2",
+  "enunciado": "Leia reais até zero e o índice do pivô. Reorganize para que os valores menores venham antes do pivô e os demais depois.",
+  "referencia": "Prova 2007.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2007.1.2.pdf",
+  "caso": {
+    "entrada": "99.7 32.6 2.45 13.4 26.7 12.2 0.51 0\n3\n",
+    "saida": "0.51 2.45 99.70 32.60 13.40 26.70 12.20\n"
+  },
+  "solucao": "solucoes/prova-2007-1-2-q2.pas"
+}

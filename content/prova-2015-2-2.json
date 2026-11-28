@@ -1,0 +1,15 @@
+{
+  "id": "prova-2015-2-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2015.2 · Prova 2",
+  "enunciado": "UNIVERSIDADE FEDERAL DO PARANÁ                                                      13 de novembro de 2015\nCI055: Algoritmos e Estruturas de Dados I                               Profs. Carmem Hara e Carlos Maziero\n\nNome:\n                                      Prova individual, sem consulta.\n\nQuestão 1: (50 pontos)\nEscrever um procedimento em Pascal que, dado um vetor v1 de tamanho tam1, calcule e retorne como\nparâmetros um vetor v2 de tamanho tam2 contendo os elementos em v1 com valores dentro de um intervalo\n[min, max], que também são passados como parâmetro. Por exemplo, se o vetor v1 contiver os elementos\n[10, 15, 20, 30, 18] e os valores de min e max forem 15 e 20, respectivamente, o vetor v2 resultante deve\nconter os elementos [15, 20, 18].\n    Defina os tipos e constantes utilizados no procedimento, mas não é necessário escrever o programa\nprincipal que faz chamada ao procedimento.\n\nQuestão 2:\n2.1 (25 pontos): Escreva uma função em Pascal chamada fatora, que recebe 2 inteiros positivos n1, n2 e\nretorna quantas vezes n2 divide n1. Por exemplo, se n1 = 162 e n2 = 3 então a função deve retornar 4, uma\nvez que 162 ÷ 3 = 54 ÷ 3 = 18 ÷ 3 = 6 ÷ 3 = 2.\n\n\n\n\n2.2 (25 pontos): Escreva um programa Pascal que utiliza a função fatora para ler uma sequência de pares\nde inteiros (n1, n2) e para cada par escrever quantas vezes n2 divide n1. O programa termina quando os\nvalores (0, 0) – zero zero – forem dados como entrada. Testar se os valores de entrada são válidos, ou seja,\nse são inteiros positivos.",
+  "referencia": "Prova 2015.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2015.2.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2015-2-2-q1",
+    "prova-2015-2-2-q2"
+  ],
+  "solucao": null
+}

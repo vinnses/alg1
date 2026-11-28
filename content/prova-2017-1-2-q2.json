@@ -1,0 +1,14 @@
+{
+  "id": "prova-2017-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2017.1 · Prova 2 · Questão 2",
+  "enunciado": "Conte quantas vezes um vetor x aparece de forma contígua dentro de y. Considere também as ocorrências sobrepostas. O chamador lê n, m, x e y.",
+  "referencia": "Prova 2017.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2017.1.2.pdf",
+  "caso": {
+    "entrada": "3 12\n2 5 2\n2 5 2 5 2 10 8 12 2 5 2 10\n",
+    "saida": "3\n"
+  },
+  "solucao": "solucoes/prova-2017-1-2-q2.pas"
+}

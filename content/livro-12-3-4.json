@@ -1,0 +1,14 @@
+{
+  "id": "livro-12-3-4",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 12.3 · exercício 4",
+  "enunciado": "4. Considere um Tipo Abstrato de Dados Fila, que define uma estrutura na qual\n     o primeiro que entra é o primeiro que sai (FIFO, do inglês First In, First Out).\n     Pense em uma fila de uma padaria, por exemplo. As principais operações que\n     manipulam filas são as seguintes:\n\n        • criar uma fila (vazia);\n        • inserir elementos;\n        • remover elementos;\n        • retornar o tamanho da fila;\n        • saber se a fila está vazia/cheia;\n        • imprimir a fila como está;\n        • retornar o elemento do início da fila, removendo-o;\n        • retornar o elemento do início da fila, sem removê-lo.\n\n     Faça uma biblioteca em Pascal que implemente as operações acima.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 12.3, p. 311. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=322",
+  "caso": {
+    "entrada": "1 15\n1 8\n3\n2\n4\n5\n6\n3\n0\n",
+    "saida": "15\n15\n8\n1\nFila vazia.\n"
+  },
+  "solucao": "solucoes/livro-12-3-4.pas"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "prova-2004-2-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2004.2 · Prova 2",
+  "enunciado": "     Segunda Prova de Algoritmos e Estruturas de Dados I\n                                         15 de outubro de 2004\n\n\nObservações:\n\n   • A compreensão do enunciado faz parte da prova, que é individual e sem consulta e\n     que, sendo um documento, deve ser feita à caneta.\n\n   • Qualquer fraude acarretará abertura de processo administrativo.\n\n   • Nos programas que você fizer será analisado: a lógica, o correto uso dos comandos,\n     a sintaxe, a correta declaração dos tipos e os nomes das variáveis, a endentação, a\n     clareza e a criatividade, a modularidade, o bom uso de funções e procedimentos e,\n     evidentemente, o funcionamento do seu programa de acordo com o enunciado.\n\n  1. (50 pontos) Dado um vetor real V e um elemento x, crie uma função que retorna 0\n     se x não pertence a V e caso contrário retorna o ı́ndice do vetor onde x se encontra.\n     Usando essa função faça um programa que informa se dois vetores quaisquer dados\n     possuem os mesmos elementos ainda que em outra ordem. Você pode usar estruturas\n     de dados auxiliares se quiser mas não vale ordenar os vetores antes.\n     Por exemplo:\n     [2, 2, 0, 3, 4] e [2, 2, 0, 3, 4]: sim.\n     [2, 2, 0, 3, 4] e [4, 3, 2, 0, 2]: sim.\n     [2, 2, 0, 3, 4] e [4, 3, 4, 0, 2]: não.\n     [3, 0, 5] e [3, 0, 5, 3]: não.\n\n  2. (35 pontos) Faça um programa em PASCAL que lê duas matrizes A e B quaisquer e\n     imprima a transposta de B se a transposta de A for igual a B.\n\n  3. (15 pontos) Comente sobre a diferença entre passagem de parâmetros por valor e por\n     referência e dê exemplos de códigos que ilustrem bem essa diferença.",
+  "referencia": "Prova 2004.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2004.2.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2004-2-2-q1",
+    "prova-2004-2-2-q2",
+    "prova-2004-2-2-q3"
+  ],
+  "solucao": null
+}

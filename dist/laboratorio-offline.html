@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Teste de mesa visual para vetores e matrizes em C e Pascal.">
+  <meta name="description" content="Teste de mesa visual para vetores e matrizes em Pascal.">
   <meta name="theme-color" content="#11131c">
   <title>Laboratório de Algoritmos</title>
   <style>
@@ -43,18 +43,18 @@ h1, h2, h3, p, pre, dl { margin: 0; }
 a { color: var(--accent); }
 .shell { width: min(100% - 3.5rem, 89rem); margin-inline: auto; }
 .topbar { border-bottom: 1px solid #282d40; background: #11131cef; }
-.topbar-inner { display: flex; gap: 1.6rem; align-items: center; min-height: 4.25rem; }
-.brand { display: inline-flex; gap: .7rem; align-items: center; flex: 1; font-weight: 720; white-space: nowrap; }
+.topbar-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1.25rem; align-items: center; min-height: 4.25rem; padding-block: .55rem; }
+.brand { display: inline-flex; gap: .7rem; align-items: center; flex: 1; font-size: 1.1rem; font-weight: 720; white-space: nowrap; }
 .brand-secondary { color: var(--muted); font-weight: 500; }
 .brand-icon { display: grid; place-items: center; width: 2.15rem; aspect-ratio: 1; color: #171225; background: var(--accent-button); border-radius: .56rem; font: 700 .98rem var(--mono); letter-spacing: -.09em; }
 main.shell { padding: 2rem 0 2.5rem; }
-.intro { display: flex; gap: 1.3rem; justify-content: space-between; align-items: end; margin-bottom: 1.35rem; }
-h1 { font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.12; letter-spacing: -.047em; font-weight: 730; }
-.intro p { margin-top: .55rem; color: var(--muted); }
-.file-tools { display: grid; justify-items: end; min-width: 0; align-self: end; }
+.site-footer { text-align: center; padding: .85rem 0 1.15rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 .file-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
-.intro .file-status { margin-top: .35rem; font-size: .8rem; text-align: right; overflow-wrap: anywhere; }
-.intro .file-status.error { color: var(--error); }
+.code-context { display: flex; flex-wrap: wrap; gap: .25rem .55rem; padding: .4rem .9rem; font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.code-context:not(:has(:not(:empty))) { display: none; }
+.code-context :empty { display: none; }
+.file-status.error { color: var(--error); }
+#file-name { font-family: var(--mono); }
 .form-field { display: grid; gap: .4rem; align-content: start; }
 .form-field > span, .form-field > label { color: var(--muted); font-size: .875rem; font-weight: 580; }
 select { appearance: none; background: #202535 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23b5bfd6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right .58rem center / .9rem no-repeat; border: 1px solid var(--line); border-radius: .47rem; min-height: 2.35rem; color: var(--text); padding: .35rem 1.95rem .35rem .65rem; font-size: .88rem; }
@@ -73,7 +73,8 @@ h2 { display: flex; align-items: center; gap: .52rem; font-size: 1rem; font-weig
 .section-symbol { font: 700 .875rem var(--mono); color: var(--accent); }
 .grid-icon { font-size: 1.15rem; }
 .editor-card { display: flex; flex-direction: column; }
-.editor-actions { display: flex; align-items: center; gap: .45rem; }
+.editor-heading { flex-wrap: wrap; justify-content: space-between; }
+.editor-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
 .editor {
   --gutter: 3rem;
   --editor-top: .85rem;
@@ -108,7 +109,6 @@ h2 { display: flex; align-items: center; gap: .52rem; font-size: 1rem; font-weig
 .io-fields textarea { font: .86rem/1.55 var(--mono); }
 .check-label { display: inline-flex; align-items: center; gap: .35rem; }
 input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
-.right-column { display: grid; grid-template-rows: minmax(17.5rem, 1fr) 8.55rem; gap: .75rem; }
 .viewport-card { display: flex; flex-direction: column; }
 .matrix-viewport { flex: 1; overflow: auto; max-height: 30rem; display: grid; align-content: safe center; justify-items: start; padding: .65rem 1rem .85rem; background: radial-gradient(ellipse at 50% 25%, #1d2237, var(--surface) 78%); }
 .matrix-viewport > .empty { align-self: center; justify-self: center; max-width: 23rem; text-align: center; }
@@ -142,16 +142,12 @@ input[type=checkbox], input[type=range] { accent-color: var(--accent-button); }
 .swatch { width: .52rem; height: .52rem; border-radius: .12rem; background: var(--read); }
 .swatch-write { background: var(--write); }
 .swatch-error { background: var(--error); }
-.state-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-.state-card { overflow: auto; }
-.state-card .card-heading { min-height: 2.45rem; padding: .35rem .8rem; }
 .variables { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem .8rem; }
 .variables:empty { display: none; }
 .variable { display: flex; align-items: baseline; gap: .38rem; border: 1px solid #323a51; border-radius: .35rem; background: #202639; padding: .12rem .4rem; font: .81rem/1.45 var(--mono); }
 .variable dt { color: var(--accent); }
 .variable dd { margin: 0; color: var(--text); }
 .empty { color: var(--muted); font-size: .86rem; }
-.state-card .empty, .output { padding: .65rem .8rem; }
 .output { font: .84rem/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: #e2e8fc; }
 .comparison { padding: 0 .8rem .45rem; font-size: .81rem; color: var(--success); }
 .comparison.mismatch { color: var(--error); }
@@ -185,13 +181,9 @@ dialog::backdrop { background: #070a13c9; }
 .guide-body code, kbd { color: var(--accent); font-family: var(--mono); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
-@media (min-width: 1150px) {
-  .right-column { min-height: 27rem; }
-}
 @media (max-width: 820px) {
   .shell { width: calc(100% - 1.5rem); }
   .topbar-inner { gap: .55rem; }
-  .brand-secondary { display: none; }
   .workspace { grid-template-columns: 1fr; }
   .editor { min-height: 19rem; }
 }
@@ -201,76 +193,267 @@ dialog::backdrop { background: #070a13c9; }
   .brand { gap: .35rem; }
   .brand-icon { width: 1.65rem; }
   .coverage-button { font-size: .76rem; padding-inline: .45rem; }
-  .intro { align-items: stretch; flex-direction: column; gap: .75rem; }
-  .intro p { font-size: .93rem; }
-  .file-tools { align-self: stretch; justify-items: start; }
-  .intro .file-status { text-align: left; }
   .timeline-controls { flex-wrap: wrap; }
   #timeline-range { order: 3; flex: 1 0 100%; }
   .step-count { margin-left: auto; }
   .editor-heading { padding-inline: .65rem; }
   .editor-actions { gap: .25rem; }
   #cancel { padding-inline: .35rem; }
-  .state-columns { gap: .45rem; }
+}
+
+#restore-input { justify-self: start; }
+@media (max-width: 480px) {
+  .topbar-inner { gap: .45rem; }
+}
+
+.book-dialog { width: min(70rem, calc(100% - 1rem)); max-width: none; max-height: min(91dvh, 53rem); }
+.book-dialog > header { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+.book-catalog { display: grid; grid-template-columns: minmax(13rem, 23rem) minmax(0, 1fr); min-height: 24rem; }
+.book-sidebar, .book-example { padding: 1rem; min-width: 0; }
+.book-sidebar { border-right: 1px solid var(--line); }
+.book-sidebar label + label, #book-count { margin-top: .65rem; }
+.book-sidebar input { color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: .4rem; padding: .48rem; }
+:is(#book-list, #study-list) { max-height: 54dvh; overflow: auto; margin: .55rem 0 0; padding: 0; list-style: none; display: grid; gap: .25rem; }
+:is(#book-list, #study-list) button { text-align: left; display: grid; gap: .15rem; width: 100%; padding: .58rem .65rem; border-radius: .4rem; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+:is(#book-list, #study-list) button[aria-pressed="true"] { border-color: var(--accent); background: #292544; }
+.book-example h3 { margin: .2rem 0 .4rem; }
+#book-example-status, #book-actions, #book-example-credit, .book-example details, .book-source-links { margin: .65rem 0; }
+.book-code { font: .86rem/1.46 var(--mono); padding: .7rem .8rem; margin: .45rem 0; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); max-height: 40dvh; overflow: auto; }
+.book-source-links { font-size: .85rem; }
+@media (max-width: 650px) {
+  .book-catalog { grid-template-columns: minmax(0, 1fr); }
+  .book-sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+  :is(#book-list, #study-list) { max-height: 26dvh; }
+}
+
+/* One card per call, with the current call at the top. */
+.stack-panel { grid-column: 1 / -1; display: flex; flex-direction: column; }
+.stack-empty { padding: .75rem .9rem; }
+.stack-frames { margin: 0; padding: .55rem .8rem; list-style: none; display: grid; gap: .45rem; max-height: 23rem; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.stack-frames:empty { display: none; }
+.stack-card { min-width: 0; border: 1px solid var(--line); border-radius: .48rem; background: var(--surface); }
+.stack-card[data-state="active"] { border-color: var(--accent); background: #232039; }
+.stack-card[data-state="stacked"] { border-color: #676181; }
+.stack-card[data-state="returned"] { background: #1a1c22; border-color: #3b3e47; color: #bcc0ca; }
+.stack-frame { padding: .42rem .65rem; overflow-wrap: anywhere; font-weight: 650; }
+.stack-meta { margin-left: .65rem; color: var(--muted); font-size: .78rem; font-weight: 500; }
+.stack-card[data-state="active"] .stack-meta { color: var(--accent); }
+.stack-card[data-state="returned"] .stack-meta { color: #a9abb4; }
+.stack-values { padding: .1rem .65rem .5rem; display: grid; min-width: 0; gap: .25rem; }
+.stack-values .variables { padding: 0; }
+.stack-values .variable :is(dt, dd) { min-width: 0; }
+.frame-array pre { max-width: 100%; max-height: 7rem; overflow: auto; padding: .3rem 0; }
+.stack-card[data-state="returned"] .variable { background: #24262e; border-color: #444751; }
+.stack-card[data-state="returned"] :is(dt, dd) { color: #c9cbd3; }
+.stack-result, .stack-output-label { font-size: .82rem; }
+.stack-frame-output, .stack-transcript .output { max-height: 7.5rem; overflow: auto; padding: .3rem .55rem; background: #111521; border-radius: .35rem; }
+.stack-transcript { margin: .35rem .8rem .6rem; }
+#step-list { max-height: 24rem; overflow: auto; padding-left: 2.2rem; }
+.step-link { width: 100%; padding: .38rem .55rem; border: 0; border-radius: .3rem; background: transparent; color: var(--text); text-align: left; }
+.step-link:hover, .step-link[aria-current="step"] { background: #302854; }
+#legacy-list { display: grid; justify-items: start; gap: .35rem; }
+@media (max-width: 820px) {
+  .viewport-card { min-height: 17.5rem; }
+}
+
+.matrix td.record-cell { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; }
+.terminal-color { color: #fff; }
+.terminal-color-light { color: #10121b; }
+.variable { min-width: 0; max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
+#structure { min-width: 0; max-width: 60%; }
+
+.menu-toggle { display: none; }
+.matrix-actions { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .35rem; }
+.matrix-actions #structure { max-width: min(11.5rem, 42vw); }
+.fullscreen { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: var(--bg); }
+.fullscreen[open] { display: flex; flex-direction: column; }
+html:has(.fullscreen[open]) { overflow: hidden; }
+.fullscreen > header { flex: none; padding-inline: max(.7rem, env(safe-area-inset-left)); }
+.all-structures { overflow: auto; overscroll-behavior: contain; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); align-content: start; gap: .55rem; padding: .55rem; }
+.structure-card { min-width: 0; padding: .45rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); }
+.structure-grid { position: relative; overflow: auto; max-height: 24rem; }
+.structure-grid .matrix td { min-width: 1.8rem; height: 1.75rem; }
+@media (max-width: 1050px) {
+  .menu-toggle { display: inline-flex; }
+  .main-menu { display: none; width: 100%; }
+  .menu-toggle[aria-expanded="true"] + .main-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .main-menu .button { white-space: normal; text-align: center; }
+}
+@media (max-width: 700px) {
+}
+
+/* Execution controls and panels keep their geometry as the cursor advances. */
+.timeline { margin: 0 0 .85rem; }
+.timeline-status { flex-wrap: wrap; justify-content: flex-end; }
+.step-headline { min-width: 0; min-height: 1.4rem; max-height: 1.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .88rem; color: var(--muted); }
+.current-step { margin-top: .85rem; padding: .7rem .9rem; height: 9rem; overflow: auto; }
+.current-step .event-detail { align-items: flex-start; margin-top: .35rem; line-height: 1.45; }
+#step-operations { margin: .35rem 0; padding-left: 1.25rem; color: var(--muted); font-size: .82rem; }
+#all-steps { margin-top: .65rem; padding: .7rem .9rem; }
+.view-column { min-width: 0; display: grid; gap: .65rem; grid-template-rows: minmax(15rem, 1fr) 8.2rem; }
+.output-panel { display: flex; flex-direction: column; }
+.output-panel .card-heading { min-height: 2.6rem; padding-block: .3rem; }
+.output-panel .output { min-height: 0; flex: 1; overflow: auto; }
+.output-panel .empty { padding: .45rem .9rem; }
+.io-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.io-fields:not(:has(#expected-panel:not([hidden]))) { grid-template-columns: 1fr; }
+.io-fields #restore-input { grid-column: 1 / -1; }
+#expected { color: var(--muted); }
+#structure-label { color: var(--muted); font-size: .78rem; }
+.zoom-tools { display: inline-flex; align-items: center; gap: .16rem; }
+.zoom-tools .button { min-height: 2rem; padding-inline: .4rem; }
+.matrix { zoom: var(--matrix-zoom, 1); }
+.matrix td.record-cell { min-width: 5rem; max-width: 13rem; padding: .3rem .35rem; white-space: normal; vertical-align: top; }
+.record-diagram { text-align: left; font: .78rem/1.4 var(--mono); }
+.record-field { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .3rem; padding: .12rem 0; border-bottom: 1px solid #a3aec733; overflow-wrap: anywhere; }
+.record-field:last-child { border-bottom: 0; }
+.record-field dt { color: var(--muted); }
+.record-field dt::after { content: ":"; }
+.record-field dd { margin: 0; }
+.variable-record { display: grid; gap: .2rem; }
+.variable-record > dt { border-bottom: 1px solid var(--line); }
+.stack-panel { height: 25rem; }
+.stack-frames { flex: 1; min-height: 0; max-height: none; align-content: start; padding: .55rem .8rem; gap: .65rem; }
+.stack-values .variables { align-items: flex-start; }
+.stack-card .stack-frame { min-height: 2rem; }
+.stack-frame-output { height: 3.6rem; }
+.call-number:not(:empty) { margin-left: .55rem; color: var(--muted); font: .73rem var(--mono); }
+@media (max-width: 700px) {
+  .matrix-actions { justify-content: flex-end; }
+  .viewport-card > .card-heading { flex-wrap: wrap; }
+  .timeline-status .status { font-size: .75rem; }
+}
+.book-sample { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.book-sample > * { min-width: 0; }
+#guide { max-height: 90dvh; overflow: auto; }
+@media (max-width: 480px) {
+  .timeline-head { flex-wrap: wrap; }
+  .timeline-status { justify-content: flex-start; }
+}
+.output-panel .output { padding: .45rem .85rem; }
+.timeline-head { min-height: 2.3rem; }
+@media (max-width: 700px) {
+}
+.fullscreen-header {
+  flex: none;
+  padding: .35rem .65rem;
+  border-bottom: 1px solid var(--line);
+}
+#fullscreen-transport { width: min(100%, 42rem); margin-inline: auto; }
+#fullscreen-transport .timeline-controls { gap: .35rem; }
+#fullscreen-transport :is(.button, select) { min-height: 1.85rem; }
+#fullscreen-transport .playback { min-width: auto; }
+#fullscreen-transport .button-icon { min-width: 1.6rem; }
+.fullscreen-body { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .45rem; flex: 1; min-height: 0; padding: .45rem; }
+.fullscreen-body .viewport-card { min-height: 0; }
+.fullscreen-body .output-panel { max-height: min(30dvh, 12rem); }
+.fullscreen-body .output-panel .output { margin: 0; }
+.fullscreen-body .viewport-card > .card-heading { min-height: 2.25rem; padding: .2rem .5rem; justify-content: space-between; flex-wrap: nowrap; }
+.fullscreen-body .step-headline { flex: 1; font-size: .8rem; }
+.fullscreen-body .matrix-actions { flex: none; flex-wrap: nowrap; }
+.fullscreen-body #fullscreen-close { min-height: 2rem; }
+.fullscreen-body :is(#view-title, #fullscreen-open, #structure, #structure-label) { display: none; }
+.fullscreen-body .all-structures { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+#study-statement { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 53dvh; }
+.study-actions { margin-block: .65rem; align-items: center; }
+#study-status:empty, #study-solution-status:empty { display: none; }
+@media (max-width: 700px) {
+  #fullscreen-transport #timeline-range { order: 0; flex: 1 1 2rem; min-width: 2rem; }
+  #fullscreen-transport .step-count { margin-left: 0; }
+  #fullscreen-transport .timeline-controls { flex-wrap: nowrap; }
+  #fullscreen-transport #speed { padding: .2rem 1.2rem .2rem .35rem; background-position: right .2rem center; }
+  .fullscreen-body .all-structures { grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); }
 }
 </style>
 </head>
 <body>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <div class="brand"><span class="brand-icon" aria-hidden="true">[ ]</span><span>Laboratório <span class="brand-secondary">de Algoritmos</span></span></div>
-      <button class="button button-quiet coverage-button" id="coverage" type="button">Guia de uso</button>
+      <h1 class="brand" id="lab-title"><span class="brand-icon" aria-hidden="true">[ ]</span><span>Laboratório <span class="brand-secondary">de Algoritmos</span></span></h1>
+      <button class="button menu-toggle" id="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">Menu</button>
+      <nav class="file-actions main-menu" id="main-menu" aria-label="Menu principal">
+        <button class="button" id="open-file" type="button">Abrir arquivo</button>
+        <button class="button" id="save-file" type="button">Salvar código</button>
+        <input id="source-file" type="file" accept=".pas,.pp,.p" hidden>
+        <button class="button" id="playground-open" type="button">Playground</button>
+        <button class="button" id="book-open" type="button">Exemplos do livro</button>
+        <button class="button" id="exercise-open" type="button">Exercícios</button>
+        <button class="button" id="exam-open" type="button">Prova</button>
+        <button class="button button-quiet coverage-button" id="coverage" type="button">Guia de uso</button>
+      </nav>
     </div>
   </header>
   <main class="shell" id="main">
-    <section id="simulator" aria-labelledby="sim-title">
-      <div class="intro">
-        <div>
-          <h1 id="sim-title">Teste de mesa visual</h1>
-          <p>Acompanhe seu código em C ou Pascal, uma instrução de cada vez.</p>
-        </div>
-        <div class="file-tools">
-          <div class="file-actions">
-            <button class="button" id="open-file" type="button">Abrir arquivo</button>
-            <button class="button" id="save-file" type="button">Salvar código</button>
-            <input id="source-file" type="file" accept=".c,.pas,.pp,.p" hidden>
+    <section id="simulator" aria-labelledby="lab-title">
+      <article class="card timeline" id="timeline-panel" aria-labelledby="timeline-title">
+        <div class="timeline-head">
+          <h2 id="timeline-title">Passo a passo</h2>
+          <div class="timeline-status">
+            <button id="jump-error" class="button button-quiet error-button" type="button" hidden>Ver diagnóstico</button>
+            <button class="button button-quiet" type="button" id="run-all" title="Executar ou ir ao último passo">Último passo</button>
+            <button class="button" type="button" id="cancel" hidden>Interromper</button>
+            <span id="status" class="status" role="status">Pronto</span>
           </div>
-          <p id="file-status" class="file-status" role="status" hidden></p>
         </div>
-      </div>
-      <div class="workspace">
+        <div class="timeline-controls" id="timeline-controls">
+          <div class="transport">
+            <button class="button button-icon" id="previous" type="button" aria-label="Passo anterior" title="Passo anterior" disabled>‹</button>
+            <button class="button button-primary playback" id="play" type="button" disabled><span aria-hidden="true" class="play-icon"></span><span id="play-label">Reproduzir</span></button>
+            <button class="button button-icon" id="next" type="button" aria-label="Próximo passo" title="Próximo passo" disabled>›</button>
+          </div>
+          <label class="sr-only" for="timeline-range">Passo da execução</label>
+          <input type="range" id="timeline-range" min="0" max="0" value="0" disabled>
+          <span id="step-count" class="step-count">0 / 0</span>
+          <label class="sr-only" for="speed">Velocidade de reprodução</label>
+          <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </div>
+        <p id="step-headline" class="step-headline"></p>
+      </article>
+      <div class="workspace" id="simulation-workspace">
         <article class="card editor-card" aria-labelledby="code-title">
           <div class="card-heading editor-heading">
             <h2 id="code-title"><span class="section-symbol" aria-hidden="true">&lt;/&gt;</span> Código</h2>
             <div class="editor-actions">
-              <label class="sr-only" for="language">Linguagem</label>
-              <select id="language"><option value="c">C</option><option value="pascal">Pascal</option></select>
-              <button type="button" class="button button-primary" id="run"><span aria-hidden="true" class="play-icon"></span> Executar</button>
-              <button type="button" class="button" id="cancel" hidden>Interromper</button>
+              <button type="button" class="button button-quiet" id="clear-code" title="Limpar código, entrada e saída">Limpar</button>
             </div>
+          </div>
+          <div class="code-context">
+            <span id="file-name"></span>
+            <span id="book-current"></span>
+            <p id="file-status" class="file-status" role="status"></p>
           </div>
           <div class="editor" id="editor">
             <div class="code-mirror" id="code-mirror" aria-hidden="true"></div>
             <textarea id="source" aria-label="Código-fonte" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
           </div>
           <details class="io-panel" id="io">
-            <summary>Entrada e saída esperada</summary>
+            <summary id="io-label">Entrada do programa</summary>
             <div class="io-fields">
               <label class="form-field" for="input"><span>Entrada do programa</span><textarea id="input" rows="3" placeholder="Digite os dados que seu programa vai ler" spellcheck="false"></textarea></label>
-              <div class="form-field">
-                <label class="check-label"><input type="checkbox" id="compare-output"> Comparar com a saída esperada</label>
-                <textarea id="expected" aria-label="Saída esperada" rows="2" placeholder="Digite a saída esperada" spellcheck="false" hidden></textarea>
+              <div id="expected-panel" class="form-field" hidden>
+                <label for="expected">Saída esperada</label>
+                <textarea id="expected" rows="3" placeholder="Sem saída textual" readonly></textarea>
               </div>
+              <button type="button" class="button button-quiet" id="restore-input" hidden>Usar entrada da atividade</button>
             </div>
           </details>
         </article>
 
-        <div class="right-column">
-          <article class="card viewport-card" aria-labelledby="view-title">
-            <div class="card-heading">
+        <div class="view-column" id="view-column">
+        <article class="card viewport-card" id="visual-panel" aria-labelledby="view-title">
+            <div class="card-heading" id="visual-heading">
               <h2 id="view-title"><span class="section-symbol grid-icon" aria-hidden="true">▦</span> Visualização</h2>
-              <label class="sr-only" for="structure">Vetor ou matriz</label>
-              <select id="structure" disabled></select>
+              <div class="matrix-actions">
+                <label for="structure" id="structure-label">Vetor ou matriz</label>
+                <select id="structure" disabled></select>
+                <div class="zoom-tools" aria-label="Zoom da visualização">
+                  <button class="button" type="button" id="zoom-out" aria-label="Diminuir zoom">−</button>
+                  <button class="button" type="button" id="zoom-reset" aria-label="Restaurar zoom">100%</button>
+                  <button class="button" type="button" id="zoom-in" aria-label="Aumentar zoom">+</button>
+                </div>
+                <button class="button" type="button" id="fullscreen-open">Ver tudo</button>
+                <button class="button" type="button" id="fullscreen-close" hidden>Voltar</button>
+              </div>
             </div>
             <div class="matrix-viewport" id="matrix-viewport">
               <p class="empty" id="matrix-empty">Execute um programa que declare um vetor ou uma matriz.</p>
@@ -281,70 +464,169 @@ dialog::backdrop { background: #070a13c9; }
                 <p id="matrix-note" class="matrix-note" hidden></p>
               </div>
             </div>
+            <div id="all-structures" class="all-structures" hidden></div>
             <div class="legend" aria-label="Legenda de operações">
               <span><i class="swatch swatch-read"></i> Leitura</span>
               <span><i class="swatch swatch-write"></i> Escrita</span>
               <span><i class="swatch swatch-error"></i> Falha</span>
             </div>
-          </article>
-          <div class="state-columns">
-            <article class="card state-card" aria-labelledby="vars-title">
-              <div class="card-heading"><h2 id="vars-title">Variáveis</h2></div>
-              <dl id="variables" class="variables"></dl>
-              <p id="vars-empty" class="empty">As variáveis aparecem durante a execução.</p>
-            </article>
-            <article class="card state-card" aria-labelledby="output-title">
-              <div class="card-heading"><h2 id="output-title">Saída</h2></div>
-              <pre id="output" class="output" hidden></pre>
-              <p id="output-empty" class="empty">Aguardando saída.</p>
-              <p id="comparison" class="comparison" hidden></p>
-            </article>
-          </div>
+        </article>
+        <article class="card output-panel" id="output-panel" aria-labelledby="output-title">
+          <div class="card-heading"><h2 id="output-title">Saída do programa</h2></div>
+          <pre id="output" class="output"></pre>
+          <p id="output-empty" class="empty">Aguardando saída.</p>
+          <p id="comparison" class="comparison" hidden></p>
+        </article>
         </div>
+        <article class="card stack-panel" id="stack-panel" aria-labelledby="stack-heading">
+          <div class="card-heading"><h2 id="stack-heading">Pilha</h2></div>
+          <p class="empty stack-empty" id="stack-empty">Execute o código para acompanhar as chamadas.</p>
+          <ol id="stack-frames" class="stack-frames" aria-label="Chamadas e seus valores"></ol>
+        </article>
       </div>
 
-      <article class="card timeline" aria-labelledby="timeline-title">
-        <div class="timeline-head">
-          <h2 id="timeline-title">Linha do tempo</h2>
-          <div class="timeline-status">
-            <button id="jump-error" class="button button-quiet error-button" type="button" hidden>Ver diagnóstico</button>
-            <span id="status" class="status" role="status">Pronto</span>
-          </div>
-        </div>
-        <div class="timeline-controls">
-          <div class="transport">
-            <button class="button button-icon" id="previous" type="button" aria-label="Passo anterior" title="Passo anterior" disabled>‹</button>
-            <button class="button playback" id="play" type="button" disabled><span aria-hidden="true" class="play-icon"></span><span id="play-label">Reproduzir</span></button>
-            <button class="button button-icon" id="next" type="button" aria-label="Próximo passo" title="Próximo passo" disabled>›</button>
-          </div>
-          <label class="sr-only" for="timeline-range">Passo da execução</label>
-          <input type="range" id="timeline-range" min="0" max="0" value="0" disabled>
-          <span id="step-count" class="step-count">0 / 0</span>
-          <label class="sr-only" for="speed">Velocidade de reprodução</label>
-          <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
-        </div>
+      <article class="card current-step" id="current-panel" aria-labelledby="current-title">
+        <div class="timeline-head"><h2 id="current-title">Passo atual</h2></div>
         <div class="event-detail" id="event-detail">
-          <span class="event-kind" id="event-kind">Evento</span><p id="event-message">Execute o código para explorar os passos.</p>
+          <span class="event-kind" id="event-kind"></span><p id="event-message"></p>
         </div>
-        <details id="step-details" class="step-details" hidden>
-          <summary>Operações deste passo</summary>
-          <ul id="step-operations"></ul>
-        </details>
+        <ul id="step-operations"></ul>
       </article>
+      <details class="card step-details" id="all-steps" hidden>
+        <summary>Todos os passos</summary>
+        <ol id="step-list"></ol>
+      </details>
     </section>
 
   </main>
 
+  <footer class="shell site-footer">
+    <p>vibecode by vinnses · GPT-6.2-Sol</p>
+  </footer>
+
+  <dialog id="fullscreen" class="fullscreen" aria-label="Visualização">
+    <header class="fullscreen-header">
+      <div id="fullscreen-transport"></div>
+    </header>
+    <div id="fullscreen-body" class="fullscreen-body"></div>
+  </dialog>
+
+  <dialog id="replace-code" aria-labelledby="replace-title">
+    <header class="card-heading"><h2 id="replace-title">Alterações no código</h2></header>
+    <form method="dialog" class="guide-body">
+      <p id="replace-question"></p>
+      <div class="file-actions">
+        <button class="button button-primary" value="save">Salvar arquivo</button>
+        <button class="button" value="discard">Descartar</button>
+        <button class="button button-quiet" value="cancel" autofocus>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="book" class="book-dialog" aria-labelledby="book-title">
+    <header class="card-heading">
+      <h2 id="book-title">Exemplos do livro</h2>
+      <form method="dialog"><button class="button" type="submit" aria-label="Fechar exemplos">Fechar</button></form>
+    </header>
+    <div class="book-catalog">
+      <aside class="book-sidebar" aria-label="Catálogo de exemplos">
+        <label class="form-field">
+          <span>Capítulo</span>
+          <select id="book-chapter">
+            <option value="9">9 · Vetores</option>
+            <option value="10">10 · Matrizes</option>
+            <option value="11">11 · Registros</option>
+            <option value="12">12 · Tipos abstratos de dados</option>
+            <option value="13">13 · Aplicações em jogos</option>
+            <option value="">Todos os capítulos</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Buscar título, rotina ou figura</span>
+          <input id="book-search" type="search" autocomplete="off">
+        </label>
+        <p id="book-count" class="empty" role="status"></p>
+        <ul id="book-list" aria-label="Exemplos"></ul>
+      </aside>
+      <article class="book-example" aria-labelledby="book-example-title">
+        <p id="book-loading" role="status">Escolha um exemplo no catálogo.</p>
+        <section id="book-example-content" hidden>
+          <p id="book-example-location" class="empty"></p>
+          <h3 id="book-example-title"></h3>
+          <p id="book-example-status"></p>
+          <div id="book-actions" class="file-actions">
+            <button class="button button-primary" id="book-import" type="button">Abrir no Playground</button>
+            <button class="button" id="book-download" type="button">Baixar Pascal</button>
+          </div>
+          <p id="book-example-credit" class="empty"></p>
+          <details open>
+            <summary>Código do livro</summary>
+            <pre id="book-source" class="book-code" tabindex="0"></pre>
+          </details>
+          <details id="book-demo-section">
+            <summary>Programa de demonstração</summary>
+            <p id="book-demo-notes" class="empty"></p>
+            <pre id="book-demo" class="book-code" tabindex="0"></pre>
+            <details id="book-input-section">
+              <summary>Entrada de teste</summary>
+              <div class="book-sample">
+                <pre id="book-input" class="book-code" tabindex="0" aria-label="Entrada"></pre>
+                <div><p>Saída esperada</p><pre id="book-expected" class="book-code" tabindex="0"></pre></div>
+              </div>
+            </details>
+          </details>
+          <p class="book-source-links"><a id="book-page" target="_blank" rel="noopener">Página no PDF da UFPR</a> · <a id="book-license" target="_blank" rel="noopener">Licença do livro</a></p>
+        </section>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog id="study" class="book-dialog" aria-labelledby="study-title">
+    <header class="card-heading">
+      <h2 id="study-title">Exercícios</h2>
+      <form method="dialog"><button type="submit" class="button">Fechar</button></form>
+    </header>
+    <div class="book-catalog">
+      <aside class="book-sidebar" aria-label="Catálogo de atividades">
+        <label class="form-field" for="study-search"><span>Buscar</span><input id="study-search" type="search" placeholder="Seção, ano ou título"></label>
+        <label class="check-label"><input id="study-verified" type="checkbox"> Com solução verificada</label>
+        <p class="empty" id="study-count"></p>
+        <ul class="catalog-list" id="study-list"></ul>
+      </aside>
+      <article class="book-example" aria-labelledby="study-name">
+        <p class="empty" id="study-status" role="status">Escolha uma atividade.</p>
+        <section id="study-preview" hidden>
+          <h3 id="study-name"></h3>
+          <p class="empty" id="study-reference"></p>
+          <div class="file-actions study-actions">
+            <button id="study-import" type="button" class="button button-primary">Abrir solução no Playground</button>
+            <a id="study-source" target="_blank" rel="noopener">Abrir PDF original</a>
+          </div>
+          <div class="file-actions study-actions" id="study-questions" hidden></div>
+          <p class="empty" id="study-solution-status"></p>
+          <pre class="book-code" id="study-statement" tabindex="0" aria-label="Enunciado"></pre>
+        </section>
+      </article>
+    </div>
+  </dialog>
+
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="card-heading"><h2 id="guide-title">Guia de uso</h2><form method="dialog"><button class="button" type="submit">Fechar</button></form></div>
     <div class="guide-body">
-      <p>Abra um arquivo <code>.c</code>, <code>.pas</code>, <code>.pp</code> ou <code>.p</code> para selecionar a linguagem pela extensão. <strong>Salvar código</strong> baixa o texto do editor. Preencha a entrada quando o programa ler dados. Use <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para executar.</p>
-      <h3>C</h3>
-      <p><code>int main(void)</code>, inteiros de 32 bits, vetores e matrizes de tamanho constante, funções com parâmetros escalares ou arrays, <code>if</code>, <code>for</code>, <code>while</code>, <code>scanf("%d", &amp;x)</code> e <code>printf</code> com inteiros. O simulador verifica limites de arrays.</p>
-      <h3>Pascal</h3>
-      <p>Perfil didático ObjFPC, com checagem de índices e inteiros de 32 bits. Aceita <code>Integer</code>, <code>LongInt</code>, <code>Boolean</code>, <code>array</code> com limites declarados, funções e procedimentos com parâmetros por valor ou <code>var</code>, laços e <code>read</code>, <code>readln</code>, <code>write</code> e <code>writeln</code>.</p>
-      <h3>Limites da sessão</h3>
-      <p>Até 1.024 células por estrutura e 24.000 registros por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O realce de linhas e colunas acompanha os índices observados na matriz. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
+      <h3>Começar um teste de mesa</h3>
+      <p>Abra um arquivo Pascal no menu, ou escolha um exemplo do livro. Em <strong>Entrada do programa</strong>, confira os dados da amostra e a saída esperada quando disponíveis. Edite os dados para experimentar outros casos e use <strong>Salvar código</strong> para guardar seu trabalho em arquivo.</p>
+      <h3>Acompanhar a execução</h3>
+      <p>Use <strong>Reproduzir</strong> para executar e animar, ou <strong>Último passo</strong> para ver o resultado. Arraste a barra ou use as setas para navegar. Abaixo dos painéis, <strong>Passo atual</strong> mostra as operações e <strong>Todos os passos</strong> abre a lista navegável.</p>
+      <p>Na <strong>Pilha</strong>, explore parâmetros, valores e retornos de cada chamada. Quadros encerrados guardam os valores no momento da saída. Na <strong>Visualização</strong>, escolha um vetor ou matriz, ajuste o zoom ou abra <strong>Ver tudo</strong>. Cada atributo de um registro aparece em sua própria linha.</p>
+      <h3>Estudar com exercícios e provas</h3>
+      <p>Use o filtro por seção ou ano e abra o PDF original para ver figuras, tabelas e códigos. A correção do simulador compara a saída com a amostra cadastrada. Escolha uma atividade para ler o enunciado e abrir a solução verificada no Playground quando disponível. Em provas com programas separados, escolha a questão primeiro.</p>
+      <h3>Recursos e limites</h3>
+      <p>O simulador aceita Pascal com funções, registros, vetores e matrizes.</p>
+      <p>O limite atual é de 1.024 células por estrutura e 24.000 registros por execução. Comentários junto às declarações indicam dimensões reduzidas para a amostra. O símbolo <code>·</code> indica um valor indefinido.</p>
+      <details id="legacy-drafts" hidden>
+        <summary>Exportar rascunhos da versão anterior</summary>
+        <ul id="legacy-list"></ul>
+      </details>
     </div>
   </dialog>
 <script>
@@ -355,14 +637,11 @@ function createAlgSyntax() {
     return Object.assign(new Error(message), {category, at});
   }
 
-  const cFeatures = new Set(["char", "short", "long", "unsigned", "signed", "float", "double", "struct", "union", "enum", "typedef", "static", "extern", "switch", "goto", "sizeof", "do"]);
-  const pasFeatures = new Set(["uses", "real", "string", "char", "record", "set", "file", "case", "with", "goto", "packed", "forward", "external"]);
-  const cReserved = new Set(["int", "void", "const", "return", "if", "else", "while", "for", "break", "continue", ...cFeatures]);
-  const pasReserved = new Set(["program", "const", "type", "var", "function", "procedure", "begin", "end", "integer", "longint", "boolean", "true", "false", "array", "of", "if", "then", "else", "while", "do", "for", "to", "downto", "repeat", "until", "and", "or", "not", "div", "mod", ...pasFeatures]);
+  const pasFeatures = new Set(["set", "file", "goto", "packed", "forward", "external"]);
+  const pasReserved = new Set(["program", "const", "type", "var", "function", "procedure", "begin", "end", "integer", "longint", "int64", "qword", "real", "record", "boolean", "string", "char", "true", "false", "array", "of", "if", "then", "else", "while", "do", "for", "to", "downto", "repeat", "until", "and", "or", "not", "div", "mod", "uses", "case", "with", ...pasFeatures]);
 
-  function tokenize(source, pascal) {
+  function tokenize(source) {
     const tokens = [];
-    const defines = [];
     let line = 1;
     let col = 1;
     let pos = 0;
@@ -390,14 +669,12 @@ function createAlgSyntax() {
         continue;
       }
 
-      const closing = pascal
-        ? rest.startsWith("{") ? "}" : rest.startsWith("(*") ? "*)" : ""
-        : rest.startsWith("/*") ? "*/" : "";
+      const closing = rest.startsWith("{") ? "}" : rest.startsWith("(*") ? "*)" : "";
       if (closing) {
         const openingLength = closing === "}" ? 1 : 2;
         const end = rest.indexOf(closing, openingLength);
         if (end < 0) throw problem("syntax", at, "Comentário sem fechamento.");
-        if (pascal && rest[openingLength] === "$") {
+        if (rest[openingLength] === "$") {
           const directive = rest.slice(openingLength + 1, end).trim().toLowerCase();
           if (!/^(mode\s+objfpc|r\+|q\+|b-)$/.test(directive)) {
             throw problem("unsupported", at, "Diretiva de Pascal fora do perfil de simulação: " + directive + ".");
@@ -407,50 +684,31 @@ function createAlgSyntax() {
         continue;
       }
 
-      if (!pascal && rest[0] === "#") {
-        const directive = /^[^\n]*/.exec(rest)[0];
-        const define = /^#\s*define\s+([A-Za-z_]\w*)\s+(-?(?:0|[1-9][0-9]*))\s*(?:\/\/.*)?$/.exec(directive);
-        if (define) {
-          defines.push({name: define[1], label: define[1], value: {kind: "literal", value: Number(define[2]), at}, at});
-        } else if (!/^#\s*include\s*<stdio\.h>\s*(?:\/\/.*)?$/.test(directive)) {
-          throw problem("unsupported", at, "O simulador aceita #include <stdio.h> e macros #define com um inteiro decimal.");
-        }
-        take(directive.length);
-        continue;
-      }
-
       const word = /^[A-Za-z_]\w*/.exec(rest);
       if (word) {
         const raw = take(word[0].length);
-        tokens.push({kind: "word", value: pascal ? raw.toLowerCase() : raw, raw, at: {...at, endCol: col}});
+        tokens.push({kind: "word", value: raw.toLowerCase(), raw, at: {...at, endCol: col}});
         continue;
       }
-      const number = /^\d+/.exec(rest);
+      const number = /^\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?/.exec(rest);
       if (number) {
         const raw = take(number[0].length);
-        if (source[pos] === "." && source[pos + 1] !== ".") throw problem("unsupported", at, "Esta versão aceita números inteiros.");
-        if (!pascal && raw.length > 1 && raw[0] === "0") throw problem("unsupported", at, "Use inteiros decimais em C.");
-        tokens.push({kind: "number", value: Number(raw), at: {...at, endCol: col}});
+        tokens.push({kind: "number", value: Number(raw), raw, real: /[.Ee]/.test(raw), at: {...at, endCol: col}});
         continue;
       }
 
-      if (rest[0] === (pascal ? "'" : '"')) {
+      if (rest[0] === "'") {
         const quote = take(1);
         let value = "";
         let closed = false;
         while (pos < source.length && source[pos] !== "\n") {
           const char = take(1);
           if (char === quote) {
-            if (pascal && source[pos] === quote) value += take(1);
+            if (source[pos] === quote) value += take(1);
             else {
               closed = true;
               break;
             }
-          } else if (!pascal && char === "\\") {
-            const escape = take(1);
-            const escapes = {n: "\n", t: "\t", r: "\r", '"': '"', "\\": "\\"};
-            if (!Object.hasOwn(escapes, escape)) throw problem("unsupported", at, "Sequência de escape fora do recorte.");
-            value += escapes[escape];
           } else value += char;
         }
         if (!closed) throw problem("syntax", at, "Texto sem aspas de fechamento.");
@@ -458,29 +716,23 @@ function createAlgSyntax() {
         continue;
       }
 
-      const symbols = pascal ? [":=", "<>", "<=", ">=", ".."] : ["++", "--", "+=", "-=", "*=", "/=", "%=", "==", "!=", "<=", ">=", "&&", "||"];
+      const symbols = [":=", "<>", "<=", ">=", ".."];
       const symbol = symbols.find(item => rest.startsWith(item)) ?? rest[0];
-      if (!"+-*/%<>=!&|^~.,;:()[]{}".includes(symbol[0])) {
-        if (symbol === "'" && !pascal) throw problem("unsupported", at, "Literais de caractere em C estão fora do recorte.");
+      if (!"+-*/<>=.,;:()[]".includes(symbol[0])) {
         throw problem("syntax", at, "Caractere inesperado: " + symbol + ".");
       }
       take(symbol.length);
       tokens.push({kind: "symbol", value: symbol, at: {...at, endCol: col}});
     }
     tokens.push({kind: "eof", value: "<fim>", at: {line, col}});
-    return {tokens, defines};
+    return tokens;
   }
 
-  function parse(source, language) {
-    const pascal = language === "pascal";
-    const {tokens, defines} = tokenize(source, pascal);
+  function parse(source) {
+    const tokens = tokenize(source);
     let cursor = 0;
     let depth = 0;
-    const features = pascal ? pasFeatures : cFeatures;
-    const reserved = pascal ? pasReserved : cReserved;
-    const binary = pascal
-      ? {"=": 1, "<>": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, or: 2, "*": 3, div: 3, mod: 3, and: 3}
-      : {"||": 1, "&&": 2, "==": 3, "!=": 3, "<": 4, ">": 4, "<=": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6, "%": 6};
+    const binary = {"=": 1, "<>": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, or: 2, "*": 3, "/": 3, div: 3, mod: 3, and: 3};
 
     const peek = () => tokens[cursor];
     const is = value => peek().kind !== "string" && peek().value === value;
@@ -489,7 +741,7 @@ function createAlgSyntax() {
     const fail = (category, at, message) => { throw problem(category, at, message); };
     function expected(description) {
       const token = peek();
-      if (token.kind === "word" && features.has(token.value)) {
+      if (token.kind === "word" && pasFeatures.has(token.value)) {
         fail("unsupported", token.at, "Recurso fora do recorte: " + token.raw + ".");
       }
       fail("syntax", token.at, "Esperava " + description + " e encontrei " + (token.kind === "eof" ? "o fim do código" : JSON.stringify(token.raw ?? token.value)) + ".");
@@ -499,7 +751,7 @@ function createAlgSyntax() {
     }
     function name() {
       const token = peek();
-      if (token.kind !== "word" || reserved.has(token.value)) expected("um identificador");
+      if (token.kind !== "word" || pasReserved.has(token.value)) expected("um identificador");
       pop();
       return {name: token.value, label: token.raw, at: token.at};
     }
@@ -525,30 +777,48 @@ function createAlgSyntax() {
         need(")");
         return inner;
       }
-      if (token.kind === "number" || token.kind === "string" || (pascal && (is("true") || is("false")))) {
+      if (token.kind === "number" || token.kind === "string" || is("true") || is("false")) {
         pop();
-        const value = pascal && token.kind === "word" ? token.value === "true" : token.value;
-        return {kind: "literal", value, at: token.at};
+        const value = token.kind === "word" ? token.value === "true" : token.value;
+        return {kind: "literal", value, raw: token.raw, real: token.real, at: token.at};
       }
       const item = name();
       if (match("(")) {
-        const args = is(")") ? [] : list(() => expression(), ",");
+        const args = is(")") ? [] : list(() => {
+          const value = expression();
+          if ((item.name === "write" || item.name === "writeln") && match(":")) {
+            const width = expression();
+            const decimals = match(":") ? expression() : null;
+            return {kind: "format", value, width, decimals, at: value.at};
+          }
+          return value;
+        }, ",");
         need(")");
         return {kind: "call", ...item, args};
       }
-      return {kind: "ref", ...item, indices: []};
+      return {kind: "ref", ...item, indices: [], path: []};
     }
 
     function prefix() {
-      const operators = pascal ? ["+", "-", "not"] : ["+", "-", "!", "&"];
+      const operators = ["+", "-", "not"];
       if (operators.some(is)) {
         const op = pop();
         return {kind: "unary", op: op.value, value: nested(prefix), at: op.at};
       }
       const node = primary();
-      while (match("[")) {
+      while (is("[") || (node.kind === "ref" && is(".") && tokens[cursor + 1]?.kind === "word")) {
+        if (match(".")) {
+          const field = name();
+          node.path.push({field, at: field.at});
+          continue;
+        }
+        need("[");
         if (node.kind !== "ref") fail("unsupported", node.at, "Indexe uma variável de vetor ou matriz.");
-        node.indices.push(...(pascal ? list(() => expression(), ",") : [expression()]));
+        const indices = list(() => expression(), ",");
+        node.indices.push(...indices);
+        const previous = node.path.at(-1);
+        if (previous?.indices) previous.indices.push(...indices);
+        else node.path.push({indices: [...indices], at: indices[0].at});
         need("]");
       }
       return node;
@@ -570,6 +840,19 @@ function createAlgSyntax() {
     }
 
     function pasType() {
+      if (match("record")) {
+        const at = tokens[cursor - 1].at;
+        const fields = [];
+        while (!is("end")) {
+          const names = list(name, ",");
+          need(":");
+          const type = nested(pasType);
+          fields.push(...names.map(field => ({...field, type})));
+          if (!match(";") && !is("end")) expected('";" ou "end"');
+        }
+        need("end");
+        return {kind: "record", fields, at};
+      }
       if (match("array")) {
         const at = tokens[cursor - 1].at;
         if (!match("[")) fail("unsupported", at, "Declare os limites do vetor ou da matriz entre colchetes.");
@@ -582,7 +865,12 @@ function createAlgSyntax() {
         need("of");
         return {kind: "array", bounds, item: nested(pasType), at};
       }
-      for (const type of ["integer", "longint", "boolean"]) {
+      if (match("string")) {
+        const capacity = match("[") ? expression() : null;
+        if (capacity) need("]");
+        return {...scalar("string"), capacity};
+      }
+      for (const type of ["integer", "longint", "int64", "qword", "real", "boolean", "char"]) {
         if (match(type)) return scalar(type === "longint" ? "integer" : type);
       }
       return {kind: "named", ...name()};
@@ -607,7 +895,7 @@ function createAlgSyntax() {
               : {kind: "constant", ...item, value: expression()});
           }
           need(";");
-        } while (peek().kind === "word" && !reserved.has(peek().value) && !is("uses"));
+        } while (peek().kind === "word" && !pasReserved.has(peek().value) && !is("uses"));
       }
       return declarations;
     }
@@ -663,6 +951,30 @@ function createAlgSyntax() {
           const yes = pasStatement();
           return {kind: "if", test, yes, no: match("else") ? pasStatement() : null, at};
         }
+        if (match("with")) {
+          const records = list(prefix, ",");
+          need("do");
+          return {kind: "with", records, body: pasStatement(), at};
+        }
+        if (match("case")) {
+          const selector = expression();
+          need("of");
+          const branches = [];
+          while (!is("end") && !is("else") && !is("otherwise")) {
+            const labels = list(() => {
+              const lo = expression();
+              const hi = match("..") ? expression() : null;
+              return {lo, hi};
+            }, ",");
+            need(":");
+            branches.push({labels, body: pasStatement()});
+            if (!is("end") && !is("else") && !is("otherwise")) need(";");
+            else match(";");
+          }
+          const fallback = match("else") || match("otherwise") ? pasSequence("end") : [];
+          need("end");
+          return {kind: "case", selector, branches, fallback, at};
+        }
         if (match("while")) {
           const test = expression();
           need("do");
@@ -698,7 +1010,7 @@ function createAlgSyntax() {
           return {kind: "assign", target: node, op: "=", value: expression(), at};
         }
         if (node.kind === "call") return {kind: "evaluate", expr: node, at};
-        if (node.kind === "ref" && !node.indices.length) {
+        if (node.kind === "ref" && !node.path?.length && !node.indices.length) {
           return {kind: "evaluate", expr: {...node, kind: "call", args: []}, at};
         }
         fail("syntax", at, "Esperava uma atribuição ou chamada de rotina.");
@@ -710,169 +1022,18 @@ function createAlgSyntax() {
         name();
         need(";");
       }
+      const units = match("uses") ? list(name, ",") : [];
+      if (units.length) need(";");
       const declarations = pasDeclarations();
       const routines = [];
       while (is("function") || is("procedure")) routines.push(pasRoutine());
       if (!is("begin")) expected('"begin"');
       const body = pasStatement();
       need(".");
-      return {declarations, routines, body};
+      return {declarations, routines, body, units};
     }
 
-    function cVariable(item, base, parameter, readonly = false) {
-      if (is("*")) fail("unsupported", peek().at, "Ponteiros estão fora do recorte.");
-      const bounds = [];
-      while (match("[")) {
-        const size = parameter && bounds.length === 0 && is("]") ? null : expression();
-        bounds.push({size});
-        need("]");
-      }
-      const type = bounds.length ? {kind: "array", bounds, item: base, at: item.at} : base;
-      const init = !parameter && match("=") ? cInitializer() : null;
-      return {kind: "declare", ...item, type, init, readonly, reference: parameter && bounds.length > 0};
-    }
-
-    function cInitializer() {
-      if (!match("{")) return expression();
-      const at = tokens[cursor - 1].at;
-      return nested(() => {
-        const items = [];
-        while (!is("}")) {
-          items.push(cInitializer());
-          if (!match(",")) break;
-        }
-        need("}");
-        return {kind: "initializers", items, at};
-      });
-    }
-
-    function cBase(allowVoid = false) {
-      if (match("int")) return scalar("integer");
-      if (allowVoid && match("void")) return scalar("void");
-      return expected('"int"');
-    }
-
-    function cName() {
-      if (is("*")) fail("unsupported", peek().at, "Ponteiros estão fora do recorte.");
-      return name();
-    }
-
-    function cVariables(first, base, readonly) {
-      const declarations = [cVariable(first, base, false, readonly)];
-      while (match(",")) declarations.push(cVariable(cName(), base, false, readonly));
-      return declarations;
-    }
-
-    function cDeclStatement() {
-      const at = peek().at;
-      const readonly = Boolean(match("const"));
-      const base = cBase();
-      return {kind: "declarations", entries: cVariables(cName(), base, readonly), at};
-    }
-
-    function cEffect() {
-      const before = match("++") ?? match("--");
-      const target = expression();
-      const at = before?.at ?? target.at;
-      const after = match("++") ?? match("--");
-      const increment = before ?? after;
-      if (increment) {
-        if (target.kind !== "ref" || (before && after)) fail("syntax", at, "O incremento precisa de uma variável ou elemento.");
-        return {kind: "assign", target, op: increment.value === "++" ? "+=" : "-=", value: {kind: "literal", value: 1, at}, at};
-      }
-      const assignment = ["=", "+=", "-=", "*=", "/=", "%="].find(is);
-      if (assignment) {
-        pop();
-        if (target.kind !== "ref") fail("syntax", at, "O lado esquerdo da atribuição precisa ser uma variável ou elemento.");
-        return {kind: "assign", target, op: assignment, value: expression(), at};
-      }
-      return {kind: "evaluate", expr: target, at};
-    }
-
-    function cStatement() {
-      return nested(() => {
-        const at = peek().at;
-        if (match("{")) {
-          const body = [];
-          while (!is("}")) body.push(cStatement());
-          need("}");
-          return {kind: "block", body, at};
-        }
-        if (match(";")) return {kind: "block", body: [], at};
-        if (match("if") || match("while")) {
-          const kind = tokens[cursor - 1].value;
-          need("(");
-          const test = expression();
-          need(")");
-          const body = cStatement();
-          return kind === "if"
-            ? {kind, test, yes: body, no: match("else") ? cStatement() : null, at}
-            : {kind, test, body, at};
-        }
-        if (match("for")) {
-          need("(");
-          const init = is(";") ? null : is("int") || is("const") ? cDeclStatement() : cEffect();
-          need(";");
-          const test = is(";") ? null : expression();
-          need(";");
-          const step = is(")") ? null : cEffect();
-          need(")");
-          return {kind: "cFor", init, test, step, body: cStatement(), at};
-        }
-        if (match("return")) {
-          const value = is(";") ? null : expression();
-          need(";");
-          return {kind: "return", value, at};
-        }
-        if (match("break") || match("continue")) {
-          const kind = tokens[cursor - 1].value;
-          need(";");
-          return {kind, at};
-        }
-        const result = is("int") || is("const") ? cDeclStatement() : cEffect();
-        need(";");
-        return result;
-      });
-    }
-
-    function cProgram() {
-      const declarations = defines.map(item => ({kind: "constant", ...item}));
-      const routines = [];
-      while (peek().kind !== "eof") {
-        const readonly = Boolean(match("const"));
-        const base = cBase(true);
-        const item = cName();
-        if (!match("(")) {
-          if (base.name === "void") fail("syntax", item.at, "Variável de tipo void.");
-          declarations.push(...cVariables(item, base, readonly));
-          need(";");
-          continue;
-        }
-        if (readonly) fail("unsupported", item.at, "Qualificadores em retornos de funções estão fora do recorte.");
-        let params = [];
-        if (!is(")") && !match("void")) {
-          params = list(() => {
-            const qualified = Boolean(match("const"));
-            return cVariable(cNameAfterType(), scalar("integer"), true, qualified);
-          }, ",");
-        }
-        need(")");
-        if (is(";")) fail("unsupported", item.at, "Cole a definição completa da função, com seu corpo.");
-        if (!is("{")) expected('"{"');
-        routines.push({...item, params, returns: base, declarations: [], body: cStatement()});
-      }
-      const main = routines.find(item => item.name === "main");
-      if (!main) fail("syntax", peek().at, "Inclua uma função int main(void) ou int main().");
-      if (main.params.length || main.returns.name !== "integer") fail("unsupported", main.at, "Use int main(void) ou int main(), com os dados no campo de entrada.");
-      return {declarations, routines, main};
-    }
-
-    function cNameAfterType() {
-      cBase();
-      return cName();
-    }
-
-    const program = pascal ? pasProgram() : cProgram();
+    const program = pasProgram();
     if (peek().kind !== "eof") expected("o fim do código");
     return program;
   }
@@ -887,14 +1048,21 @@ function createAlgRuntime(syntax) {
   const EVENT_LIMIT = 24000;
   const UNSET = null;
 
-  function run({source, language, input = ""}, onEvent) {
-    const pascal = language === "pascal";
+  function run({source, input = "", randomSeed}, onEvent) {
+    input = input.replace(/\r\n?/g, "\n");
     const events = [];
     const globals = new Map();
     const scopes = [{symbols: globals, bindings: []}];
     const routines = new Map();
     const activeCounters = new Set();
     let frame = 0;
+    let crt = false;
+    let background = 0;
+    let randomState = 0;
+    const wideTypes = {
+      int64: {lo: -(1n << 63n), hi: (1n << 63n) - 1n},
+      qword: {lo: 0n, hi: (1n << 64n) - 1n}
+    };
     let serial = 0;
     let cursor = 0;
     let outputLength = 0;
@@ -908,7 +1076,9 @@ function createAlgRuntime(syntax) {
     const fail = (category, at, message) => { throw syntax.problem(category, at, message); };
     const runtime = (at, message) => fail("runtime", at, message);
     const unsupported = (at, message) => fail("unsupported", at, message);
-    const format = value => typeof value === "boolean" ? (value ? "TRUE" : "FALSE") : String(value);
+    const isReal = value => value !== null && typeof value === "object" && Object.hasOwn(value, "real");
+    const scalarValue = value => isReal(value) ? value.real : value;
+    const format = value => typeof value === "boolean" ? (value ? "TRUE" : "FALSE") : value?.recordType ? "registro" : String(scalarValue(value));
 
     function emit(kind, at, message, options = {}) {
       if (events.length >= EVENT_LIMIT && kind !== "diagnostic") {
@@ -921,31 +1091,84 @@ function createAlgRuntime(syntax) {
     }
 
     function integer(value, at) {
-      if (typeof value === "boolean" && !pascal) return Number(value);
       if (!Number.isInteger(value)) runtime(at, "A operação requer um inteiro.");
       if (value < -2147483648 || value > 2147483647) runtime(at, "O valor está fora da faixa dos inteiros de 32 bits.");
       return value === 0 ? 0 : value;
     }
 
+    function real(value, at) {
+      const number = typeof value === "bigint" ? Number(value) : scalarValue(value);
+      if (!Number.isFinite(number)) runtime(at, "A operação requer um real finito.");
+      return {real: number};
+    }
+
+    function wideInteger(type, value, at) {
+      if (typeof value !== "bigint" && !Number.isSafeInteger(value)) runtime(at, "A operação requer um inteiro.");
+      const number = BigInt(value);
+      const {lo, hi} = wideTypes[type];
+      if (number < lo || number > hi) runtime(at, "O valor está fora da faixa de " + (type === "qword" ? "QWord" : "Int64") + ".");
+      return number;
+    }
+
+    function numberLiteral(node, sign = 1) {
+      if (node.real) return real(sign * node.value, node.at);
+      const value = sign * node.value;
+      if (value >= -2147483648 && value <= 2147483647) return integer(value, node.at);
+      const exact = BigInt(sign) * BigInt(node.raw);
+      return wideInteger(exact > wideTypes.int64.hi ? "qword" : "int64", exact, node.at);
+    }
+
     function cast(type, value, at) {
-      if (type === "integer") return integer(value, at);
-      if (type === "boolean" && typeof value === "boolean") return value;
-      runtime(at, "O valor é incompatível com o tipo " + type + ".");
+      if (type.name === "real") return real(value, at);
+      if (Object.hasOwn(wideTypes, type.name)) return wideInteger(type.name, value, at);
+      if (type.name === "integer") {
+        const number = typeof value === "bigint" ? Number(value) : value;
+        return integer(number, at);
+      }
+      if (type.name === "boolean" && typeof value === "boolean") return value;
+      if (type.name === "string" && typeof value === "string") return value.slice(0, type.capacity);
+      if (type.name === "char" && typeof value === "string" && value.length === 1) return value;
+      runtime(at, "O valor é incompatível com o tipo " + type.name + ".");
     }
 
     function condition(value, at) {
-      if (!pascal) return integer(value, at) !== 0;
       if (typeof value === "boolean") return value;
       runtime(at, "A condição em Pascal precisa de um Boolean.");
     }
 
     function arithmetic(op, a, b, at) {
-      if (["=", "==", "<>", "!=", "<", "<=", ">", ">="].includes(op)) {
-        if (typeof a !== typeof b || !["number", "boolean"].includes(typeof a)) runtime(at, "Os operandos da comparação são incompatíveis.");
-        const compare = {"=": () => a === b, "==": () => a === b, "<>": () => a !== b, "!=": () => a !== b, "<": () => a < b, "<=": () => a <= b, ">": () => a > b, ">=": () => a >= b};
+      const realOperation = isReal(a) || isReal(b) || op === "/";
+      if (["=", "<>", "<", "<=", ">", ">="].includes(op)) {
+        a = scalarValue(a);
+        b = scalarValue(b);
+        const numeric = value => typeof value === "number" || typeof value === "bigint";
+        const compatibleScalars = typeof a === typeof b && (typeof a === "boolean" || typeof a === "string");
+        if (!(numeric(a) && numeric(b)) && !compatibleScalars) runtime(at, "Os operandos da comparação são incompatíveis.");
+        const equal = a === b || (numeric(a) && numeric(b) && typeof a !== typeof b && a <= b && a >= b);
+        const compare = {"=": () => equal, "<>": () => !equal, "<": () => a < b, "<=": () => a <= b, ">": () => a > b, ">=": () => a >= b};
         const value = compare[op]();
         emit("compare", at, format(a) + " " + op + " " + format(b) + " → " + (value ? "verdadeiro" : "falso") + ".");
-        return pascal ? value : Number(value);
+        return value;
+      }
+      if (op === "+" && typeof a === "string" && typeof b === "string") return (a + b).slice(0, 255);
+      if (realOperation) {
+        if (!["+", "-", "*", "/"].includes(op)) runtime(at, "Esta operação requer operandos inteiros.");
+        a = real(a, at).real;
+        b = real(b, at).real;
+        if (op === "/" && !b) runtime(at, "Divisão por zero.");
+        const result = real(op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : a / b, at);
+        if (activity) emit("compute", at, format(a) + " " + op + " " + format(b) + " → " + format(result) + ".");
+        return result;
+      }
+      if (typeof a === "bigint" || typeof b === "bigint") {
+        const type = a > wideTypes.int64.hi || b > wideTypes.int64.hi ? "qword" : "int64";
+        a = wideInteger(type, a, at);
+        b = wideInteger(type, b, at);
+        if (["div", "mod"].includes(op) && !b) runtime(at, "Divisão por zero.");
+        const value = op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : op === "div" ? a / b : a % b;
+        const result = wideInteger(type, value, at);
+        if (activity) emit("compute", at, format(a) + " " + op + " " + format(b) + " → " + format(result) + ".");
+        return result;
       }
       a = integer(a, at);
       b = integer(b, at);
@@ -955,7 +1178,7 @@ function createAlgRuntime(syntax) {
       } else {
         if (!b) runtime(at, "Divisão por zero.");
         if (a === -2147483648 && b === -1) runtime(at, "O quociente está fora da faixa dos inteiros de 32 bits.");
-        result = integer(op === "%" || op === "mod" ? a % b : Math.trunc(a / b), at);
+        result = integer(op === "mod" ? a % b : Math.trunc(a / b), at);
       }
       if (activity) emit("compute", at, format(a) + " " + op + " " + format(b) + " → " + format(result) + ".");
       return result;
@@ -978,16 +1201,18 @@ function createAlgRuntime(syntax) {
 
     function constValue(node) {
       if (node.kind === "literal") {
-        return typeof node.value === "number" ? integer(node.value, node.at) : node.value;
+        return typeof node.value === "number" ? numberLiteral(node) : node.value;
       }
-      if (node.kind === "ref" && !node.indices.length) {
+      if (node.kind === "ref" && !node.path?.length && !node.indices.length) {
         const symbol = find(node.name);
         if (symbol?.kind === "constant") return symbol.value;
       }
       if (node.kind === "unary" && (node.op === "+" || node.op === "-")) {
         const sign = node.op === "-" ? -1 : 1;
-        const value = node.value.kind === "literal" ? node.value.value : constValue(node.value);
-        return integer(sign * value, node.at);
+        if (node.value.kind === "literal" && typeof node.value.value === "number") return numberLiteral(node.value, sign);
+        const value = constValue(node.value);
+        if (typeof value === "bigint") return sign === 1 ? value : wideInteger("int64", -value, node.at);
+        return isReal(value) ? real(sign * value.real, node.at) : integer(sign * value, node.at);
       }
       if (node.kind === "binary" && ["+", "-", "*", "div", "mod", "/", "%"].includes(node.op)) {
         return arithmetic(node.op, constValue(node.left), constValue(node.right), node.at);
@@ -995,106 +1220,244 @@ function createAlgRuntime(syntax) {
       unsupported(node.at, "Use uma constante ou expressão aritmética constante nesta declaração.");
     }
 
-    function resolve(type, at, parameter = false) {
-      if (type.kind === "scalar") return type;
+    function resolve(type, at) {
+      if (type.kind === "scalar") {
+        if (type.name !== "string") return type;
+        const capacity = type.capacity ? integer(constValue(type.capacity), at) : 255;
+        if (capacity < 1 || capacity > 255) fail("syntax", at, "O tamanho de String deve estar entre 1 e 255.");
+        return {...type, capacity};
+      }
       if (type.kind === "named") {
         const symbol = find(type.name);
         if (symbol?.kind !== "type") fail("syntax", type.at, "Tipo desconhecido: " + type.label + ".");
         return symbol.type;
       }
-      const item = resolve(type.item, at, parameter);
-      const bounds = type.bounds.map(bound => {
-        if (pascal) return {lo: integer(constValue(bound.from), at), hi: integer(constValue(bound.to), at)};
-        if (!bound.size && parameter) return {lo: 0, hi: null};
-        return {lo: 0, hi: integer(constValue(bound.size), at) - 1};
-      });
+      if (type.kind === "record") {
+        const fields = new Map();
+        for (const field of type.fields) {
+          if (fields.has(field.name)) fail("syntax", field.at, "Campo duplicado: " + field.label + ".");
+          const fieldType = resolve(field.type, field.at);
+          fields.set(field.name, {...field, type: fieldType});
+        }
+        return {kind: "record", fields};
+      }
+      const item = resolve(type.item, at);
+      const bounds = type.bounds.map(bound => ({
+        lo: integer(constValue(bound.from), at), hi: integer(constValue(bound.to), at)
+      }));
       const dimensions = [...bounds, ...(item.bounds ?? [])];
       if (dimensions.length > 2) unsupported(at, "O simulador aceita vetores e matrizes de até duas dimensões.");
-      if (dimensions.some(({lo, hi}) => hi !== null && hi < lo)) runtime(at, "Cada dimensão da estrutura deve conter pelo menos um elemento.");
+      if (dimensions.some(({lo, hi}) => hi < lo)) runtime(at, "Cada dimensão da estrutura deve conter pelo menos um elemento.");
       return {kind: "array", item: item.kind === "array" ? item.item : item, bounds: dimensions};
     }
 
-    function allocate(type, at, values) {
+    function initialValue(type, at, global) {
+      if (!global) return UNSET;
+      const kind = type.item?.name ?? type.name;
+      if (kind && Object.hasOwn(wideTypes, kind)) return 0n;
+      if (kind === "string") return "";
+      if (kind === "char") return "\0";
+      return kind === "boolean" ? false : kind === "real" ? real(0, at) : 0;
+    }
+
+    function allocate(type, at, values, global = false) {
+      if (type.kind === "record") {
+        const fields = new Map();
+        for (const [name, field] of type.fields) {
+          fields.set(name, allocate(field.type, at, values?.fields.get(name), global));
+        }
+        return {id: ++serial, type, fields};
+      }
       const count = type.kind === "scalar" ? 1 : type.bounds.reduce((total, {lo, hi}) => total * (hi - lo + 1), 1);
       allocated += count;
       if (count > 1024 || allocated > 100000) fail("limit", at, "Limite de células do simulador atingido.");
-      return {id: ++serial, type, value: type.kind === "scalar" ? values[0] : Array.from({length: count}, (_, index) => values[index] ?? UNSET)};
+      if (type.item?.kind === "record") {
+        const elements = Array.from({length: count}, (_, index) => allocate(type.item, at, values?.[index], global));
+        return {id: ++serial, type, elements};
+      }
+      const fallback = initialValue(type, at, global);
+      return {id: ++serial, type, value: type.kind === "scalar"
+        ? values ? values[0] : fallback
+        : Array.from({length: count}, (_, index) => values ? values[index] ?? UNSET : fallback)};
+    }
+
+    function snapshot(storage) {
+      if (storage.fields) {
+        return {recordType: storage.type, fields: new Map([...storage.fields].map(([name, field]) => [name, snapshot(field)]))};
+      }
+      if (storage.elements) return storage.elements.map(snapshot);
+      return Array.isArray(storage.value) ? storage.value.slice() : [storage.value];
+    }
+
+    function recordCell(storage) {
+      const fields = [...storage.type.fields].map(([name, field]) => {
+        const child = storage.fields.get(name);
+        const value = child.fields ? recordCell(child) : child.type.kind === "array" ? "Vetor ou matriz" : scalarValue(child.value);
+        return [field.label, value];
+      });
+      return {fields};
+    }
+
+    function traceValue(storage) {
+      if (storage.elements) return storage.elements.map(recordCell);
+      return Array.isArray(storage.value) ? storage.value.map(scalarValue) : scalarValue(storage.value);
+    }
+
+    function restore(storage, values, changes) {
+      if (storage.fields) {
+        for (const [name, field] of storage.fields) restore(field, values.fields.get(name), changes);
+        return;
+      }
+      if (storage.elements) {
+        storage.elements.forEach((element, index) => restore(element, values[index]));
+      } else {
+        storage.value = storage.type.kind === "array" ? values.slice() : values[0];
+      }
+      if (changes) changes.push({op: "replace", id: storage.id, value: traceValue(storage)});
+    }
+
+    function expectRecord(type, value, at) {
+      if (value?.recordType !== type) runtime(at, "O valor precisa ter o mesmo tipo de registro.");
+      return value;
     }
 
     function describe(symbol) {
-      const {storage, offset, id, name, label, type, frame: origin} = symbol;
-      return {id, name, label, frame: origin, type, storage: storage.id, offset};
+      const {storage, offset, id, name, label, type, frame: origin, parameter} = symbol;
+      return {id, name, label, frame: origin, type, storage: storage.id, offset, parameter};
     }
 
-    function bind(entry, type, storage, offset = null, owns = true, readonly = false) {
-      const symbol = {...entry, kind: "variable", id: ++serial, frame, type, storage, offset, readonly};
+    function bind(entry, type, storage, offset = null, owns = true, readonly = false, reference) {
+      const symbol = {...entry, kind: "variable", id: ++serial, frame, type, storage, offset, readonly, anchor: reference?.anchor, target: reference?.target};
       declare(symbol);
-      scopes.at(-1).bindings.push(symbol.id);
+      const scope = scopes.at(-1);
       const changes = [];
-      if (owns) changes.push({op: "storage", id: storage.id, value: Array.isArray(storage.value) ? storage.value.slice() : storage.value});
-      changes.push({op: "bind", binding: describe(symbol)});
+      function publish(field) {
+        if (field.type.kind === "record") {
+          field.fields = new Map();
+          for (const [name, definition] of field.type.fields) {
+            const child = {...field, id: ++serial,
+              name: field.name + "." + name, label: field.label + "." + definition.label,
+              storage: field.storage.fields.get(name), type: definition.type};
+            if (field.parameter?.origin) {
+              child.parameter = {...field.parameter, origin: field.parameter.origin + "." + definition.label};
+            }
+            field.fields.set(name, child);
+            publish(child);
+          }
+          return;
+        }
+        scope.bindings.push(field.id);
+        if (owns || field.anchor) changes.push({op: "storage", id: field.storage.id, value: traceValue(field.storage)});
+        changes.push({op: "bind", binding: describe(field)});
+      }
+      publish(symbol);
       emit("declare", entry.at, entry.label + (owns ? " declarado." : " associado ao argumento."), {changes});
       return symbol;
     }
 
-    function slot(node) {
-      const symbol = find(node.name);
-      if (!symbol) fail("syntax", node.at, "Identificador não declarado: " + node.label + ".");
-      if (symbol.kind !== "variable") {
-        if (symbol.kind === "constant" && !node.indices.length) return {constant: true, value: symbol.value, label: symbol.label};
-        fail("syntax", node.at, "Esperava uma variável: " + node.label + ".");
+    function fieldSlot(ref, field) {
+      const stored = ref.storage.fields?.get(field.name);
+      if (!stored) fail("syntax", field.at, "Campo desconhecido: " + field.label + ".");
+      const symbol = ref.symbol.fields?.get(field.name) ?? ref.symbol;
+      return {...ref, symbol, storage: stored, type: stored.type, label: ref.label + "." + ref.type.fields.get(field.name).label};
+    }
+
+    function indexedSlot(ref, expressions, at) {
+      const {storage, type, label, symbol} = ref;
+      if (type.name === "string" && expressions.length === 1) {
+        const expr = expressions[0];
+        const index = integer(evaluate(expr), expr.at);
+        const value = read(ref, at);
+        if (index < 1 || index > value.length) fail("bounds", expr.at, "O índice de " + label + " precisa estar entre 1 e " + value.length + ".");
+        return {...ref, type: {kind: "scalar", name: "char"}, textIndex: index - 1, label: label + "[" + index + "]"};
       }
-      const {storage, type} = symbol;
-      const params = {symbol, storage, offset: symbol.offset, type, label: symbol.label, at: node.at};
-      if (!node.indices.length) return params;
-      if (type.kind !== "array" || node.indices.length !== type.bounds.length) {
-        unsupported(node.at, "Informe um índice por dimensão em " + symbol.label + ".");
+      if (type.kind !== "array" || expressions.length !== type.bounds.length) {
+        unsupported(at, "Informe um índice por dimensão em " + label + ".");
       }
       const indices = [];
       const indexSources = [];
       let offset = 0;
-      for (let index = 0; index < node.indices.length; index++) {
-        const expr = node.indices[index];
+      for (let index = 0; index < expressions.length; index++) {
+        const expr = expressions[index];
         const value = integer(evaluate(expr), expr.at);
         indices.push(value);
-        const source = expr.kind === "ref" && !expr.indices.length ? find(expr.name) : null;
+        const source = expr.kind === "ref" && !expr.path?.length && !expr.indices.length ? find(expr.name) : null;
         indexSources.push(source?.kind === "variable" && source.offset === null ? source.storage.id : null);
         const {lo, hi} = type.bounds[index];
         if (value < lo || value > hi) {
           const target = {binding: symbol.id, storage: storage.id, indices, indexSources, invalid: true};
-          throw Object.assign(syntax.problem("bounds", node.at, symbol.label + "[" + indices.join(", ") + "] acessa o índice " + value + " fora de " + lo + "…" + hi + "."), {target});
+          throw Object.assign(syntax.problem("bounds", at, label + "[" + indices.join(", ") + "] acessa o índice " + value + " fora de " + lo + "…" + hi + "."), {target});
         }
         offset = offset * (hi - lo + 1) + (value - lo);
       }
-      return {...params, offset, type: type.item, indices, indexSources, label: symbol.label + "[" + indices.join(", ") + "]"};
+      const target = {binding: symbol.id, storage: storage.id, offset, indices, indexSources};
+      const labelAt = label + "[" + indices.join(", ") + "]";
+      if (storage.elements) {
+        const anchor = ref.anchor ?? {storage, offset, target};
+        return {...ref, storage: storage.elements[offset], type: type.item, offset: null, anchor, label: labelAt};
+      }
+      return {...ref, type: type.item, offset, target, label: labelAt};
+    }
+
+    function slot(node) {
+      let symbol = find(node.name);
+      if (!symbol && crt && node.name === "black") symbol = {kind: "constant", value: 0, label: node.label};
+      if (!symbol) fail("syntax", node.at, "Identificador não declarado: " + node.label + ".");
+      if (symbol.kind === "constant" && !node.path?.length && !node.indices.length) return {constant: true, value: symbol.value, label: symbol.label};
+      let ref = symbol.kind === "fieldAlias" ? symbol.ref : {symbol, storage: symbol.storage, offset: symbol.offset, anchor: symbol.anchor,
+        target: symbol.target, type: symbol.type, label: symbol.label};
+      if (symbol.kind !== "variable" && symbol.kind !== "fieldAlias") fail("syntax", node.at, "Esperava uma variável: " + node.label + ".");
+      const path = node.path ?? [];
+      for (const part of path) ref = part.field ? fieldSlot(ref, part.field) : indexedSlot(ref, part.indices, part.at);
+      return ref;
     }
 
     function location(ref) {
-      if (ref.offset === null) return null;
-      return {binding: ref.symbol.id, storage: ref.storage.id, offset: ref.offset, indices: ref.indices, indexSources: ref.indexSources};
+      return ref.anchor?.target ?? ref.target ?? null;
+    }
+
+    function refreshAnchor(ref, changes) {
+      const anchor = ref.anchor;
+      if (anchor) changes.push({op: "set", id: anchor.storage.id, offset: anchor.offset, value: recordCell(anchor.storage.elements[anchor.offset])});
     }
 
     function read(ref, at) {
       if (ref.constant) return ref.value;
+      if (ref.type.kind === "record") {
+        if (ref.anchor) emit("read", at, "Leitura de " + ref.label + ".", {target: location(ref)});
+        return snapshot(ref.storage);
+      }
       if (ref.type.kind === "array") unsupported(at, "Use a estrutura como argumento ou informe seus índices.");
       const value = ref.offset === null ? ref.storage.value : ref.storage.value[ref.offset];
       if (value === UNSET) {
         throw Object.assign(syntax.problem("runtime", at, ref.label + " foi lido antes de receber um valor definido."), {target: location(ref)});
       }
-      if (ref.offset !== null) emit("read", at, "Leitura de " + ref.label + " → " + format(value) + ".", {target: location(ref)});
+      if (ref.textIndex !== undefined) return value[ref.textIndex];
+      if (location(ref)) emit("read", at, "Leitura de " + ref.label + " → " + format(value) + ".", {target: location(ref)});
       return value;
     }
 
     function write(ref, value, at, internal = false) {
       if (ref.constant || ref.symbol.readonly) fail("syntax", at, ref.label + " é somente leitura.");
       if (!internal && activeCounters.has(ref.storage.id)) fail("syntax", at, "O contador do for em Pascal é controlado pelo próprio laço.");
+      if (ref.type.kind === "record") {
+        const data = expectRecord(ref.type, value, at);
+        const changes = [];
+        restore(ref.storage, data, changes);
+        refreshAnchor(ref, changes);
+        emit("write", at, ref.label + " recebe uma cópia do registro.", {changes, target: location(ref)});
+        return;
+      }
       if (ref.type.kind === "array") unsupported(at, "Atribua elementos individuais do vetor ou da matriz.");
-      value = value === UNSET ? value : cast(ref.type.name, value, at);
+      value = value === UNSET ? value : cast(ref.type, value, at);
       const previous = ref.offset === null ? ref.storage.value : ref.storage.value[ref.offset];
-      const change = {op: "set", id: ref.storage.id, offset: ref.offset, value};
-      emit("write", at, ref.label + " ← " + (value === UNSET ? "indefinido" : format(value)) + ".", {changes: [change], target: location(ref), previous});
-      if (ref.offset === null) ref.storage.value = value;
-      else ref.storage.value[ref.offset] = value;
+      const stored = ref.textIndex === undefined ? value : previous.slice(0, ref.textIndex) + value + previous.slice(ref.textIndex + 1);
+      if (ref.offset === null) ref.storage.value = stored;
+      else ref.storage.value[ref.offset] = stored;
+      const changes = [{op: "set", id: ref.storage.id, offset: ref.offset, value: scalarValue(stored)}];
+      refreshAnchor(ref, changes);
+      emit("write", at, ref.label + " ← " + (value === UNSET ? "indefinido" : format(value)) + ".", {changes, target: location(ref), previous: scalarValue(previous)});
+
     }
 
     function evaluate(node) {
@@ -1103,31 +1466,29 @@ function createAlgRuntime(syntax) {
       try {
         switch (node.kind) {
           case "literal":
-            return typeof node.value === "number" ? integer(node.value, node.at) : node.value;
+            return typeof node.value === "number" ? numberLiteral(node) : node.value;
           case "ref":
-            if (pascal && !node.indices.length && !find(node.name) && routines.get(node.name)?.params.length === 0) {
+            if (!node.path?.length && !node.indices.length && !find(node.name) && (routines.get(node.name)?.params.length === 0 || node.name === "random")) {
               return call({...node, args: []});
             }
             return read(slot(node), node.at);
           case "call":
             return call(node);
           case "unary": {
-            if (node.op === "&") unsupported(node.at, "Use & somente para indicar o destino de scanf.");
-            if (node.op === "-" && typeof node.value.value === "number" && node.value.kind === "literal") return integer(-node.value.value, node.at);
+            if (node.op === "-" && node.value.kind === "literal" && typeof node.value.value === "number") return numberLiteral(node.value, -1);
             const value = evaluate(node.value);
-            if (node.op === "!" || node.op === "not") {
-              const result = !condition(value, node.at);
-              return pascal ? result : Number(result);
-            }
+            if (node.op === "not") return !condition(value, node.at);
+            if (typeof value === "bigint") return node.op === "-" ? wideInteger("int64", -value, node.at) : value;
+            if (isReal(value)) return real(node.op === "-" ? -value.real : value.real, node.at);
             return integer(node.op === "-" ? -integer(value, node.at) : value, node.at);
           }
           case "binary": {
             const left = evaluate(node.left);
-            if (["&&", "||", "and", "or"].includes(node.op)) {
+            if (node.op === "and" || node.op === "or") {
               const first = condition(left, node.left.at);
-              const conjunction = node.op === "&&" || node.op === "and";
+              const conjunction = node.op === "and";
               const result = first === conjunction ? condition(evaluate(node.right), node.right.at) : first;
-              return pascal ? result : Number(result);
+              return result;
             }
             return arithmetic(node.op, left, evaluate(node.right), node.at);
           }
@@ -1135,31 +1496,6 @@ function createAlgRuntime(syntax) {
       } finally {
         evaluationDepth--;
       }
-    }
-
-    function initArray(initializer, type, at) {
-      if (initializer.kind !== "initializers") unsupported(at, "Use listas entre chaves para inicializar vetores e matrizes em C.");
-      const values = [];
-      const width = type.bounds.at(-1).hi + 1;
-      const rows = type.bounds[0].hi + 1;
-      if (initializer.items.length > rows) runtime(at, "Há mais valores na inicialização do que na declaração.");
-      if (type.bounds.length === 1) {
-        for (const item of initializer.items) {
-          if (item.kind === "initializers") unsupported(item.at, "Use uma lista de inteiros para inicializar o vetor.");
-          values.push(integer(evaluate(item), item.at));
-        }
-      } else {
-        for (const row of initializer.items) {
-          if (row.kind !== "initializers") unsupported(row.at, "Inicialize cada linha da matriz com uma lista entre chaves.");
-          if (row.items.length > width) runtime(row.at, "Há mais valores na linha do que na declaração.");
-          for (let column = 0; column < width; column++) {
-            const item = row.items[column];
-            if (item?.kind === "initializers") unsupported(item.at, "Use inteiros para inicializar a matriz.");
-            values.push(item ? integer(evaluate(item), item.at) : 0);
-          }
-        }
-      }
-      return values;
     }
 
     function declaration(entry, global = false) {
@@ -1172,18 +1508,20 @@ function createAlgRuntime(syntax) {
         return;
       }
       const type = resolve(entry.type, entry.at);
-      const zero = type.item?.name === "boolean" || type.name === "boolean" ? false : 0;
+      if (type.kind === "record" || type.item?.kind === "record") {
+        if (entry.init) unsupported(entry.at, "Inicialize a estrutura no corpo do programa.");
+        bind(entry, type, allocate(type, entry.at, null, global), null, true, entry.readonly);
+        return;
+      }
+      const zero = initialValue(type, entry.at, true);
       const count = type.bounds?.reduce((total, range) => total * (range.hi - range.lo + 1), 1) ?? 1;
       if (count > 1024) fail("limit", entry.at, "O limite é de 1.024 células por estrutura.");
       let values = Array(count).fill(global || entry.init ? zero : UNSET);
       if (entry.init) {
         if (type.kind === "array") {
-          if (pascal) unsupported(entry.at, "Inicialize os elementos da matriz no corpo do programa.");
-          const initialized = initArray(entry.init, type, entry.at);
-          values.splice(0, initialized.length, ...initialized);
+          unsupported(entry.at, "Inicialize os elementos da matriz no corpo do programa.");
         } else {
-          if (entry.init.kind === "initializers") unsupported(entry.at, "Use uma expressão escalar nesta inicialização.");
-          values = [cast(type.name, evaluate(entry.init), entry.at)];
+            values = [cast(type, evaluate(entry.init), entry.at)];
         }
       }
       bind(entry, type, allocate(type, entry.at, values), null, true, entry.readonly);
@@ -1203,80 +1541,43 @@ function createAlgRuntime(syntax) {
       return result;
     }
 
-    function takeInteger() {
+    function takeNumber(decimal = false, wide = false) {
       const rest = input.slice(cursor);
       const spaces = /^\s*/.exec(rest)[0];
       cursor += spaces.length;
       if (cursor >= input.length) return {status: "eof"};
-      const match = /^[+-]?\d+/.exec(input.slice(cursor));
+      const match = (decimal ? /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?/ : /^[+-]?\d+/).exec(input.slice(cursor));
       if (!match) return {status: "invalid"};
       cursor += match[0].length;
-      return {status: "value", value: Number(match[0])};
+      return {status: "value", value: wide ? BigInt(match[0]) : Number(match[0])};
     }
 
     function append(text, at) {
       outputLength += text.length;
       if (outputLength > 16000) fail("limit", at, "A saída atingiu o limite de tamanho.");
-      emit("output", at, text ? "Escreveu na saída." : "Escrita de texto vazio.", {output: text});
-      return new TextEncoder().encode(text).length;
-    }
-
-    function printC(node) {
-      const [pattern, ...args] = node.args;
-      if (pattern?.kind !== "literal" || typeof pattern.value !== "string") unsupported(node.at, "Use um texto literal como formato de printf.");
-      let arg = 0;
-      const values = args.map(evaluate);
-      const text = pattern.value.replace(/%(?:%|0?\d*[di])|%/g, placeholder => {
-        if (placeholder === "%%") return "%";
-        if (placeholder === "%") unsupported(pattern.at, "O printf do simulador aceita %d, %i e %%.");
-        if (arg >= values.length) runtime(node.at, "Faltam argumentos para o formato de printf.");
-        const value = String(integer(values[arg++], node.at));
-        const width = Number(placeholder.slice(1, -1));
-        if (width > 120) fail("limit", pattern.at, "A largura do campo de saída excedeu 120.");
-        if (!placeholder.startsWith("%0")) return value.padStart(width);
-        return value.startsWith("-") ? "-" + value.slice(1).padStart(width - 1, "0") : value.padStart(width, "0");
-      });
-      return append(text, node.at);
-    }
-
-    function scanC(node) {
-      const [pattern, ...args] = node.args;
-      if (pattern?.kind !== "literal" || typeof pattern.value !== "string" || !/^(?:\s|%d)*$/.test(pattern.value)) {
-        unsupported(node.at, "Use um formato de scanf com %d e espaços.");
-      }
-      const directives = pattern.value.match(/%d|\s+/g) ?? [];
-      const count = directives.filter(part => part === "%d").length;
-      if (count !== args.length) runtime(node.at, "O número de destinos do scanf difere do formato.");
-      const refs = args.map(arg => {
-        if (arg.kind !== "unary" || arg.op !== "&" || arg.value.kind !== "ref") unsupported(arg.at, "Passe &variável ou &matriz[i][j] a scanf.");
-        return slot(arg.value);
-      });
-      let index = 0;
-      for (const directive of directives) {
-        if (directive !== "%d") {
-          cursor += /^\s*/.exec(input.slice(cursor))[0].length;
-          continue;
-        }
-        const item = takeInteger();
-        if (item.status !== "value") {
-          emit("input", node.at, item.status === "eof" ? "scanf chegou ao fim da entrada." : "scanf encontrou texto onde esperava um inteiro.");
-          return item.status === "eof" && index === 0 ? -1 : index;
-        }
-        const ref = refs[index++];
-        emit("input", node.at, "Leu " + item.value + " da entrada.");
-        write(ref, item.value, node.at);
-      }
-      return index;
+      emit("output", at, text ? "Escreveu na saída." : "Escrita de texto vazio.", {output: text, background: crt ? background : 0});
     }
 
     function readPas(node) {
       for (const arg of node.args) {
         if (arg.kind !== "ref") fail("syntax", arg.at, "read e readln precisam de destinos atribuíveis.");
         const ref = slot(arg);
-        const item = takeInteger();
-        if (item.status !== "value") runtime(arg.at, item.status === "eof" ? "A entrada acabou enquanto o programa esperava um inteiro." : "A entrada contém texto onde o programa esperava um inteiro.");
-        emit("input", node.at, "Leu " + item.value + " da entrada.");
-        write(ref, item.value, node.at);
+        let value;
+        if (ref.type.name === "string") {
+          const next = input.indexOf("\n", cursor);
+          const end = next === -1 ? input.length : next;
+          const limit = Math.min(end, cursor + ref.type.capacity);
+          value = input.slice(cursor, limit);
+          cursor = limit;
+        } else if (ref.type.name === "char") {
+          value = cursor < input.length ? input[cursor++] : "\0";
+        } else {
+          const item = takeNumber(ref.type.name === "real", Object.hasOwn(wideTypes, ref.type.name));
+          if (item.status !== "value") runtime(arg.at, item.status === "eof" ? "A entrada acabou enquanto o programa esperava um número." : "A entrada contém texto onde o programa esperava um número.");
+          value = item.value;
+        }
+        emit("input", node.at, "Leu " + value + " da entrada.");
+        write(ref, value, node.at);
       }
       if (node.name === "readln") {
         const next = input.indexOf("\n", cursor);
@@ -1284,14 +1585,89 @@ function createAlgRuntime(syntax) {
       }
     }
 
-    function call(node) {
-      if (pascal && (node.name === "write" || node.name === "writeln")) {
-        append(node.args.map(arg => format(evaluate(arg))).join("") + (node.name === "writeln" ? "\n" : ""), node.at);
+    function printPas(arg) {
+      const formatting = arg.kind === "format";
+      const value = evaluate(formatting ? arg.value : arg);
+      const width = formatting ? integer(evaluate(arg.width), arg.at) : 0;
+      const decimals = formatting && arg.decimals ? integer(evaluate(arg.decimals), arg.at) : null;
+      if (width < 0 || width > 120 || (decimals !== null && (decimals < 0 || decimals > 20))) {
+        fail("limit", arg.at, "A formatação excede os limites de largura ou casas decimais.");
+      }
+      if (decimals !== null && !isReal(value)) runtime(arg.at, "Casas decimais requerem um valor real.");
+      let text = format(value);
+      if (isReal(value) && decimals !== null) text = value.real.toFixed(decimals);
+      if (isReal(value) && decimals === null) {
+        const digits = formatting ? Math.max(1, Math.min(20, width - 8)) : 16;
+        const [mantissa, exponent] = Math.abs(value.real).toExponential(digits).split("e");
+        const power = Number(exponent);
+        text = (value.real < 0 ? "-" : " ") + mantissa + "E" +
+          (power < 0 ? "-" : "+") + String(Math.abs(power)).padStart(3, "0");
+      }
+      return text.padStart(width);
+    }
+
+    function random(node) {
+      if (node.name === "randomize") {
+        if (node.args.length) fail("syntax", node.at, "Randomize não recebe argumentos.");
+        randomState = (randomSeed ?? (Date.now() ^ Math.floor(Math.random() * 4294967296))) >>> 0;
         return;
       }
-      if (pascal && (node.name === "read" || node.name === "readln")) return readPas(node);
-      if (!pascal && node.name === "printf") return printC(node);
-      if (!pascal && node.name === "scanf") return scanC(node);
+      if (node.args.length > 1) fail("syntax", node.at, "Random recebe até um argumento.");
+      const bound = node.args.length ? integer(evaluate(node.args[0]), node.at) : null;
+      if (bound !== null && bound < 0) runtime(node.at, "O limite de Random precisa ser não negativo.");
+      randomState = (Math.imul(1664525, randomState) + 1013904223) >>> 0;
+      const fraction = randomState / 4294967296;
+      return bound === null ? real(fraction, node.at) : Math.floor(fraction * bound);
+    }
+
+    function call(node) {
+      if ((node.name === "random" || node.name === "randomize") && !routines.has(node.name)) return random(node);
+      if (crt && node.name === "clrscr" && !routines.has(node.name)) {
+        if (node.args.length) fail("syntax", node.at, "ClrScr não recebe argumentos.");
+        emit("output", node.at, "Limpou a saída.", {outputReset: true});
+        return;
+      }
+      if (crt && node.name === "textbackground" && !routines.has(node.name)) {
+        if (node.args.length !== 1) fail("syntax", node.at, "TextBackground recebe uma cor.");
+        const color = integer(evaluate(node.args[0]), node.at);
+        if (color < 0 || color > 15) runtime(node.at, "A cor de TextBackground precisa estar entre 0 e 15.");
+        background = color;
+        return;
+      }
+      if ((node.name === "write" || node.name === "writeln")) {
+        append(node.args.map(printPas).join("") + (node.name === "writeln" ? "\n" : ""), node.at);
+        return;
+      }
+      if ((node.name === "read" || node.name === "readln")) return readPas(node);
+      if (node.name === "length" && !routines.has(node.name)) {
+        if (node.args.length !== 1) fail("syntax", node.at, "Length recebe um argumento.");
+        const value = evaluate(node.args[0]);
+        if (typeof value !== "string") unsupported(node.at, "Use Length com um texto. Para vetores e matrizes, use os limites declarados.");
+        return value.length;
+      }
+      if (node.name === "abs" && !routines.has(node.name)) {
+        if (node.args.length !== 1) fail("syntax", node.at, "Abs recebe um argumento.");
+        const value = evaluate(node.args[0]);
+        if (typeof value === "bigint") return value < 0 ? wideInteger("int64", -value, node.at) : value;
+        return isReal(value) ? real(Math.abs(value.real), node.at) : integer(Math.abs(integer(value, node.at)), node.at);
+      }
+      if (["sqrt", "round", "trunc"].includes(node.name) && !routines.has(node.name)) {
+        if (node.args.length !== 1) fail("syntax", node.at, node.label + " recebe um argumento.");
+        const argument = evaluate(node.args[0]);
+        if (node.name !== "sqrt" && typeof argument === "bigint") {
+          return wideInteger("int64", argument, node.at);
+        }
+        const value = real(argument, node.at).real;
+        if (node.name === "sqrt") {
+          if (value < 0) runtime(node.at, "Raiz quadrada de um número negativo.");
+          return real(Math.sqrt(value), node.at);
+        }
+        if (node.name === "trunc") return wideInteger("int64", BigInt(Math.trunc(value)), node.at);
+        const lower = Math.floor(value);
+        const fraction = value - lower;
+        const rounded = fraction > 0.5 || (fraction === 0.5 && lower % 2 !== 0) ? lower + 1 : lower;
+        return wideInteger("int64", BigInt(rounded), node.at);
+      }
       const routine = routines.get(node.name);
       if (!routine) fail("syntax", node.at, "Rotina desconhecida: " + node.label + ".");
       if (node.args.length !== routine.params.length) fail("syntax", node.at, "Número de argumentos incompatível com " + routine.label + ".");
@@ -1299,27 +1675,30 @@ function createAlgRuntime(syntax) {
     }
 
     function compatible(expected, actual) {
-      if (expected.kind !== actual.kind) return false;
-      if (expected.kind === "scalar") return expected.name === actual.name;
-      return expected.item.name === actual.item.name && expected.bounds.length === actual.bounds.length
-        && expected.bounds.every(({lo, hi}, i) => lo === actual.bounds[i].lo && (hi === actual.bounds[i].hi || (!pascal && i === 0)));
+      if (!actual || expected.kind !== actual.kind) return false;
+      if (expected.kind === "record") return expected === actual;
+      if (expected.kind === "scalar") return expected.name === actual.name && expected.capacity === actual.capacity;
+      return compatible(expected.item, actual.item) && expected.bounds.length === actual.bounds.length
+        && expected.bounds.every(({lo, hi}, i) => lo === actual.bounds[i].lo && hi === actual.bounds[i].hi);
     }
 
-    function candidateRegion(routine, arguments_) {
-      if (!routine.window) return null;
-      const [array, top, left, side] = routine.window.map(name => arguments_.find(arg => arg.param.name === name));
-      const ref = array?.ref;
-      const row = top?.values?.[0];
-      const column = left?.values?.[0];
-      const size = side?.values?.[0];
-      if (!array?.param.reference || ref?.type.bounds?.length !== 2 ||
-          ![row, column, size].every(Number.isInteger) || size < 1) return null;
+    function squareRegion(routine, args, id) {
+      if (routine.returnType.name !== "boolean" || args.length !== 4) return null;
+      const [matrix, rowArg, columnArg, sizeArg] = args;
+      const ref = matrix.ref;
+      if (!matrix.param.reference || ref?.type.bounds?.length !== 2) return null;
+      if (!/^(linha|lin|topo|row)$/.test(rowArg.param.name) ||
+          !/^(coluna|col|esquerda|column)$/.test(columnArg.param.name) ||
+          !/^(lado|tam|tamanho|size)$/.test(sizeArg.param.name)) return null;
+      const [row, column, size] = [rowArg, columnArg, sizeArg].map(arg => arg.values?.[0]);
+      if (![row, column, size].every(Number.isInteger) || size < 1) return null;
       const [rows, columns] = ref.type.bounds;
-      if (row < rows.lo || column < columns.lo || row + size - 1 > rows.hi || column + size - 1 > columns.hi) return null;
-      return {id: frame, storage: ref.storage.id, row, column, size, status: "checking"};
+      if (row < rows.lo || row + size - 1 > rows.hi ||
+          column < columns.lo || column + size - 1 > columns.hi) return null;
+      return {id, storage: ref.storage.id, row, column, size, status: "checking"};
     }
 
-    function invoke(routine, args, at, entryPoint = false) {
+    function invoke(routine, args, at) {
       if (++calls > 45) fail("limit", at, "Limite de chamadas aninhadas atingido.");
       const resolved = routine.signature;
       const arguments_ = args.map((arg, index) => {
@@ -1327,15 +1706,18 @@ function createAlgRuntime(syntax) {
         if (param.reference || param.type.kind === "array") {
           if (arg.kind !== "ref") fail("syntax", arg.at, "Passe uma variável ou elemento a " + param.label + ".");
           const ref = slot(arg);
+          if (ref.textIndex !== undefined) unsupported(arg.at, "Passe uma variável Char para um parâmetro var.");
           if (ref.constant || !compatible(param.type, ref.type) || (param.reference && ref.symbol.readonly && !param.readonly)) fail("syntax", arg.at, "Argumento incompatível com " + param.label + ".");
           return {param, ref, at: arg.at};
         }
-        return {param, values: [cast(param.type.name, evaluate(arg), arg.at)], at: arg.at};
+        const value = evaluate(arg);
+        const values = param.type.kind === "record" ? expectRecord(param.type, value, arg.at) : [cast(param.type, value, arg.at)];
+        return {param, values, at: arg.at};
       });
       const parent = frame;
       frame = ++serial;
-      const region = candidateRegion(routine, arguments_);
-      emit("call", at, "Entrou em " + routine.label + ".", {internal: entryPoint, region});
+      const region = squareRegion(routine, arguments_, frame);
+      emit("call", at, "Entrou em " + routine.label + ".", {callFrame: {id: frame, parent, name: routine.label}, region});
       const local = {symbols: new Map(), bindings: [], base: true};
       scopes.push(local);
       let bodyResult;
@@ -1343,39 +1725,44 @@ function createAlgRuntime(syntax) {
         bodyResult = (() => {
           const returnType = routine.returnType;
           let result = null;
-          if (pascal && returnType.name !== "void") {
-            const entry = {name: "result", label: "Result", at: routine.at};
-            result = bind(entry, returnType, allocate(returnType, at, [UNSET]));
+          if (returnType.name !== "void") {
+            const entry = {name: "result", label: routine.label, at: routine.at};
+            result = bind(entry, returnType, allocate(returnType, at, null));
             local.symbols.set(routine.name, result);
           }
           for (const {param, ref, values, at: argAt} of arguments_) {
-            if (ref && param.reference) bind(param, ref.type, ref.storage, ref.offset, false, param.readonly);
+            const entry = {...param, parameter: param.reference
+              ? {mode: "referência", origin: ref.label}
+              : {mode: "valor"}};
+            if (ref && param.reference) bind(entry, ref.type, ref.storage, ref.offset, false, param.readonly, ref);
             else {
-              const data = ref ? ref.storage.value : values;
-              bind(param, param.type, allocate(param.type, argAt, data), null, true, param.readonly);
+              const data = ref ? snapshot(ref.storage) : values;
+              bind(entry, param.type, allocate(param.type, argAt, data), null, true, param.readonly);
             }
           }
           for (const entry of routine.declarations) declaration(entry);
-          const signal = statement(routine.body, true);
+          const signal = statement(routine.body);
           if (signal?.kind === "break" || signal?.kind === "continue") fail("syntax", signal.at, signal.kind + " precisa estar dentro de um laço.");
           if (returnType.name === "void") {
             if (signal?.hasValue) fail("syntax", signal.at, "Esta rotina não devolve um valor.");
             return;
           }
-          if (signal?.hasValue) return cast(returnType.name, signal.value, signal.at);
+          if (signal?.hasValue) {
+            return returnType.kind === "record" ? expectRecord(returnType, signal.value, signal.at) : cast(returnType, signal.value, signal.at);
+          }
           if (result) return read({symbol: result, storage: result.storage, type: result.type, offset: null, label: result.label}, at);
-          if (routine.name === "main" && !signal) return 0;
           runtime(at, "A função " + routine.label + " terminou sem devolver um valor.");
         })();
       } finally {
         scopes.pop();
       }
-      if (!entryPoint) frame = parent;
+      const leaving = frame;
+      frame = parent;
       calls--;
       emit("return", at, "Retornou de " + routine.label + (bodyResult === undefined ? "." : " → " + format(bodyResult) + "."), {
-        internal: entryPoint,
-        region: region ? {...region, status: bodyResult === 1 ? "valid" : bodyResult === 0 ? "invalid" : "checked"} : null,
-        changes: entryPoint ? [] : local.bindings.map(id => ({op: "remove", id}))
+        returnFrame: {id: leaving, name: routine.label, value: bodyResult?.recordType ? "registro" : scalarValue(bodyResult)},
+        region: region && {...region, status: bodyResult ? "valid" : "invalid"},
+        changes: local.bindings.map(id => ({op: "remove", id}))
       });
       return bodyResult;
     }
@@ -1386,34 +1773,37 @@ function createAlgRuntime(syntax) {
       return value;
     }
 
-    function statement(node, outermost = false) {
+    function statement(node) {
       const parent = activity;
-      const loop = ["while", "repeat", "cFor", "pasFor"].includes(node.kind);
+      const loop = ["while", "repeat", "pasFor"].includes(node.kind);
       activity = {id: ++activitySequence, at: node.at, loop};
       try {
-        return performStatement(node, outermost);
+        return performStatement(node);
       } finally {
         activity = parent;
       }
     }
 
-    function performStatement(node, outermost) {
+    function performStatement(node) {
       switch (node.kind) {
-        case "block": {
-          const body = () => {
-            for (const child of node.body) {
-              const signal = statement(child);
-              if (signal) return signal;
-            }
-          };
-          return pascal || outermost ? body() : scopedStatement(body, node.at);
-        }
-        case "declarations":
-          for (const entry of node.entries) declaration(entry);
+        case "block":
+          for (const child of node.body) {
+            const signal = statement(child);
+            if (signal) return signal;
+          }
           return;
         case "assign": {
           const ref = slot(node.target);
-          const value = node.op === "=" ? evaluate(node.value) : arithmetic(node.op[0], read(ref, node.at), evaluate(node.value), node.at);
+          if (ref.type?.kind === "array" && node.value.kind === "ref") {
+            const original = slot(node.value);
+            if (ref.symbol.readonly || !original.type || !compatible(ref.type, original.type)) runtime(node.at, "Os tipos dos arrays são incompatíveis para cópia.");
+            const changes = [];
+            restore(ref.storage, snapshot(original.storage), changes);
+            refreshAnchor(ref, changes);
+            emit("write", node.at, ref.label + " recebe uma cópia de " + original.label + ".", {changes, target: location(ref)});
+            return;
+          }
+          const value = evaluate(node.value);
           write(ref, value, node.at);
           return;
         }
@@ -1428,6 +1818,36 @@ function createAlgRuntime(syntax) {
           if (branch(node.test, node.at)) return statement(node.yes);
           if (node.no) return statement(node.no);
           return;
+        case "with":
+          return scopedStatement(() => {
+            for (const record of node.records) {
+              if (record.kind !== "ref") unsupported(record.at, "Use uma variável de registro com with.");
+              const ref = slot(record);
+              if (ref.type?.kind !== "record") runtime(record.at, "With requer um registro.");
+              for (const [name, field] of ref.type.fields) {
+                scopes.at(-1).symbols.set(name, {kind: "fieldAlias", ref: fieldSlot(ref, field)});
+              }
+            }
+            return statement(node.body);
+          }, node.at);
+        case "case": {
+          const value = evaluate(node.selector);
+          for (const branch of node.branches) {
+            for (const {lo, hi} of branch.labels) {
+              const lower = constValue(lo);
+              if (hi ? value >= lower && value <= constValue(hi) : value === lower || typeof value === "bigint" && Number.isSafeInteger(lower) && value === BigInt(lower)) {
+                emit("branch", node.at, "Caso selecionado: " + format(value) + ".");
+                return statement(branch.body);
+              }
+            }
+          }
+          emit("branch", node.at, "Nenhum caso correspondeu a " + format(value) + ".");
+          for (const fallback of node.fallback) {
+            const signal = statement(fallback);
+            if (signal) return signal;
+          }
+          return;
+        }
         case "while":
           while (branch(node.test, node.at)) {
             const signal = statement(node.body);
@@ -1443,16 +1863,6 @@ function createAlgRuntime(syntax) {
             if (signal?.kind === "break") break;
           } while (!branch(node.test, node.test.at));
           return;
-        case "cFor":
-          return scopedStatement(() => {
-            if (node.init) performStatement(node.init);
-            while (branch(node.test, node.at)) {
-              const signal = statement(node.body);
-              if (signal?.kind === "return") return signal;
-              if (signal?.kind === "break") break;
-              if (node.step) performStatement(node.step);
-            }
-          }, node.at);
         case "pasFor": {
           const ref = slot(node.target);
           if (ref.type.name !== "integer") unsupported(node.at, "Use um contador inteiro no for.");
@@ -1490,25 +1900,31 @@ function createAlgRuntime(syntax) {
 
     try {
       if (source.length > 40000 || input.length > 16000) fail("limit", lastAt, "O código ou a entrada excedeu o limite de tamanho.");
-      const program = syntax.parse(source, language);
+      const program = syntax.parse(source);
+      for (const unit of program.units ?? []) {
+        if (unit.name !== "crt") unsupported(unit.at, "Unidade fora do recorte: " + unit.label + ".");
+        crt = true;
+      }
       emit("start", {line: 1, col: 1}, "Início da simulação.");
-      const lines = pascal ? [] : source.split("\n");
       for (const routine of program.routines) {
-        const annotation = /^\s*\/\/\s*@janela\s+(\w+)\s+(\w+)\s+(\w+)\s+(\w+)\s*$/.exec(lines[routine.at.line - 2] ?? "");
-        if (annotation) routine.window = annotation.slice(1);
         if (routines.has(routine.name)) fail("syntax", routine.at, "Rotina duplicada: " + routine.label + ".");
         routines.set(routine.name, routine);
       }
+      frame = ++serial;
+      emit("call", program.body.at, "Entrou no programa principal.", {
+        internal: true, callFrame: {id: frame, parent: 0, name: "Programa principal", entryPoint: true}
+      });
       for (const entry of program.declarations) declaration(entry, true);
       for (const routine of program.routines) {
-        routine.signature = routine.params.map(param => ({...param, type: resolve(param.type, param.at, true)}));
+        routine.signature = routine.params.map(param => ({...param, type: resolve(param.type, param.at)}));
         routine.returnType = resolve(routine.returns, routine.at);
-        if (routine.returnType.kind !== "scalar") unsupported(routine.at, "A rotina pode devolver um valor escalar.");
+        if (routine.returnType.kind === "array") unsupported(routine.at, "A rotina pode devolver um valor escalar ou um registro.");
       }
-      if (pascal) {
-        const signal = statement(program.body);
-        if (signal && (signal.kind !== "return" || signal.hasValue)) fail("syntax", signal.at, "Controle de fluxo inválido no programa principal.");
-      } else invoke(program.main, [], program.main.at, true);
+      const signal = statement(program.body);
+      if (signal && (signal.kind !== "return" || signal.hasValue)) fail("syntax", signal.at, "Controle de fluxo inválido no programa principal.");
+      emit("return", lastAt, "Saiu do programa principal.", {
+        internal: true, returnFrame: {id: frame, name: "Programa principal"}
+      });
       emit("finish", lastAt, "Execução concluída.");
       return {status: "complete", events};
     } catch (error) {
@@ -1537,91 +1953,6 @@ function createAlgRuntime(syntax) {
 
   return {run, runWorker};
 }
-</script>
-<script>
-"use strict";
-
-const defaultPrograms = {
-  c: `#include <stdio.h>
-#define N 10
-
-// @janela matriz topo esquerda lado
-int quadrado_de_uns(int matriz[][N], int topo, int esquerda, int lado) {
-    int fim_linha = topo + lado;
-    int fim_coluna = esquerda + lado;
-    for (int linha = topo; linha < fim_linha; linha++) {
-        for (int coluna = esquerda; coluna < fim_coluna; coluna++) {
-            if (matriz[linha][coluna] == 0) {
-                return 0;
-            }
-        }
-    }
-    return 1;
-}
-
-int main(void) {
-    int matriz[N][N] = {
-        {1, 0, 1, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 0, 1, 0, 0, 1, 1, 0, 0},
-        {0, 1, 1, 0, 1, 1, 0, 1, 1, 0},
-        {1, 0, 1, 0, 1, 1, 1, 1, 0, 1},
-        {0, 1, 0, 1, 1, 1, 1, 1, 1, 0},
-        {1, 1, 1, 0, 1, 1, 1, 1, 0, 1},
-        {1, 1, 0, 0, 1, 1, 1, 1, 1, 0},
-        {0, 1, 1, 1, 0, 1, 1, 0, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 1, 0, 1},
-        {0, 1, 0, 1, 1, 0, 0, 1, 1, 0}
-    };
-
-    int maior = 0, melhor_topo = 0, melhor_esquerda = 0;
-
-    // Testa todas as posições de cada tamanho, começando por 1 × 1.
-    for (int lado = 1; lado <= N; lado++) {
-        int ultimo = N - lado;
-        int encontrou = 0;
-        for (int topo = 0; topo <= ultimo; topo++) {
-            for (int esquerda = 0; esquerda <= ultimo; esquerda++) {
-                if (quadrado_de_uns(matriz, topo, esquerda, lado) && !encontrou) {
-                    encontrou = 1;
-                    melhor_topo = topo;
-                    melhor_esquerda = esquerda;
-                }
-            }
-        }
-        // Uma janela maior conteria uma janela válida deste tamanho.
-        if (!encontrou) break;
-        maior = lado;
-    }
-
-    if (maior > 0) {
-        // O enunciado numera linhas e colunas a partir de 1.
-        printf("(%d,%d) (%d,%d)\\n",
-               melhor_topo + 1, melhor_esquerda + 1,
-               melhor_topo + maior, melhor_esquerda + maior);
-    } else {
-        printf("A matriz não contém 1.\\n");
-    }
-    return 0;
-}`,
-  pascal: `program PercorreMatriz;
-{$mode objfpc}{$R+}
-
-var
-  matriz: array[1..3, 1..4] of Integer;
-  linha, coluna: Integer;
-
-begin
-  for linha := 1 to 3 do
-  begin
-    for coluna := 1 to 4 do
-    begin
-      matriz[linha, coluna] := (linha - 1) * 4 + coluna;
-      write(matriz[linha, coluna], ' ');
-    end;
-    writeln;
-  end;
-end.`
-};
 </script>
 <script>
 "use strict";
@@ -1662,6 +1993,7 @@ function buildPlaybackSteps(events) {
   const steps = [];
   let pending = 0;
   let focus = [];
+  const opensOrClosesFrame = event => !event.internal && (event.kind === "call" || event.kind === "return");
   for (let from = 0; from < events.length;) {
     const activity = events[from].activity;
     let to = from + 1;
@@ -1671,7 +2003,7 @@ function buildPlaybackSteps(events) {
       to = windowEnd + 1;
       while (events[to]?.activity?.id === activity?.id && events[to]?.kind === "branch") to++;
     } else if (activity) {
-      while (events[to]?.activity?.id === activity.id && !events[to].region) to++;
+      while (events[to]?.activity?.id === activity.id && !events[to].region && !opensOrClosesFrame(events[to])) to++;
     } else {
       while (events[to] && !events[to].activity && !events[to].region && !["start", "finish", "diagnostic"].includes(events[to].kind)
         && !["start", "finish", "diagnostic"].includes(events[from].kind)) to++;
@@ -1710,6 +2042,7 @@ function buildPlaybackSteps(events) {
         message: window ? (events[windowEnd]?.region.status === "valid" ? "A função aceitou a janela." :
           events[windowEnd]?.region.status === "invalid" ? "A função rejeitou a janela." : "Verificação da janela.") :
           boundary ? primary.message : message || primary.message,
+        headline: window ? "Janela " + window.size + " × " + window.size + " em (" + window.row + "," + window.column + ")." : primary.message,
         details
       });
       pending = to;
@@ -1732,6 +2065,189 @@ function buildPlaybackSteps(events) {
 <script>
 "use strict";
 
+function loadLegacyDrafts() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("laboratorio-alg1");
+    request.onupgradeneeded = () => request.transaction.abort();
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("drafts")) {
+        db.close();
+        resolve([]);
+        return;
+      }
+      const transaction = db.transaction("drafts", "readonly");
+      const store = transaction.objectStore("drafts");
+      const keys = store.getAllKeys();
+      const drafts = store.getAll();
+      transaction.oncomplete = () => {
+        db.close();
+        resolve(keys.result.map((key, index) => [key, drafts.result[index]]));
+      };
+      transaction.onabort = () => {
+        db.close();
+        reject(transaction.error);
+      };
+    };
+  });
+}
+
+function checkOutput(actual, expected, byTokens = false) {
+  if (byTokens) {
+    const tokens = value => value.trim().split(/\s+/).filter(Boolean).join(" ");
+    return tokens(actual) === tokens(expected);
+  }
+  const normalize = value => value.replaceAll("\r\n", "\n").replace(/\n$/, "");
+  return normalize(actual) === normalize(expected);
+}
+
+async function fetchActivityData(name, signal) {
+  const response = await fetch("conteudo/" + encodeURIComponent(name) + ".json", {signal});
+  if (!response.ok) throw new Error("Conteúdo indisponível.");
+  return response.json();
+}
+
+function studentPascalSource(source) {
+  return source.replace(/^\s*\{\$mode objfpc\}\s*\{\$R\+\}[^\S\n]*\n/gim, "");
+}
+</script>
+<script>
+"use strict";
+
+function installBookCatalog(ui, importExample) {
+  let index;
+  let selected;
+  let current;
+  let request;
+  const fold = text => String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const print = (id, text) => { ui[id].textContent = text; };
+  const labels = {
+    browser: "Executável no simulador",
+    native: "Executável no Free Pascal",
+    reference: "Trecho para consulta"
+  };
+
+  async function fetchBook(path, signal) {
+    const response = await fetch("conteudo/" + path, {signal});
+    if (!response.ok) throw new Error("Catálogo indisponível.");
+    return response.json();
+  }
+
+  async function showExample(id) {
+    request?.abort();
+    request = new AbortController();
+    const {signal} = request;
+    selected = id;
+    current = null;
+    ui["book-example-content"].hidden = true;
+    ui["book-loading"].hidden = false;
+    print("book-loading", "Carregando o exemplo…");
+    for (const button of ui["book-list"].querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.id === id));
+    }
+    try {
+      const example = await fetchBook("exemplos/" + encodeURIComponent(id) + ".json", signal);
+      if (signal.aborted) return;
+      if (example.id !== id || typeof example.fonte !== "string") throw new Error("Exemplo inválido.");
+      current = example;
+      print("book-example-title", example.titulo);
+      print("book-example-location", "Seção " + example.secao + " · p. " + example.pagina + (example.figura ? " · Figura " + example.figura : ""));
+      print("book-example-status", labels[example.execucao] + (example.observacao ? " — " + example.observacao : ""));
+      print("book-example-credit", index.titulo + " · " + index.autores.join(", ") + " · edição " + index.edicao);
+      print("book-source", example.fonte);
+      print("book-demo", studentPascalSource(example.demo ?? ""));
+      print("book-demo-notes", example.notas.join(" "));
+      print("book-input", example.entrada ?? "");
+      print("book-expected", example.criterio || (example.saida === "" ? "Sem saída textual" : example.saida ?? "Sem saída de referência cadastrada."));
+      ui["book-demo-section"].hidden = !example.demo;
+      ui["book-demo"].hidden = example.integral;
+      ui["book-demo-section"].open = example.integral && Boolean(example.entrada);
+      ui["book-input-section"].hidden = !example.entrada || ui["book-demo-section"].hidden;
+      ui["book-actions"].hidden = !example.demo;
+      ui["book-import"].hidden = example.execucao !== "browser";
+      ui["book-download"].hidden = !example.demo;
+      ui["book-page"].href = index.pdf + "#page=" + example.paginaPdf;
+      ui["book-license"].href = index.licenca;
+      ui["book-example-content"].hidden = false;
+      ui["book-loading"].hidden = true;
+    } catch {
+      if (!signal.aborted) print("book-loading", "Não foi possível carregar este exemplo.");
+    }
+  }
+
+  function listExamples() {
+    if (!index) return;
+    const chapter = ui["book-chapter"].value;
+    const words = fold(ui["book-search"].value).trim().split(/\s+/).filter(Boolean);
+    const examples = index.exemplos.filter(item => {
+      if (chapter && Number(chapter) !== item.capitulo) return false;
+      const name = fold([item.titulo, item.figura, item.secao, ...item.nomes, ...item.tipos].join(" "));
+      return words.every(word => name.includes(word));
+    });
+    print("book-count", examples.length === 1 ? "1 exemplo" : examples.length + " exemplos");
+    ui["book-list"].replaceChildren(...examples.map(example => {
+      const li = document.createElement("li");
+      const button = document.createElement("button");
+      const name = document.createElement("span");
+      const meta = document.createElement("span");
+      button.type = "button";
+      button.dataset.id = example.id;
+      button.setAttribute("aria-pressed", String(example.id === selected));
+      name.textContent = example.titulo;
+      meta.className = "empty";
+      meta.textContent = (example.figura ? "Figura " + example.figura + " · " : "") + labels[example.execucao];
+      button.append(name, meta);
+      li.append(button);
+      return li;
+    }));
+    if (!examples.some(example => example.id === selected)) {
+      request?.abort();
+      current = null;
+      selected = null;
+      ui["book-example-content"].hidden = true;
+      ui["book-loading"].hidden = false;
+      print("book-loading", examples.length ? "Escolha um exemplo no catálogo." : "Nenhum exemplo corresponde a essa busca.");
+    } else if (!current) {
+      showExample(selected);
+    }
+  }
+
+  ui["book-open"].addEventListener("click", async () => {
+    ui.book.showModal();
+    if (index) return;
+    print("book-count", "Carregando catálogo…");
+    try {
+      index = await fetchBook("livro.json");
+      listExamples();
+    } catch {
+      print("book-count", "Catálogo indisponível.");
+      print("book-loading", "Reabra o catálogo para tentar novamente.");
+    }
+  });
+  ui["book-chapter"].addEventListener("change", listExamples);
+  ui["book-search"].addEventListener("input", listExamples);
+  ui["book-list"].addEventListener("click", event => {
+    const button = event.target.closest("[data-id]");
+    if (button) showExample(button.dataset.id);
+  });
+  ui["book-import"].addEventListener("click", async () => {
+    if (current?.execucao === "browser" && await importExample(current)) ui.book.close();
+  });
+  ui["book-download"].addEventListener("click", () => {
+    if (!current?.demo) return;
+    const url = URL.createObjectURL(new Blob([current.demo], {type: "text/plain;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = current.id + ".pas";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
+</script>
+<script>
+"use strict";
+
 const canLoadWorkerFile = Boolean(document.currentScript?.src) && location.protocol !== "file:";
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(element => [element.id, element]));
 const eventLabels = {
@@ -1744,8 +2260,7 @@ const diagnostics = {
   unsupported: "Fora do recorte", limit: "Limite atingido", cancelled: "Interrompido",
   internal: "Falha do simulador"
 };
-const cKeywords = new Set("int void const if else for while break continue return".split(" "));
-const pasKeywords = new Set("program const type var integer longint boolean array of begin end if then else for to downto do while repeat until break continue exit function procedure and or not div mod true false".split(" "));
+const pasKeywords = new Set("program const type var integer longint int64 qword boolean real char string record array begin end if then else for to downto do while repeat until uses with case of break continue exit function procedure and or not div mod true false".split(" "));
 
 let events = [];
 let steps = [];
@@ -1759,11 +2274,27 @@ let playback = null;
 let activeLine = -1;
 let activeFault = null;
 let selectedStorage = null;
-let highlightedMatrix = null;
+const matrixView = {viewport: ui.matrix, caption: ui["matrix-caption"], region: ui["matrix-region"], note: ui["matrix-note"]};
+const structureViews = new Map();
 let mirror = [];
-let activeLanguage = "c";
+let playgroundExample = null;
+let activity = null;
+let catalog = null;
+let studyMode = "exercicios";
+let studyPreview = null;
+let contentRequest = null;
+const stackCards = new Map();
+let previousStackTop = null;
+let runCheck = null;
+let renderedOutput = null;
+let expectedOutput = null;
+let visualZoom = 100;
+const frameNumbers = new Map();
+const crtColors = ["", "#263d9e", "#207941", "#247c82", "#9a2929", "#7b307c", "#8b561f", "#b9c0cc", "#585e6f", "#7291ed", "#7bdc94", "#72d9e1", "#f18888", "#e283ea", "#f5dc78", "#f0f4fd"];
+let fileName = "";
+let savedSource = "";
 let fileRequest = 0;
-const drafts = new Map();
+let stepListPosition = -1;
 
 function node(tag, className, content) {
   const element = document.createElement(tag);
@@ -1774,27 +2305,36 @@ function node(tag, className, content) {
 
 function textValue(value) {
   if (value === null || value === undefined) return "·";
+  if (value?.fields) return value.fields.map(([name, item]) => name + ": " + textValue(item)).join(" · ");
   return typeof value === "boolean" ? (value ? "true" : "false") : String(value);
 }
 
-function sourceTokens(line, language) {
-  const pascal = language === "pascal";
-  const pattern = pascal
-    ? /\/\/.*|\{[^}]*\}|\(\*.*?\*\)|'(?:''|[^'])*'|\b\d+\b|\b[A-Za-z_]\w*\b/g
-    : /\/\/.*|\/\*.*?\*\/|"(?:\\.|[^"\\])*"|^\s*#\s*\w+|\b\d+\b|\b[A-Za-z_]\w*\b/g;
-  const keywords = pascal ? pasKeywords : cKeywords;
+function recordDiagram(value) {
+  const list = node("dl", "record-diagram");
+  for (const [name, item] of value.fields) {
+    const line = node("div", "record-field");
+    const field = node("dd");
+    field.append(item?.fields ? recordDiagram(item) : textValue(item));
+    line.append(node("dt", null, name), field);
+    list.append(line);
+  }
+  return list;
+}
+
+function sourceTokens(line) {
+  const pattern = /\/\/.*|\{[^}]*\}|\(\*.*?\*\)|'(?:''|[^'])*'|\b\d+\b|\b[A-Za-z_]\w*\b/g;
   return [...line.matchAll(pattern)].map(match => {
     const word = match[0];
-    const kind = word.startsWith("//") || word.startsWith("/*") || word.startsWith("{") || word.startsWith("(*") ? "comment"
-      : word.startsWith("'") || word.startsWith('"') ? "string"
+    const kind = word.startsWith("//") || word.startsWith("{") || word.startsWith("(*") ? "comment"
+      : word.startsWith("'") ? "string"
       : /^\d/.test(word) ? "number"
-      : keywords.has(pascal ? word.toLowerCase() : word) || word.trimStart().startsWith("#") ? "keyword" : null;
+      : pasKeywords.has(word.toLowerCase()) ? "keyword" : null;
     return {start: match.index, end: match.index + word.length, kind};
   });
 }
 
 function fillLine(element, text, fault) {
-  const ranges = sourceTokens(text, ui.language.value).filter(token => token.kind);
+  const ranges = sourceTokens(text).filter(token => token.kind);
   const start = fault ? fault.col - 1 : -1;
   const end = fault ? Math.max(start + 1, (fault.endCol ?? fault.col + 1) - 1) : -1;
   const points = [...new Set([0, text.length, ...ranges.flatMap(range => [range.start, range.end]), ...(start >= 0 && start < text.length ? [start, Math.min(end, text.length)] : [])])].sort((a, b) => a - b);
@@ -1864,17 +2404,34 @@ function markLine(at, fault) {
 }
 
 function blankState() {
-  return {bindings: new Map(), stores: new Map(), traversal: new Map(), regions: new Map(), bestRegions: new Map(), output: ""};
+  return {bindings: new Map(), stores: new Map(), traversal: new Map(), regions: new Map(), bestRegions: new Map(), frames: new Map(), returned: new Map(), mainFrame: null, frameOutputs: new Map(), outputRoot: null, output: ""};
 }
 
 function cloneState(state) {
-  return {bindings: new Map(state.bindings), stores: new Map(state.stores), traversal: new Map(state.traversal), regions: new Map(state.regions), bestRegions: new Map(state.bestRegions), output: state.output};
+  return {bindings: new Map(state.bindings), stores: new Map(state.stores), traversal: new Map(state.traversal), regions: new Map(state.regions), bestRegions: new Map(state.bestRegions), frames: new Map(state.frames), returned: new Map(state.returned), mainFrame: state.mainFrame, frameOutputs: new Map(state.frameOutputs), outputRoot: state.outputRoot, output: state.output};
+}
+
+function bindingValue(binding, state) {
+  const value = state.stores.get(binding.storage);
+  return binding.offset === null ? value : value?.[binding.offset];
 }
 
 function applyEvent(state, event) {
+  if (event.returnFrame) {
+    const {id, value} = event.returnFrame;
+    const frame = state.frames.get(id);
+    if (frame) {
+      const bindings = [...state.bindings.values()].filter(item => item.frame === id || (frame.entryPoint && item.frame === 0));
+      const values = bindings.map(binding => ({binding, value: bindingValue(binding, state)}));
+      state.returned.set(id, {...frame, values, result: value, returnedAt: event});
+      state.frames.delete(id);
+    }
+  }
   for (const change of event.changes ?? []) {
     if (change.op === "bind") state.bindings.set(change.binding.id, change.binding);
-    if (change.op === "storage") state.stores.set(change.id, change.value);
+    if (change.op === "storage" || (change.op === "replace" && state.stores.has(change.id))) {
+      state.stores.set(change.id, change.value);
+    }
     if (change.op === "remove") {
       const binding = state.bindings.get(change.id);
       state.bindings.delete(change.id);
@@ -1886,6 +2443,7 @@ function applyEvent(state, event) {
       }
     }
     if (change.op === "set") {
+      if (!state.stores.has(change.id)) continue;
       if (change.offset === null) state.stores.set(change.id, change.value);
       else {
         const values = state.stores.get(change.id).slice();
@@ -1904,7 +2462,20 @@ function applyEvent(state, event) {
     const best = state.bestRegions.get(region.storage);
     if (region.status === "valid" && (!best || region.size > best.size)) state.bestRegions.set(region.storage, region);
   }
-  state.output += event.output ?? "";
+  if (event.callFrame) {
+    const callFrame = event.callFrame.entryPoint ? {...event.callFrame, name: "Programa principal"} : event.callFrame;
+    state.frames.set(callFrame.id, callFrame);
+    if (callFrame.entryPoint) state.mainFrame = callFrame;
+  }
+  if (event.outputReset) {
+    state.output = "";
+    state.outputRoot = null;
+  }
+  if (event.output) {
+    state.output += event.output;
+    state.outputRoot = {event, previous: state.outputRoot};
+    state.frameOutputs.set(event.frame, {event, previous: state.frameOutputs.get(event.frame)});
+  }
 }
 
 const checkpointInterval = 80;
@@ -1983,10 +2554,9 @@ function markMatrixAxes(matrix, row, column, width) {
   }
 }
 
-function markRegion(grid, region, bounds, width) {
+function markRegion(grid, region, bounds, width, caption) {
   for (const cell of grid.regionCells) delete cell.dataset.window;
   grid.regionCells = [];
-  const caption = ui["matrix-region"];
   caption.hidden = !region;
   if (!region) return;
   const {row, column, size, status} = region;
@@ -2005,15 +2575,8 @@ function markRegion(grid, region, bounds, width) {
     " · (" + row + ", " + column + ") a (" + (row + size - 1) + ", " + (column + size - 1) + ")";
 }
 
-function renderMatrix(item, state, step) {
-  ui["matrix-empty"].hidden = Boolean(item);
-  ui["matrix-wrap"].hidden = !item;
-  if (!item) {
-    ui.matrix.replaceChildren();
-    highlightedMatrix = null;
-    return;
-  }
-  const values = state.stores.get(item.storage);
+function renderMatrix(item, values, state, step, view) {
+  let grid = view.grid;
   const {bounds} = item.type;
   const matrix = bounds.length === 2;
   const width = bounds.at(-1).hi - bounds.at(-1).lo + 1;
@@ -2026,11 +2589,11 @@ function renderMatrix(item, state, step) {
   const invalid = latest?.target.invalid;
   const best = matrix && step?.kind === "finish" ? state.bestRegions.get(item.storage) : null;
   const region = matrix ? (best ? {...best, status: "best"} : state.regions.get(item.storage)) : null;
-  ui["matrix-caption"].textContent = title;
-  ui["matrix-note"].hidden = !invalid;
-  if (invalid) ui["matrix-note"].textContent = "Tentativa de acesso ao índice " + latest.target.indices.join(", ") + ".";
+  view.caption.textContent = title;
+  view.note.hidden = !invalid;
+  if (invalid) view.note.textContent = "Tentativa de acesso ao índice " + latest.target.indices.join(", ") + ".";
   const key = item.storage + "|" + tableName + "|" + bounds.map(bound => bound.lo + ":" + bound.hi).join(";");
-  if (highlightedMatrix?.key !== key) {
+  if (grid?.key !== key) {
     const table = node("table", "matrix");
     table.setAttribute("aria-label", tableName);
     const header = table.createTHead().insertRow();
@@ -2055,28 +2618,31 @@ function renderMatrix(item, state, step) {
       }
       for (let column = 0; column < width; column++) cells.push(tableRow.insertCell());
     }
-    ui.matrix.replaceChildren(table);
-    highlightedMatrix = {
+    view.viewport.replaceChildren(table);
+    view.grid = grid = {
       key, cells, leftHeaders, topHeaders, values: null, active: [], regionCells: [],
       row: -1, column: -1, rowCells: [], columnCells: [], axisHeaders: []
     };
   }
-  markRegion(highlightedMatrix, region, bounds, width);
+  markRegion(grid, region, bounds, width, view.region);
   const [rowAxis = -1, columnAxis = -1] = best ? [] : matrixAxes(item, state, step, latest?.target);
-  markMatrixAxes(highlightedMatrix, rowAxis, columnAxis, width);
-  const {cells, leftHeaders, topHeaders, active} = highlightedMatrix;
+  markMatrixAxes(grid, rowAxis, columnAxis, width);
+  const {cells, leftHeaders, topHeaders, active} = grid;
   for (const element of active) {
     element.classList.remove("is-read", "is-write", "is-error", "header-error");
     element.removeAttribute("aria-label");
   }
   active.length = 0;
-  if (values !== highlightedMatrix.values) {
+  if (values !== grid.values) {
     cells.forEach((cell, index) => {
       const value = values[index];
-      cell.textContent = textValue(value);
+      if (value?.fields) {
+        cell.classList.add("record-cell");
+        cell.replaceChildren(recordDiagram(value));
+      } else cell.textContent = textValue(value);
       cell.classList.toggle("undefined", value === null);
     });
-    highlightedMatrix.values = values;
+    grid.values = values;
   }
   const focus = step?.focus.filter(event => event.target.storage === item.storage) ?? [];
   const marked = new Map();
@@ -2096,10 +2662,14 @@ function renderMatrix(item, state, step) {
 
   const focused = cells[latest?.target.offset];
   if (focused) {
-    const viewport = ui.matrix;
+    const {viewport} = view;
     const left = focused.offsetLeft;
     if (left < viewport.scrollLeft || left + focused.offsetWidth > viewport.scrollLeft + viewport.clientWidth) {
       viewport.scrollLeft = left - viewport.clientWidth / 2;
+    }
+    const top = focused.offsetTop;
+    if (top < viewport.scrollTop || top + focused.offsetHeight > viewport.scrollTop + viewport.clientHeight) {
+      viewport.scrollTop = top - viewport.clientHeight / 2;
     }
   }
   if (invalid) {
@@ -2115,55 +2685,207 @@ function renderMatrix(item, state, step) {
   }
 }
 
-function visibleBindings(state, event) {
-  const visible = new Map();
-  for (const item of state.bindings.values()) {
-    if (item.frame === 0 || item.frame === event?.frame) visible.set(item.name, item);
-  }
-  return [...visible.values()];
-}
-
 function setText(id, content) {
   const element = ui[id];
   if (element.textContent !== content) element.textContent = content;
 }
 
-function normalizedOutput(value) {
-  return value.replaceAll("\r\n", "\n").replace(/\n$/, "");
+function outputContent(output) {
+  const chunks = [];
+  for (let chunk = output; chunk; chunk = chunk.previous) chunks.push(chunk.event);
+  const fragment = document.createDocumentFragment();
+  for (const event of chunks.reverse()) {
+    if (event.background) {
+      const span = node("span", "terminal-color", event.output);
+      span.style.backgroundColor = crtColors[event.background];
+      if (event.background > 6) span.classList.add("terminal-color-light");
+      fragment.append(span);
+    } else fragment.append(event.output);
+  }
+  return fragment;
+}
+
+function stackValues(values, expanded) {
+  const list = node("dl", "variables");
+  const records = new Map();
+  for (const {binding, value} of values) {
+    if (binding.type.kind === "scalar" && binding.label.includes(".")) {
+      const [name, ...path] = binding.label.split(".");
+      if (!records.has(name)) records.set(name, {fields: []});
+      records.get(name).fields.push([path.join("."), value]);
+      continue;
+    }
+    const field = node("div", "variable");
+    const sizes = binding.type.bounds?.map(({lo, hi}) => hi - lo + 1);
+    const displayed = sizes ? (sizes.length === 1 ? sizes[0] + " células" : sizes.join(" × ")) : textValue(value);
+    const origin = binding.parameter?.origin;
+    const description = displayed + (origin ? " · ref. " + origin : "");
+    const cell = node("dd");
+    if (sizes && Array.isArray(value)) {
+      const details = node("details", "frame-array");
+      details.dataset.array = binding.id;
+      details.append(node("summary", null, description));
+      const fill = () => {
+        if (!details.open || details.lastElementChild.tagName === "PRE") return;
+        const width = sizes.at(-1);
+        const rows = [];
+        for (let offset = 0; offset < value.length; offset += width) {
+          rows.push(value.slice(offset, offset + width).map(textValue).join("  "));
+        }
+        details.append(node("pre", null, rows.join("\n")));
+      };
+      details.open = expanded.has(String(binding.id));
+      fill();
+      details.addEventListener("toggle", fill);
+      cell.append(details);
+    } else cell.textContent = description;
+    field.append(node("dt", null, binding.label), cell);
+    list.append(field);
+  }
+  for (const [name, record] of records) {
+    const field = node("div", "variable variable-record");
+    const cell = node("dd");
+    cell.append(recordDiagram(record));
+    field.append(node("dt", null, name), cell);
+    list.append(field);
+  }
+  return list;
+}
+
+function renderStack(state) {
+  const active = [...state.frames.values()].reverse();
+  const history = [...state.returned.values()].reverse();
+  const live = new Map();
+  for (const binding of state.bindings.values()) {
+    const frame = binding.frame || state.mainFrame?.id;
+    if (!live.has(frame)) live.set(frame, []);
+    live.get(frame).push({binding, value: bindingValue(binding, state)});
+  }
+  const keep = new Set([...active, ...history].map(frame => frame.id));
+  for (const [id, card] of stackCards) {
+    if (keep.has(id)) continue;
+    card.element.remove();
+    stackCards.delete(id);
+  }
+  const top = active[0]?.id ?? null;
+  const list = ui["stack-frames"];
+  ui["stack-empty"].hidden = keep.size > 0;
+  [...active, ...history].forEach((frame, index) => {
+    let card = stackCards.get(frame.id);
+    if (!card) {
+      const element = node("li", "stack-card");
+      element.dataset.frame = frame.id;
+      const details = node("details");
+      details.open = true;
+      const summary = node("summary", "stack-frame");
+      const badge = node("span", "stack-meta");
+      summary.append(node("span", "stack-name", frame.name), node("span", "call-number", frameNumbers.has(frame.id) ? "Chamada " + frameNumbers.get(frame.id) : ""), badge);
+      const body = node("div", "stack-values");
+      details.append(summary, body);
+      element.append(details);
+      card = {element, body, badge};
+      stackCards.set(frame.id, card);
+    }
+    const status = frame.returnedAt ? "returned" : frame.id === top ? "active" : "stacked";
+    card.element.dataset.state = status;
+    card.badge.textContent = status === "returned" ? "Encerrado" : status === "active" ? "Em execução" : "Aguardando retorno";
+    if (list.children[index] !== card.element) list.insertBefore(card.element, list.children[index] ?? null);
+    if (status !== "returned" || card.returnedAt !== frame.returnedAt) {
+      const values = frame.values ?? live.get(frame.id) ?? [];
+      const expanded = new Set([...card.body.querySelectorAll(".frame-array[open]")].map(element => element.dataset.array));
+      const previousOpen = card.body.querySelector(".stack-frame-output")?.scrollTop ?? 0;
+      const body = stackValues(values, expanded);
+      const output = state.frameOutputs.get(frame.id);
+      const content = [body];
+      if (frame.result !== undefined) content.push(node("p", "stack-result", "Retorno · " + textValue(frame.result)));
+      if (output) {
+        const pre = node("pre", "output stack-frame-output");
+        pre.setAttribute("aria-label", "Saída de " + frame.name);
+        pre.append(outputContent(output));
+        content.push(node("h3", "stack-output-label", "Saída"), pre);
+      }
+      if (!values.length && !output && frame.result === undefined) content.push(node("p", "empty", "Sem valores neste quadro."));
+      card.body.replaceChildren(...content);
+      const transcript = card.body.querySelector(".stack-frame-output");
+      if (transcript) transcript.scrollTop = previousOpen;
+      card.returnedAt = frame.returnedAt;
+    }
+  });
+  if (top !== null && previousStackTop !== top) {
+    list.scrollTop = 0;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stackCards.get(top)?.element.animate([{transform: "translateY(-4px)"}, {transform: "translateY(0)"}], {duration: 140});
+    }
+  }
+  previousStackTop = top;
+  const output = state.outputRoot;
+  ui.output.hidden = !output;
+  ui["output-empty"].hidden = Boolean(output);
+  if (renderedOutput !== output?.event) {
+    renderedOutput = output?.event;
+    ui.output.replaceChildren(outputContent(output));
+  }
+}
+
+function renderAllStructures(structures, state, step) {
+  for (const [storage, view] of structureViews) {
+    if (structures.has(storage)) continue;
+    view.card.remove();
+    structureViews.delete(storage);
+  }
+  for (const [storage, {binding, value, owner}] of structures) {
+    let view = structureViews.get(storage);
+    if (!view) {
+      const card = node("article", "structure-card");
+      const caption = node("h3", "matrix-caption");
+      const viewport = node("div", "structure-grid");
+      const region = node("p", "matrix-region");
+      const note = node("p", "matrix-note");
+      card.append(caption, viewport, region, note);
+      view = {card, caption, viewport, region, note};
+      structureViews.set(storage, view);
+      ui["all-structures"].append(card);
+    }
+    renderMatrix(owner ? {...binding, label: owner + " · " + binding.label} : binding, value, state, step, view);
+  }
 }
 
 function renderState(event, manual) {
   const state = stateAt(event?.end ?? -1);
-  const bindings = visibleBindings(state, event);
+  renderStack(state);
   const arrays = new Map();
-  for (const item of bindings) if (item.type.kind === "array") arrays.set(item.storage, item);
-  const recentStorage = [...state.traversal.keys()].at(-1);
-  if (recentStorage && !arrays.has(recentStorage)) {
-    const suspended = [...state.bindings.values()].find(item => item.storage === recentStorage && item.type.kind === "array");
-    if (suspended) arrays.set(suspended.storage, suspended);
+  for (const binding of state.bindings.values()) {
+    if (binding.type.kind === "array" && !arrays.has(binding.storage)) {
+      arrays.set(binding.storage, {binding, value: bindingValue(binding, state)});
+    }
   }
-  const selected = renderStructureOptions([...arrays.values()], event, manual);
-  renderMatrix(selected, state, event);
-
-  const scalars = bindings.filter(item => item.type.kind === "scalar");
-  ui["vars-empty"].hidden = scalars.length > 0;
-  ui.variables.replaceChildren(...scalars.map(item => {
-    const stored = state.stores.get(item.storage);
-    const value = item.offset === null ? stored : stored?.[item.offset];
-    const field = node("div", "variable");
-    field.append(node("dt", null, item.label), node("dd", null, textValue(value)));
-    return field;
-  }));
-  ui["output-empty"].hidden = Boolean(state.output);
-  ui.output.hidden = !state.output;
-  setText("output", state.output);
-  const compare = ui["compare-output"].checked && executionStatus === "complete" && position === steps.length - 1;
+  const selected = renderStructureOptions([...arrays.values()].map(item => item.binding), event, manual);
+  const fullscreen = ui.fullscreen.open;
+  const showAll = fullscreen && (arrays.size > 0 || state.returned.size > 0);
+  if (showAll) {
+    for (const frame of state.returned.values()) {
+      for (const item of frame.values) {
+        if (item.binding.type.kind === "array" && !arrays.has(item.binding.storage)) {
+          arrays.set(item.binding.storage, {...item, owner: frame.name});
+        }
+      }
+    }
+  }
+  const all = showAll && arrays.size > 0;
+  ui["all-structures"].hidden = !all;
+  ui["matrix-viewport"].hidden = all;
+  ui["matrix-empty"].hidden = Boolean(selected);
+  ui["matrix-wrap"].hidden = !selected;
+  if (all) renderAllStructures(arrays, state, event);
+  else if (selected) renderMatrix(selected, arrays.get(selected.storage).value, state, event, matrixView);
+  const finished = executionStatus === "complete" && position === steps.length - 1;
+  ui["output-panel"].hidden = fullscreen && (!finished || !state.output);
+  const compare = runCheck && finished;
   ui.comparison.hidden = !compare;
   if (compare) {
-    const expected = normalizedOutput(ui.expected.value);
-    const equal = normalizedOutput(state.output) === expected;
+    const equal = checkOutput(state.output, runCheck.expected, true);
     ui.comparison.classList.toggle("mismatch", !equal);
-    setText("comparison", equal ? "Igual à saída esperada." : "Difere da saída esperada: " + (expected || "(vazia)"));
+    setText("comparison", equal ? "Passou no caso testado." : "A saída diverge neste caso. Revise a entrada e os passos da execução.");
   }
 }
 
@@ -2174,21 +2896,40 @@ function renderControls() {
   ui.status.dataset.tone = busy ? "running" : completed ? "success" : fault ? "error" : "idle";
   setText("status", busy ? "Executando" : completed ? "Concluído" : fault ? diagnostics[executionStatus] : executionStatus === "changed" ? "Código ou entrada alterados" : "Pronto");
   ui["jump-error"].hidden = !fault || position === steps.length - 1;
-  ui.run.hidden = busy;
+  const awaiting = Boolean(contentRequest);
+  const canExecute = !busy && !awaiting && Boolean(ui.source.value.trim());
+  ui["run-all"].disabled = !canExecute;
+  ui["run-all"].hidden = busy;
+  ui["clear-code"].disabled = busy || awaiting;
+  const customInput = activity?.caso && ui.input.value !== activity.caso.entrada;
+  ui["restore-input"].hidden = !customInput;
+  ui["restore-input"].disabled = busy;
   ui.cancel.hidden = !busy;
-  ui.language.disabled = busy;
-  ui["open-file"].disabled = busy;
-  ui.source.readOnly = busy;
-  ui.input.readOnly = busy;
+  const hosted = location.protocol !== "file:";
+  for (const id of ["book-open", "exercise-open", "exam-open"]) {
+    ui[id].hidden = !hosted;
+    ui[id].disabled = busy;
+  }
+  ui["playground-open"].disabled = busy;
+  setText("file-name", fileName);
+  setText("book-current", activity ? "Solução · " + activity.titulo : playgroundExample ? "Exemplo do livro · " + playgroundExample.titulo : "");
+  ui["open-file"].disabled = busy || awaiting;
+  ui["save-file"].disabled = awaiting || !ui.source.value;
+  ui.source.readOnly = busy || awaiting;
+  ui.input.readOnly = busy || awaiting;
   ui.previous.disabled = busy || position < 1;
   ui.next.disabled = busy || position >= steps.length - 1;
-  ui.play.disabled = busy || steps.length < 2;
+  ui.play.disabled = !canExecute || (steps.length === 1);
   ui["timeline-range"].disabled = busy || steps.length < 2;
   ui["timeline-range"].max = Math.max(0, steps.length - 1);
   ui["timeline-range"].value = Math.max(0, position);
   setText("step-count", Math.max(0, position + 1) + " / " + steps.length);
   ui.play.classList.toggle("is-playing", playback !== null);
   setText("play-label", playback === null ? "Reproduzir" : "Pausar");
+  ui["all-steps"].hidden = steps.length === 0;
+  ui["expected-panel"].hidden = expectedOutput === null;
+  ui.expected.value = expectedOutput ?? "";
+  renderStepList();
 }
 
 function render(manual = false) {
@@ -2197,19 +2938,18 @@ function render(manual = false) {
   markLine(event?.at, fault);
   renderState(event, manual);
   renderControls();
-  setText("event-kind", fault ? diagnostics[event.category] : eventLabels[event?.kind] ?? "Evento");
-  const detail = event?.message ?? (executionStatus === "running" ? "Registrando os passos." : "Execute o código para explorar os passos.");
-  const location = fault && event.at ? "Linha " + event.at.line + ", coluna " + event.at.col + ". " : "";
+  setText("event-kind", fault ? diagnostics[event.category] : eventLabels[event?.kind] ?? "");
+  const detail = event?.message ?? (executionStatus === "running" ? "Registrando os passos." : "Carregue um código e selecione Reproduzir.");
+  const location = event?.at ? "Linha " + event.at.line + (fault ? ", coluna " + event.at.col : "") + " · " : "";
+  setText("step-headline", event ? "Passo " + (position + 1) + " · " + (event.headline ?? event.message) : detail);
+  setText("current-title", event ? "Passo atual · " + (position + 1) : "Passo atual");
   setText("event-message", location + detail);
   ui["event-detail"].classList.toggle("fault", fault);
   const details = event?.details ?? [];
-  const showDetails = details.length > 1 && details.join(" ") !== event?.message;
-  ui["step-details"].hidden = !showDetails;
-  ui["step-operations"].replaceChildren();
-  if (showDetails) {
-    const concise = details.length > 20 ? [...details.slice(0, 8), "… " + (details.length - 20) + " operações intermediárias …", ...details.slice(-12)] : details;
-    ui["step-operations"].replaceChildren(...concise.map(message => node("li", null, message)));
-  }
+  const distinct = [...new Set(details.filter(message => message !== detail))];
+  ui["step-operations"].replaceChildren(...distinct.slice(0, 24).map(message => node("li", null, message)));
+  ui["step-operations"].hidden = distinct.length === 0;
+
 }
 
 function stopPlayback() {
@@ -2223,7 +2963,7 @@ function seek(next) {
 }
 
 function startPlayback() {
-  if (steps.length < 2) return;
+  if (steps.length < 2 || playback !== null) return;
   if (position === steps.length - 1) seek(0);
   playback = window.setInterval(() => {
     if (position + 1 >= steps.length - 1) stopPlayback();
@@ -2245,33 +2985,53 @@ function clearRun(status = "idle") {
   stopPlayback();
   closeWorker();
   executionStatus = status;
+  runCheck = null;
   events = [];
   steps = [];
   position = -1;
   selectedStorage = null;
+  frameNumbers.clear();
+  ui["step-list"].replaceChildren();
+  stepListPosition = -1;
   checkpoints = new Map();
 }
 
-function finishRun(status, preview) {
+function finishRun(status, action) {
   closeWorker();
   executionStatus = status;
   indexHistory();
+  const counts = new Map();
+  const calls = [];
+  for (const {callFrame} of events) {
+    if (!callFrame || callFrame.entryPoint) continue;
+    const count = (counts.get(callFrame.name) ?? 0) + 1;
+    counts.set(callFrame.name, count);
+    calls.push({callFrame, count});
+  }
+  for (const {callFrame, count} of calls) {
+    if (counts.get(callFrame.name) > 1) frameNumbers.set(callFrame.id, count);
+  }
   steps = buildPlaybackSteps(events);
-  const active = preview && status === "complete" ? steps.findIndex(step => step.targets.length) : -1;
-  position = status === "complete" ? Math.max(0, active) : steps.length - 1;
+  position = action === "play" && steps.length ? 0 : steps.length - 1;
   render();
+  if (action === "play") startPlayback();
 }
 
 function stopRun(category, message) {
   if (!worker && executionStatus !== "running") return;
   const last = events.at(-1);
   events.push({kind: "diagnostic", at: last?.at, frame: last?.frame ?? 0, category, message});
-  finishRun(category, false);
+  finishRun(category, "all");
 }
 
-function runCode(preview = false) {
+function runCode(action = "play") {
+  if (contentRequest || worker || !ui.source.value.trim()) return;
   clearRun("running");
+  if (activity?.caso && ui.input.value === activity.caso.entrada) {
+    runCheck = {expected: activity.caso.saida};
+  }
   render();
+  if (!ui.fullscreen.open) ui["visual-panel"].scrollIntoView({block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
   try {
     if (canLoadWorkerFile) {
       worker = new Worker("worker.js");
@@ -2283,62 +3043,267 @@ function runCode(preview = false) {
     }
     worker.onmessage = ({data}) => {
       if (data.events) events.push(...data.events);
-      if (data.status) finishRun(data.status, preview);
+      if (data.status) finishRun(data.status, action);
     };
     worker.onerror = () => stopRun("internal", "O navegador interrompeu o processo de simulação.");
     workerTimeout = setTimeout(() => stopRun("limit", "A simulação atingiu o limite de tempo."), 8000);
-    worker.postMessage({source: ui.source.value, input: ui.input.value, language: ui.language.value});
+    worker.postMessage({source: ui.source.value, input: ui.input.value, language: "pascal"});
   } catch {
     stopRun("internal", "O navegador não conseguiu iniciar o processo de simulação.");
   }
 }
 
-function saveDraft() {
-  const draft = drafts.get(activeLanguage);
-  Object.assign(draft, {source: ui.source.value, input: ui.input.value, expected: ui.expected.value, compare: ui["compare-output"].checked, io: ui.io.open});
+function renderStepList() {
+  if (!ui["all-steps"].open || !steps.length) return;
+  const list = ui["step-list"];
+  if (!list.childElementCount) {
+    const rows = document.createDocumentFragment();
+    steps.forEach((step, index) => {
+      const item = node("li");
+      const label = (step.at?.line ? "Linha " + step.at.line + " · " : "") + step.message;
+      const button = node("button", "step-link", label);
+      button.type = "button";
+      button.dataset.step = index;
+      item.append(button);
+      rows.append(item);
+    });
+    list.append(rows);
+  }
+  list.children[stepListPosition]?.firstChild.removeAttribute("aria-current");
+  list.children[position]?.firstChild.setAttribute("aria-current", "step");
+  stepListPosition = position;
 }
 
 function showFileStatus(message, error = false) {
-  ui["file-status"].hidden = !message;
   ui["file-status"].classList.toggle("error", error);
   setText("file-status", message);
 }
 
-function activateDraft(language) {
+function loadCode(source = "", input = "", name = "", expected = null) {
   clearRun();
-  const fresh = !drafts.has(language);
-  if (fresh) {
-    drafts.set(language, {source: defaultPrograms[language], savedSource: defaultPrograms[language], name: "", input: "", expected: "", compare: false, io: false});
-  }
-  const draft = drafts.get(language);
-  activeLanguage = language;
-  ui.language.value = language;
-  ui.source.value = draft.source;
-  ui.input.value = draft.input;
-  ui.expected.value = draft.expected;
-  ui["compare-output"].checked = draft.compare;
-  ui.expected.hidden = !draft.compare;
-  ui.io.open = draft.io;
+  fileName = name;
+  savedSource = source;
+  ui.source.value = source;
+  ui.input.value = input;
+  expectedOutput = expected;
+  ui.io.open = Boolean(input) || expected !== null;
   ui.source.scrollTop = 0;
   ui.source.scrollLeft = 0;
-  showFileStatus(draft.name);
+  showFileStatus("");
   colorCode();
   render();
-  if (fresh) runCode(true);
+}
+
+function downloadFile(source, name) {
+  const url = URL.createObjectURL(new Blob([source], {type: "text/plain;charset=utf-8"}));
+  const link = node("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadSourceFile() {
+  if (!ui.source.value) return;
+  fileName ||= "programa.pas";
+  downloadFile(ui.source.value, fileName);
+  savedSource = ui.source.value;
+  setText("file-name", fileName);
+}
+
+function confirmReplacement(action) {
+  if (!ui.source.value || ui.source.value === savedSource) return true;
+  const dialog = ui["replace-code"];
+  if (dialog.open) return false;
+  stopPlayback();
+  renderControls();
+  setText("replace-question", "Deseja salvar o código antes de " + action + "?");
+  return new Promise(resolve => {
+    const controller = new AbortController();
+    const {signal} = controller;
+    function close(choice) {
+      controller.abort();
+      dialog.close();
+      if (choice === "save") downloadSourceFile();
+      resolve(choice === "save" || choice === "discard");
+    }
+    dialog.addEventListener("submit", event => {
+      event.preventDefault();
+      close(event.submitter?.value);
+    }, {signal});
+    dialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      close("cancel");
+    }, {signal});
+    dialog.showModal();
+  });
+}
+
+function leaveActivity() {
+  contentRequest?.abort();
+  contentRequest = null;
+  activity = null;
+  playgroundExample = null;
+}
+
+async function openPlayground() {
+  if (!await confirmReplacement("abrir o Playground vazio")) return;
+  leaveActivity();
+  loadCode();
+}
+
+function listStudyItems() {
+  const term = ui["study-search"].value.trim().toLowerCase();
+  const verified = ui["study-verified"].checked;
+  const items = catalog?.atividades.filter(item =>
+    item.modo === studyMode && (!verified || item.solucao || item.questoes) &&
+    (item.titulo + " " + item.id).toLowerCase().includes(term)
+  ) ?? [];
+  setText("study-count", items.length + (items.length === 1 ? " atividade" : " atividades"));
+  const fragment = document.createDocumentFragment();
+  for (const {id, titulo, solucao, questoes, aviso} of items) {
+    const row = node("li");
+    const button = node("button", null);
+    button.type = "button";
+    button.dataset.id = id;
+    button.setAttribute("aria-pressed", String(studyPreview?.id === id));
+    button.append(node("span", null, titulo), node("span", "empty", solucao ? "Solução verificada" : questoes ? (aviso ? "Soluções parciais" : "Soluções por questão") : "Enunciado"));
+    row.append(button);
+    fragment.append(row);
+  }
+  ui["study-list"].replaceChildren(fragment);
+}
+
+async function openStudy(nextMode) {
+  studyMode = nextMode;
+  studyPreview = null;
+  ui["study-preview"].hidden = true;
+  ui["study-search"].value = "";
+  ui["study-list"].replaceChildren();
+  setText("study-count", "");
+  setText("study-title", nextMode === "prova" ? "Provas" : "Exercícios");
+  setText("study-status", "Carregando catálogo…");
+  ui.study.showModal();
+  try {
+    catalog ??= await fetchActivityData("catalogo");
+    if (!ui.study.open || studyMode !== nextMode) return;
+    listStudyItems();
+    setText("study-status", "Escolha uma atividade.");
+  } catch {
+    setText("study-status", "O catálogo não pôde ser carregado.");
+  }
+}
+
+async function previewStudy(id) {
+  contentRequest?.abort();
+  const request = new AbortController();
+  contentRequest = request;
+  studyPreview = null;
+  ui["study-preview"].hidden = true;
+  setText("study-status", "Carregando enunciado…");
+  try {
+    const data = await fetchActivityData(id, request.signal);
+    if (request.signal.aborted || !ui.study.open) return;
+    studyPreview = data;
+    setText("study-status", "");
+    setText("study-name", data.titulo);
+    setText("study-reference", data.referencia);
+    setText("study-statement", data.enunciado);
+    const questions = (data.questoes ?? []).map((question, index) => {
+      const button = node("button", "button button-primary", "Abrir questão " + (index + 1));
+      button.type = "button";
+      button.addEventListener("click", () => previewStudy(question));
+      return button;
+    });
+    ui["study-questions"].replaceChildren(...questions);
+    ui["study-questions"].hidden = questions.length === 0;
+    setText("study-solution-status", data.aviso ?? (data.solucao || questions.length ? "" :
+      "Enunciado para consulta. Solução verificada indisponível."));
+    ui["study-import"].hidden = !data.solucao;
+    ui["study-preview"].hidden = false;
+    ui["study-source"].hidden = !data.fonteUrl;
+    if (data.fonteUrl) ui["study-source"].href = data.fonteUrl;
+    for (const button of ui["study-list"].querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.id === id));
+    }
+  } catch {
+    if (!request.signal.aborted) setText("study-status", "O enunciado não pôde ser carregado.");
+  } finally {
+    if (contentRequest === request) contentRequest = null;
+  }
+}
+
+async function fetchStudySolution(selected, signal) {
+  const response = await fetch("conteudo/" + selected.solucao, {signal});
+  if (!response.ok) throw new Error("Código indisponível");
+  return response.text();
+}
+
+function showStudySolution(selected, source) {
+  leaveActivity();
+  activity = selected;
+  loadCode(source, selected.caso?.entrada ?? "", selected.id + ".pas", selected.caso?.saida ?? null);
+}
+
+async function loadLinkedExam() {
+  const exam = new URLSearchParams(location.search).get("prova");
+  if (location.protocol === "file:" || !/^\d{4}\.\d\.\d$/.test(exam ?? "")) return;
+  const request = new AbortController();
+  contentRequest = request;
+  renderControls();
+  try {
+    const selected = await fetchActivityData("prova-" + exam.replaceAll(".", "-"), request.signal);
+    if (!selected.solucao) throw new Error("Sem solução cadastrada");
+    const source = await fetchStudySolution(selected, request.signal);
+    if (!request.signal.aborted && contentRequest === request) {
+      contentRequest = null;
+      showStudySolution(selected, source);
+    }
+  } catch {
+    if (!request.signal.aborted) showFileStatus("A solução da prova não pôde ser carregada.", true);
+  } finally {
+    if (contentRequest === request) {
+      contentRequest = null;
+      renderControls();
+    }
+  }
+}
+
+async function importStudySolution() {
+  const selected = studyPreview;
+  if (!selected?.solucao || !await confirmReplacement("abrir a solução")) return;
+  const request = new AbortController();
+  contentRequest?.abort();
+  contentRequest = request;
+  ui["study-import"].disabled = true;
+  try {
+    const source = await fetchStudySolution(selected, request.signal);
+    if (!ui.study.open || studyPreview !== selected || request.signal.aborted) return;
+    contentRequest = null;
+    showStudySolution(selected, source);
+    ui.study.close();
+    ui.source.focus();
+  } catch {
+    if (!request.signal.aborted) setText("study-status", "A solução não pôde ser carregada.");
+  } finally {
+    if (contentRequest === request) contentRequest = null;
+    ui["study-import"].disabled = false;
+  }
 }
 
 function onProgramChange(refreshCode) {
   clearRun("changed");
-  saveDraft();
   if (refreshCode) colorCode();
   render();
 }
 
 async function openSourceFile(file) {
   const request = ++fileRequest;
-  const extension = /\.(c|pas|pp|p)$/i.exec(file.name);
+  const extension = /\.(pas|pp|p)$/i.exec(file.name);
   if (!extension) {
-    showFileStatus("Escolha um arquivo .c, .pas, .pp ou .p.", true);
+    showFileStatus("Escolha um arquivo Pascal (.pas, .pp ou .p).", true);
     return;
   }
   if (file.size > 160000) {
@@ -2352,46 +3317,94 @@ async function openSourceFile(file) {
     if (request === fileRequest) showFileStatus("O navegador não conseguiu ler esse arquivo.", true);
     return;
   }
-  if (request !== fileRequest) return;
+  if (request !== fileRequest || worker || contentRequest) return;
   if (source.length > 40000 || source.includes("\0")) {
     showFileStatus("Escolha um arquivo de texto com até 40.000 caracteres.", true);
     return;
   }
-  saveDraft();
-  const language = extension[1].toLowerCase() === "c" ? "c" : "pascal";
-  const draft = drafts.get(language);
-  if (draft && draft.source !== draft.savedSource && draft.source !== source) {
-    const label = language === "c" ? "C" : "Pascal";
-    if (!window.confirm("Substituir o código em " + label + " que tem alterações pendentes?")) return;
-  }
-  drafts.set(language, {source, savedSource: source, name: file.name, input: "", expected: "", compare: false, io: false});
-  activateDraft(language);
+  if (!await confirmReplacement("substituir")) return;
+  playgroundExample = null;
+  loadCode(source, activity ? ui.input.value : "", file.name, activity?.caso?.saida ?? null);
   ui.source.focus();
 }
 
-function downloadSourceFile() {
-  saveDraft();
-  const draft = drafts.get(activeLanguage);
-  const filename = draft.name || (activeLanguage === "c" ? "matriz.c" : "matriz.pas");
-  const url = URL.createObjectURL(new Blob([draft.source], {type: "text/plain;charset=utf-8"}));
-  const link = node("a");
-  link.href = url;
-  link.download = filename;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  draft.name = filename;
-  draft.savedSource = draft.source;
-  showFileStatus("Download iniciado: " + filename);
-}
-
-ui.run.addEventListener("click", () => runCode());
-ui.cancel.addEventListener("click", () => stopRun("cancelled", "Execução interrompida. Os passos já recebidos continuam disponíveis."));
-ui.language.addEventListener("change", () => {
-  saveDraft();
-  activateDraft(ui.language.value);
+installBookCatalog(ui, async example => {
+  if (worker || !await confirmReplacement("substituir")) return false;
+  leaveActivity();
+  playgroundExample = example;
+  loadCode(studentPascalSource(example.demo), example.entrada, example.id + ".pas", example.criterio ?? example.saida ?? null);
+  return true;
 });
+function changeZoom(value) {
+  visualZoom = Math.max(50, Math.min(175, value));
+  ui["visual-panel"].style.setProperty("--matrix-zoom", String(visualZoom / 100));
+  setText("zoom-reset", visualZoom + "%");
+  ui["zoom-out"].disabled = visualZoom === 50;
+  ui["zoom-in"].disabled = visualZoom === 175;
+}
+ui["zoom-out"].addEventListener("click", () => changeZoom(visualZoom - 25));
+ui["zoom-in"].addEventListener("click", () => changeZoom(visualZoom + 25));
+ui["zoom-reset"].addEventListener("click", () => changeZoom(100));
+ui["menu-toggle"].addEventListener("click", () => {
+  const toggle = ui["menu-toggle"];
+  toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+});
+ui["main-menu"].addEventListener("click", event => {
+  if (event.target.closest("button")) ui["menu-toggle"].setAttribute("aria-expanded", "false");
+});
+ui["fullscreen-open"].addEventListener("click", () => {
+  ui["fullscreen-transport"].append(ui["timeline-controls"]);
+  ui["visual-heading"].prepend(ui["step-headline"]);
+  ui["fullscreen-body"].append(ui["visual-panel"], ui["output-panel"]);
+  ui["fullscreen-close"].hidden = false;
+  ui.fullscreen.showModal();
+  render(true);
+});
+ui["fullscreen-close"].addEventListener("click", () => ui.fullscreen.close());
+ui.fullscreen.addEventListener("close", () => {
+  ui["timeline-panel"].append(ui["timeline-controls"], ui["step-headline"]);
+  ui["view-column"].append(ui["visual-panel"], ui["output-panel"]);
+  ui["fullscreen-close"].hidden = true;
+  ui["all-structures"].replaceChildren();
+  structureViews.clear();
+  render(true);
+  ui["fullscreen-open"].focus({preventScroll: true});
+});
+ui["playground-open"].addEventListener("click", openPlayground);
+ui["exercise-open"].addEventListener("click", () => openStudy("exercicios"));
+ui["exam-open"].addEventListener("click", () => openStudy("prova"));
+ui["study-search"].addEventListener("input", listStudyItems);
+ui["study-verified"].addEventListener("change", listStudyItems);
+ui["study-list"].addEventListener("click", event => {
+  const button = event.target.closest("[data-id]");
+  if (button) previewStudy(button.dataset.id);
+});
+ui["study-import"].addEventListener("click", importStudySolution);
+ui.study.addEventListener("close", () => {
+  if (ui.study.open) return;
+  contentRequest?.abort();
+  contentRequest = null;
+});
+ui["run-all"].addEventListener("click", () => {
+  if (steps.length) {
+    stopPlayback();
+    seek(steps.length - 1);
+  } else runCode("all");
+});
+ui["clear-code"].addEventListener("click", async () => {
+  if (!await confirmReplacement("limpar")) return;
+  playgroundExample = null;
+  leaveActivity();
+  loadCode();
+  ui.source.focus();
+});
+ui["restore-input"].addEventListener("click", () => {
+  if (!activity?.caso) return;
+  ui.input.value = activity.caso.entrada;
+  onProgramChange(false);
+  ui.input.focus();
+});
+ui.cancel.addEventListener("click", () => stopRun("cancelled", "Execução interrompida. Os passos já recebidos continuam disponíveis."));
 ui["open-file"].addEventListener("click", () => ui["source-file"].click());
 ui["source-file"].addEventListener("change", () => {
   const [file] = ui["source-file"].files;
@@ -2402,14 +3415,12 @@ ui["save-file"].addEventListener("click", downloadSourceFile);
 ui.source.addEventListener("input", () => onProgramChange(true));
 ui.source.addEventListener("scroll", syncScroll);
 ui.input.addEventListener("input", () => onProgramChange(false));
-ui["compare-output"].addEventListener("change", () => {
-  ui.expected.hidden = !ui["compare-output"].checked;
-  saveDraft();
-  render();
-});
-ui.expected.addEventListener("input", () => {
-  saveDraft();
-  render();
+ui["all-steps"].addEventListener("toggle", renderStepList);
+ui["step-list"].addEventListener("click", event => {
+  const button = event.target.closest("[data-step]");
+  if (!button) return;
+  stopPlayback();
+  seek(Number(button.dataset.step));
 });
 ui.structure.addEventListener("change", () => {
   selectedStorage = Number(ui.structure.value);
@@ -2428,7 +3439,8 @@ ui.next.addEventListener("click", () => {
   seek(position + 1);
 });
 ui.play.addEventListener("click", () => {
-  if (playback === null) startPlayback();
+  if (!steps.length) runCode();
+  else if (playback === null) startPlayback();
   else {
     stopPlayback();
     renderControls();
@@ -2445,13 +3457,30 @@ ui["jump-error"].addEventListener("click", () => {
 });
 ui.coverage.addEventListener("click", () => ui.guide.showModal());
 document.addEventListener("keydown", event => {
-  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !ui.guide.open && !worker) {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !document.querySelector("dialog[open]") && !worker) {
     event.preventDefault();
     runCode();
   }
 });
 
-activateDraft(activeLanguage);
+async function installLegacyExports() {
+  const drafts = await loadLegacyDrafts().catch(() => []);
+  for (const [key, draft] of drafts) {
+    if (typeof draft?.source !== "string" || !draft.source.trim() || key.endsWith("/c") || /\.c$/i.test(draft.name ?? "")) continue;
+    const name = draft.name || key.replaceAll("/", "-") + ".pas";
+    const button = node("button", "button", "Baixar " + name);
+    button.type = "button";
+    button.addEventListener("click", () => downloadFile(draft.source, name));
+    const item = node("li");
+    item.append(button);
+    ui["legacy-list"].append(item);
+  }
+  ui["legacy-drafts"].hidden = !ui["legacy-list"].childElementCount;
+}
+
+loadCode();
+loadLinkedExam();
+installLegacyExports();
 </script>
 </body>
 </html>

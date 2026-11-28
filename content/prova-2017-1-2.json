@@ -1,0 +1,15 @@
+{
+  "id": "prova-2017-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2017.1 · Prova 2",
+  "enunciado": "              Segunda Prova de Algoritmos e Estruturas de Dados I\n                                               17/05/2017\n\nPerguntas comuns e suas respostas:\n   • P: Tenho uma dúvida na questão tal.\n     R: A compreensão do enunciado faz parte da prova.\n   • P: Se eu consultar algum material próprio ou de algum colega, o que acontecerá comigo?\n     R: A prova é individual e sem consulta. Qualquer tentativa de fraude acarretará abertura de processo\n     administrativo na UFPR.\n   • P: O que será avaliado?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração dos tipos, os\n     nomes das variáveis, a indentação, uso equilibrado de comentários no código, a estruturação do código\n     utilizando funções e procedimentos e, evidentemente, a clareza.\nBoa prova!!\n\nQUESTÃO 1: (50 pontos) Escreva um procedimento em Pascal que particiona os elementos de\num vetor pelo seu valor médio, gerando dois outros vetores: o primeiro contendo os elementos que\ntenham valores menores que a média, e o segundo contendo os elementos com valores maiores ou iguais\nà média.\n   Por exemplo, o vetor v ilustrado abaixo gera como resultado os vetores v1 e v2, uma vez que a\nmédia dos elementos em v é 33.85.\n\n                                                           v1 10 15 3 7 14\n                            v 10 15 3 7 87 101 14\n                                                           v2 87 101\n\n\nObservações:\na) Considere que o tipo TpVetor já esteja definido:\n\n  const\n    MAX = 100;\n  type\n    TpVetor = array [1..MAX] of integer;\n\nb) Você deve obrigatoriamente utilizar uma função para calcular a média dos elementos do vetor.\nc) Não é necessário escrever o programa principal e procedimentos de leitura e escrita do(s) vetor(es).\nApenas o procedimento de particionamento e a função de cálculo da média.\n\n\nQUESTÃO 2: (50 pontos) Construa uma função em Pascal que verifique e retorne quantas vezes um\nvetor x de n elementos ’aparece’ em um vetor y de m elementos, sendo m ≥ n. A função deve receber\ncomo parâmetros: os vetores x e y, passados por referência e os tamanhos n e m.\n\nExemplo: se o vetor x for\n     7 5 2\ne o vetor y for\n     7 5 2 2 11 10            8   12   7   5   2   10\nA função irá retornar 2\n\nExemplo: se o vetor x for\n     2 5 2\ne o vetor y for\n     2 5 2 5 2 10           8     12   2   5   2   10\nA função irá retornar 3",
+  "referencia": "Prova 2017.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2017.1.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2017-1-2-q1",
+    "prova-2017-1-2-q2"
+  ],
+  "solucao": null
+}

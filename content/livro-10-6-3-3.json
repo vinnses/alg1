@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-3-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.3 · exercício 3",
+  "enunciado": "3. Dizemos que uma matriz quadrada é um quadrado mágico se a soma dos elemen-\n     tos de cada linha, a soma dos elementos de cada coluna e a soma dos elementos\n     das diagonais principal e secundária são todos iguais. Por exemplo, a matriz\n     abaixo é um quadrado mágico pois 8+0+7 = 4+5+6 = 3+10+2 = 8+4+3 =\n     0+5+10 = 7+6+2 = 8+5+2 = 3+5+7 = 15.\n\n                                          8    0 7\n                                          4    5 6\n                                          3   10 2\n\n    Faça um programa em Pascal que leia um número inteiro n representando as\n    dimensões de uma matriz An×n e em seguida leia os elementos inteiros desta\n    matriz. Seu programa deve imprimir sim se esta matriz é um quadrado mágico\n    e nao caso contrário.\n\n                        Exemplos de entradas    Saídas esperadas\n                        3\n                        807\n                        456\n                        3 10 2                  sim\n                        3\n                        107\n                        456\n                        3 10 2                  nao",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.3, p. 256. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=267",
+  "caso": {
+    "entrada": "3\n8 0 7\n4 5 6\n3 10 2\n",
+    "saida": "sim\n"
+  },
+  "solucao": "solucoes/livro-10-6-3-3.pas"
+}

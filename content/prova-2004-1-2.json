@@ -1,0 +1,17 @@
+{
+  "id": "prova-2004-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2004.1 · Prova 2",
+  "enunciado": "    Segunda Prova de Algoritmos e Estruturas de Dados I\n                                        05/06/2004\n\nPerguntas comuns e suas respostas:\n\n   • P: Tenho uma dúvida na questão tal.\n     R: A compreensão do enunciado faz parte da prova.\n\n   • P: Se eu consultar algum material próprio ou de algum colega, o que acontecerá\n     comigo?\n     R: A prova é individual e sem consulta. Qualquer tentativa de fraude acarretará\n     abertura de processo administrativo na UFPR.\n\n   • P: Posso fazer a prova a lapis?\n     A prova é um documento, portanto deve ser feita à caneta.\n\n   • P: O que será corrigido?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração\n     dos tipos, os nomes das variáveis, a endentação, e, evidentemente, a clareza.\n\n   • P: Posso usar alguma função pré-definida de algum compilador qualquer que eu conheça?\n     R: Não.\n\nQuestões (Valores entre parênteses. Total 100 pontos):\n\n  1. (20 pontos) Faça um programa em (Free) Pascal que, dado os N coeficientes de um\n     polinômio de grau N-1, imprima a derivada desse polinômio. Por exemplo:\n\n     4 2 1 6 = 4 + 2x + 1x2 + 6x3       escreve    2 + 2x + 18x^2\n     3 0 1   -2 = 3 + 1x2 − 2x3     escreve   2x - 6x^2\n\n  2. (20 pontos) Faça um programa em (Free) Pascal que, dadas duas seqüências com N\n     números inteiros entre 0 e 9, interpretadas como dois números inteiros de N algarismos,\n     calcular a seqüência de números que representa a soma dos dois inteiros. Por exemplo:\n\n              N=6,\n                         4 3 4 2 5 1\n                       + 7 5 2 3 3 7\n                       1 1 8 6 5 8 8\n\n  3. (30 pontos) Faça um programa em (Free) Pascal que, dado um vetor com N números\n     inteiros, implemente o método de busca binária para responder se um determinado\n     número está contido nesse vetor e em qual posição.\n\n  4. (30 pontos) Faça um programa em (Free) Pascal que, dadas N datas em uma matriz\n     DATASN ×3 , onde a primeira coluna corresponde ao dia, a segunda ao mês e a terceira\n     ao ano, coloque essas datas em ordem cronológica crescente. Por exemplo:\n                                                                   \n                             5 1          1996              16 3 1951\n                           25 6          1965            25 6 1965 \n                                                                   \n                           16 3\n                 DAT AS =                1951 \n                                                DAT AS =  5 11 1965 \n                                                                     \n                           15 1          1996             5 1 1996 \n                             5 11         1965              15 1 1996",
+  "referencia": "Prova 2004.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2004.1.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2004-1-2-q1",
+    "prova-2004-1-2-q2",
+    "prova-2004-1-2-q3",
+    "prova-2004-1-2-q4"
+  ],
+  "solucao": null
+}

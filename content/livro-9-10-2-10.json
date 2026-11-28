@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-10",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 10",
+  "enunciado": "10. Faça um programa em Pascal que leia os seguintes valores: um inteiro B, um\n     inteiro N (1 ≤ N ≤ 10), e N valores inteiros. A ideia é que estes valores sejam\n     entendidos como a representação de um número não negativo na base B. Estes\n     valores deverão ser inseridos em um vetor de tamanho N + 1, onde a primeira\n     posição armazena a base B e as outras N posições o restante dos números lidos.\n     Note que o intervalo de valores possíveis para cada dígito na base B é [0, B − 1].\n     Seu programa deve retornar o valor em decimal do número representado no\n     vetor. Se o número representado no vetor não for válido na base B então deverá\n     ser retornado o código de erro “-1”. Use ao máximo funções e procedimentos\n     adequados.\n\n                        Exemplos de entradas     Saídas esperadas\n                        3\n                        4\n                        2101                     65\n                        4\n                        2\n                        35                       -1",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 216. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=227",
+  "caso": {
+    "entrada": "4\n2\n3 5\n",
+    "saida": "-1\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-10.pas"
+}

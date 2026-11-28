@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-30",
+  "capitulo": 12,
+  "secao": "12.2.2",
+  "pagina": 308,
+  "paginaPdf": 319,
+  "figura": "12.30",
+  "titulo": "Encontrando uma celebridade usando pilha",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "eliminar_nao_celebridade"
+  ],
+  "fonte": "procedure eliminar_nao_celebridade (var p: pilha; m: matriz; n: longint);\nvar a,b: longint;\nbegin\n        while not pilha_unitaria (p) do\n        begin\n                 a:= desempilhar (p);\n                 b:= desempilhar (p);\n                 if conhece(a,b,m,n) then\n                         empilhar (b,p)\n                 else\n                         empilhar(a,p);\n        end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.2.2, p. 308, figura 12.30. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=319\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_30;\n{$mode objfpc}{$R+}\ntype pilha = record ini: LongInt; v: array[1..2] { No livro: 1..101. Reduzido para a amostra. } of LongInt end;\nmatriz = array[0..2, 0..2] { No livro: 0..8,0..8. Reduzido para a amostra. } of Integer;\nvar p: pilha; m: matriz;\nfunction pilha_unitaria (p: pilha): boolean;\n(* Retorna true se a pilha tem um unico elemento e false caso contrario. *)\n(* Custo: constante. *)\nbegin\n       pilha_unitaria:= p. ini = 1;\nend;\n\nprocedure empilhar (x: longint; var p: pilha);\n(* Insere x no inicio da pilha. *)\n(* Custo: constante. *)\nbegin\n       p. ini:= p. ini + 1;\n       p.v[p. ini]:= x;\nend;\n\nfunction desempilhar (var p: pilha): longint;\n(* Retorna o elemento do inicio da pilha e o remove dela. *)\n(* Custo: constante. *)\nbegin\n       desempilhar:= p.v[p. ini ];\n       p. ini:= p. ini - 1;\nend;\n\nfunction conhece(a,b: LongInt; m: matriz; n: LongInt): Boolean;\nbegin conhece := m[a,b] <> 0 end;\nprocedure eliminar_nao_celebridade (var p: pilha; m: matriz; n: longint);\nvar a,b: longint;\nbegin\n        while not pilha_unitaria (p) do\n        begin\n                 a:= desempilhar (p);\n                 b:= desempilhar (p);\n                 if conhece(a,b,m,n) then\n                         empilhar (b,p)\n                 else\n                         empilhar(a,p);\n        end;\nend;\n\nbegin\n  p.ini:=2; p.v[1]:=1; p.v[2]:=2; m[1,2]:=1;\n  eliminar_nao_celebridade(p,m,2); writeln(p.v[p.ini])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2\n"
+}

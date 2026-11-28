@@ -1,0 +1,14 @@
+{
+  "id": "prova-2005-1-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2005.1 · Prova 3",
+  "enunciado": "     Terceira Prova de Algoritmos e Estruturas de Dados I\n                                    24/06/2005\n\nPerguntas comuns e suas respostas:\n\n   • P: Tenho uma dvida na questo tal.\n     R: A compreensão do enunciado faz parte da prova.\n\n   • P: Posso consultar algum material prprio ou de algum colega?\n     R: A prova individual e sem consulta. Qualquer tentativa de fraude acarretar\n     abertura de processo administrativo na UFPR.\n\n   • P: Posso fazer a prova a lapis?\n     A prova um documento, portanto deve ser feita caneta.\n\n   • P: O que ser corrigido?\n     R: A lgica, a criatividade, a sintaxe, o uso correto dos comandos, a correta\n     declarao dos tipos, os nomes das variveis, a endentao, e, evidentemente, a\n     clareza. Modularidade de particular importncia nesta prova.\n\nQuesto nica: Considere um jogo de Batalha Naval em que cada participante dispor\nseus 5 barcos de 1, 2, 3, 4 e 5 clulas, respectivamente, no espao de uma matriz de\nN × N(N ≥ 100).\n    Os barcos devero estar ou na direo horizontal ou na vertical, devero ser retos e no\npodero se tocar. No poder haver barcos que passem pelas linhas e colunas marginais\nda matriz.\n    Escreva o programa principal para montar um jogo e fazer uma disputa entre dois\nadversrios, especificando as chamadas s diferentes funes e procedimentos.\n    Escrever as funes e procedimentos necessrios para o bom funcionamento do seu\nprograma principal acima.\n    Voc deve documentar a lgica da soluo de forma precisa. Em particular, descreva\nas estruturas de dados que voc utilizar e a forma como elas sero usadas para resolver\no problema.",
+  "referencia": "Prova 2005.1.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2005.1.3.pdf",
+  "caso": {
+    "entrada": "12\n2 2 0\n4 2 0\n6 2 0\n8 2 0\n10 2 0\n2 2 0\n4 2 0\n6 2 0\n8 2 0\n10 2 0\n2 2\n1 1\n4 2\n1 2\n4 3\n1 3\n6 2\n1 4\n6 3\n1 5\n6 4\n1 6\n8 2\n1 7\n8 3\n1 8\n8 4\n1 9\n8 5\n1 10\n10 2\n1 11\n10 3\n1 12\n10 4\n12 1\n10 5\n12 2\n10 6\n",
+    "saida": "1 acertou 2 2\n2 agua 1 1\n1 acertou 4 2\n2 agua 1 2\n1 acertou 4 3\n2 agua 1 3\n1 acertou 6 2\n2 agua 1 4\n1 acertou 6 3\n2 agua 1 5\n1 acertou 6 4\n2 agua 1 6\n1 acertou 8 2\n2 agua 1 7\n1 acertou 8 3\n2 agua 1 8\n1 acertou 8 4\n2 agua 1 9\n1 acertou 8 5\n2 agua 1 10\n1 acertou 10 2\n2 agua 1 11\n1 acertou 10 3\n2 agua 1 12\n1 acertou 10 4\n2 agua 12 1\n1 acertou 10 5\n2 agua 12 2\n1 acertou 10 6\nVencedor: 1\n"
+  },
+  "solucao": "solucoes/livro-13-3-3.pas"
+}

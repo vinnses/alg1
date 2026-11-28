@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-3-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.3 · exercício 1",
+  "enunciado": "1. Faça um programa em Pascal que leia um número inteiro n e em seguida leia uma\n     sequência x1 , x2 , . . . , xn de números reais e verifique se existem dois segmentos\n     consecutivos iguais nesta sequência, isto é, se existem i e m tais que:\n\n                     xi , xi+1 , . . . , xi+m−1 = xi+m , xi+m+1 , . . . , xi+2m−1 .\n\n      Imprima, caso existam, os valores de i e de m. Caso contrário, não imprima\n      nada. Use ao máximo funções e procedimentos adequados.\n\n                          Exemplos de entradas   Saídas esperadas\n                          8\n                          79545486               32\n                          4\n                          1234\n                          10\n                          6123412345             24",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.3, p. 218. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=229",
+  "caso": {
+    "entrada": "8\n7 9 5 4 5 4 8 6\n",
+    "saida": "3 2\n"
+  },
+  "solucao": "solucoes/livro-9-10-3-1.pas"
+}

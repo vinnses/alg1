@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-10",
+  "capitulo": 10,
+  "secao": "10.2.3",
+  "pagina": 237,
+  "paginaPdf": 248,
+  "figura": "10.10",
+  "titulo": "Somando duas matrizes",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "somar_matrizes"
+  ],
+  "fonte": "procedure somar_matrizes (var v, w, soma_v_w: matriz; n,m: integer);\nvar i , j : integer;\nbegin\n       (* n e m sao o numero de linhas e colunas, respectivamente *)\n       for i:= 1 to n do\n              for j:= 1 to m do\n                    soma_v_w[ i , j]:= v[ i , j ] + w[ i , j ];\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.2.3, p. 237, figura 10.10. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=248\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_10;\n{$mode objfpc}{$R+}\ntype matriz = array[0..2, 0..3] { No livro: 0..8, 0..8. Reduzido para a amostra. } of Integer;\ntype vetor_i = array[0..10] of Integer;\nvar a,b,r: matriz; v: vetor_i; n,m: Integer;\nprocedure somar_matrizes (var v, w, soma_v_w: matriz; n,m: integer);\nvar i , j : integer;\nbegin\n       (* n e m sao o numero de linhas e colunas, respectivamente *)\n       for i:= 1 to n do\n              for j:= 1 to m do\n                    soma_v_w[ i , j]:= v[ i , j ] + w[ i , j ];\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  b:=a; somar_matrizes(a,b,r,2,3); writeln(r[2,3])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração da matriz foi dimensionada para a demonstração.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "16\n"
+}

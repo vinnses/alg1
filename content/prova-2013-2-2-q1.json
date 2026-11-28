@@ -1,0 +1,14 @@
+{
+  "id": "prova-2013-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2013.2 · Prova 2 · Questão 1",
+  "enunciado": "Leia um vetor de inteiros positivos até zero e depois o limite. Acumule em ordem e imprima o elemento que faz cada nova soma ultrapassar o limite.",
+  "referencia": "Prova 2013.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2013.2.2.pdf",
+  "caso": {
+    "entrada": "33 51 23 94 66 28 11 73 19 8 31 0\n90\n",
+    "saida": "23 94 28 19\n"
+  },
+  "solucao": "solucoes/prova-2013-2-2-q1.pas"
+}

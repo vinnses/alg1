@@ -1,0 +1,14 @@
+{
+  "id": "prova-2007-2-3-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2007.2 · Prova 3 · Questão 1",
+  "enunciado": "Recupere até duas possíveis sequências binárias a partir da soma de cada dígito com seus vizinhos. Use -1 quando não houver solução para o primeiro dígito dado.",
+  "referencia": "Prova 2007.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2007.2.3.pdf",
+  "caso": {
+    "entrada": "9\n1 2 3 2 1 0 1 2 2\n",
+    "saida": "011100011\n-1\n"
+  },
+  "solucao": "solucoes/prova-2007-2-3-q1.pas"
+}

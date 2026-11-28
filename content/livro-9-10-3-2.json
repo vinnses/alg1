@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-3-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.3 · exercício 2",
+  "enunciado": "2. Faça um programa em Pascal que leia um número inteiro n e em seguida leia\n     uma sequência x1 , x2 , . . . , xn de números reais e imprima o valor do segmento\n     de soma máxima. Use ao máximo funções e procedimentos adequados.\n\n             Exemplo de entrada            Saída esperada Comentário\n             12\n             5 2 -2 -7 3 14 10 -3 9 -6 4 1 33.00          soma de 3 até 9.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.3, p. 219. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=230",
+  "caso": {
+    "entrada": "12\n5 2 -2 -7 3 14 10 -3 9 -6 4 1\n",
+    "saida": "33.00\n"
+  },
+  "solucao": "solucoes/livro-9-10-3-2.pas"
+}

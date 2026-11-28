@@ -1,0 +1,14 @@
+{
+  "id": "prova-2018-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2018.2 · Prova 2 · Questão 1",
+  "enunciado": "Verifique se uma sequência de tamanho par é balanceada. Após ordenar, confira se todas as somas dos pares de extremos são iguais.",
+  "referencia": "Prova 2018.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2018.2.2.pdf",
+  "caso": {
+    "entrada": "1 11 3 7 17 15 0\n",
+    "saida": "Sim, eh balanceada.\n"
+  },
+  "solucao": "solucoes/prova-2018-2-2-q1.pas"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "figura-9-30",
+  "capitulo": 9,
+  "secao": "9.9.1",
+  "pagina": 204,
+  "paginaPdf": 215,
+  "figura": "9.30",
+  "titulo": "Gerando uma permutação, versão 2",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "gerar_permutacao_v2"
+  ],
+  "fonte": "procedure gerar_permutacao_v2 (var v: vetor_i; n: integer);\nvar i , j : integer;\nbegin\n       randomize;\n       v[1]:= random (n) + 1;\n       for i:= 2 to n do\n             repeat\n                    v[ i]:= random (n) + 1; (* gera um numero entre 1 e n *)\n                    j:= 1; (* procura se o elemento ja existe no vetor *)\n                    while (j < i) and (v[ i ] <> v[ j ]) do\n                           j:= j + 1;\n              until j = i ; (* descobre que o elemento eh novo *)\nend; (* gera_permutacao_v2 *)\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.1, p. 204, figura 9.30. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=215\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_30;\n{$mode objfpc}{$R+}\ntype vetor_i = array[0..4] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar v: vetor_i; i: Integer;\nprocedure gerar_permutacao_v2 (var v: vetor_i; n: integer);\nvar i , j : integer;\nbegin\n       randomize;\n       v[1]:= random (n) + 1;\n       for i:= 2 to n do\n             repeat\n                    v[ i]:= random (n) + 1; (* gera um numero entre 1 e n *)\n                    j:= 1; (* procura se o elemento ja existe no vetor *)\n                    while (j < i) and (v[ i ] <> v[ j ]) do\n                           j:= j + 1;\n              until j = i ; (* descobre que o elemento eh novo *)\nend; (* gera_permutacao_v2 *)\n\nbegin\n  gerar_permutacao_v2(v,4); for i:=1 to 4 do writeln(v[i])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": null,
+  "criterio": "A execução imprime uma permutação de 1 a 4. A ordem varia."
+}

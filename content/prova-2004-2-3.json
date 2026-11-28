@@ -1,0 +1,14 @@
+{
+  "id": "prova-2004-2-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2004.2 · Prova 3",
+  "enunciado": "      Terceira Prova de Algoritmos e Estruturas de Dados I\n                                Marcos Castilho e João Eugenio\n                                     19 de novembro de 2004\n\n\nObservações:\n   • A compreensão do enunciado faz parte da prova, que é individual e sem consulta e que, sendo\n     um documento, deve ser feita à caneta.\n   • Qualquer fraude acarretará abertura de processo administrativo.\n   • Nos programas que você fizer será analisado: a lógica, o correto uso dos comandos, a sintaxe, a\n     correta declaração dos tipos e os nomes das variáveis, a endentação, a clareza e a criatividade,\n     a modularidade, o bom uso de funções e procedimentos e, evidentemente, o funcionamento do\n     seu programa de acordo com o enunciado.\n\n\n                                           Questão única\n                                            (100 pontos)\n\n  Fazendo uso das boas técnicas de programação vistas durante o curso, faça um programa em\nPASCAL que implemente um jogo da velha:\n   • O jogo possui um tabuleiro composto de nove posições, na forma de uma matriz de tamanho\n     3 por 3; cada posição pode estar vazia ou pode ser ocupada pelo sı́mbolo de um dos jogadores.\n   • Dois jogadores participam do jogo, sendo que a cada um destes é associado um sı́mbolo distinto,\n     por exemplo: “X” e “0”.\n   • A primeira jogada é efetuada pelo jogador X; em cada jogada um dos jogadores ocupa uma\n     posição vazia do tabuleiro; os jogadores se alternam a cada jogada.\n   • Um dos jogadores vence quando ocupa uma posição que completa uma seqüência de três\n     sı́mbolos iguais em uma linha, coluna ou diagonal.\n   • O jogo termina empatado quando todas as posições do tabuleiro foram ocupadas e não houve\n     vencedor.\n\n\n\n\n                                                    1",
+  "referencia": "Prova 2004.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2004.2.3.pdf",
+  "caso": {
+    "entrada": "1 1\n2 1\n1 2\n2 2\n1 3\n",
+    "saida": "X X X\n0 0 .\n. . .\nVencedor: X\n"
+  },
+  "solucao": "solucoes/livro-13-3-2.pas"
+}

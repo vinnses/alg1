@@ -1,0 +1,14 @@
+{
+  "id": "prova-2003-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2003.1 · Prova 2 · Questão 1",
+  "enunciado": "Encontre um segmento contíguo de soma máxima. O programa informa índice inicial, índice final e soma.",
+  "referencia": "Prova 2003.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2003.1.2.pdf",
+  "caso": {
+    "entrada": "12\n5 2 -2 -7 3 14 10 -3 9 -6 4 1\n",
+    "saida": "5 9 33\n"
+  },
+  "solucao": "solucoes/prova-2003-1-2-q1.pas"
+}

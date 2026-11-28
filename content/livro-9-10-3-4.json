@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-3-4",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.3 · exercício 4",
+  "enunciado": "4. Suponha que você está ordenando um vetor pelo método da seleção e que este\n     vetor tem elementos repetidos. Por exemplo:\n\n     (a) 5, 4, 3, 9, 1, 5, 9, 8, 8, 6.\n\n    Imagine que os números repetidos são coloridos, por exemplo, pense que o pri-\n    meiro 5 é azul e o segundo é verde. Observe que o 5 azul está originalmente\n    antes do 5 verde. Será que ao final da ordenação por seleção todos os números\n    azuis ainda estarão antes dos números verdes? Note que temos duas vezes o 9,\n    duas vezes o 8. O que você acha?",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.3, p. 219. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=230",
+  "caso": {
+    "entrada": "5 4 3 9 1 5 9 8 8 6\n",
+    "saida": "1:5 3:3 4:2 5:1 5:6 6:10 8:8 8:9 9:7 9:4\n"
+  },
+  "solucao": "solucoes/livro-9-10-3-4.pas"
+}

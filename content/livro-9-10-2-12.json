@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-12",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 12",
+  "enunciado": "12. Mateus, um engenheiro novato, está desenvolvendo uma notação posicional ori-\n     ginal para representação de números inteiros. Ele chamou esta notação de UMC\n     (Um método curioso). A notação UMC usa os mesmos dígitos da notação de-\n     cimal, isto é, de 0 a 9. Para converter um número A da notação UMC para\n\n    a notação decimal deve-se adicionar K termos, onde K é o número de dígitos\n    de A (na notação UMC). O valor do i-ésimo termo correspondente ao i-ésimo\n    dígito ai , contando da direita para a esquerda é ai × i!.\n    Por exemplo, 719U M C é equivalente a 5310 , pois 7 × 3! + 1 × 2! + 9 × 1! = 53.\n    Mateus está começando seus estudos em teoria dos números e provavelmente\n    não sabe quais as propriedades que um sistema de numeração deve ter, mas\n    neste momento ele está interessado em converter os números da notação UCM\n    para a notação decimal. Você pode ajudá-lo? Caso possa, faça um programa\n    em Pascal conforme instruções abaixo.\n    Entrada: Cada caso de teste é fornecido em uma linha simples que contém um\n    número não vazio de no máximo 5 dígitos, representando um número em notação\n    UMC. Este número não contém zeros a esquerda. O último teste é seguido por\n    uma linha contendo um zero.\n    Saída: Para cada caso de teste imprima uma linha simples contendo a repre-\n    sentação em notação decimal do correspondente número em UMC seguido do\n    cálculo feito para a conversão.\n    O programa: Seu programa deve, para cada número da entrada, convertê-lo em\n    um vetor de inteiros, sendo que cada dígito do número é um elemento do vetor,\n    e fazer os cálculos usando este vetor. Use ao máximo funções e procedimentos\n    apropriados.\n\n\n     Exemplos de entradas     Saídas esperadas    Comentário\n     719                      53                  pois 53 = 7 x 3! + 1 x 2! + 9 x 1!\n     1                        1                   pois 1 = 1 x 1!\n     15                       7                   pois 7 = 1 x 2! + 5 x 1!\n     110                      8                   pois 8 = 1 x 3! + 1 x 2! + 0 x 1!\n     102                      8                   pois 8 = 1 x 3! + 0 x 2! + 2 x 1!\n     0",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 216. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=227",
+  "caso": {
+    "entrada": "719\n1\n15\n0\n",
+    "saida": "53 = 7 x 3! + 1 x 2! + 9 x 1!\n1 = 1 x 1!\n7 = 1 x 2! + 5 x 1!\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-12.pas"
+}

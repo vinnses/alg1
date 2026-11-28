@@ -1,0 +1,18 @@
+{
+  "id": "prova-2005-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2005.1 · Prova 2",
+  "enunciado": "           Segunda Prova de Algoritmos e Estruturas de Dados I\n                                        18/05/2005\n\nPerguntas comuns e suas respostas:\n\n   • P: Tenho uma dúvida na questão tal.\n     R: A compreensão do enunciado faz parte da prova.\n\n   • P: Posso consultar algum material próprio ou de algum colega?\n     R: A prova é individual e sem consulta. Qualquer tentativa de fraude acarretará\n     abertura de processo administrativo na UFPR.\n\n   • P: Posso fazer a prova a lapis?\n     A prova é um documento, portanto deve ser feita à caneta.\n\n   • P: O que será corrigido?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração\n     dos tipos, os nomes das variáveis, a endentação, e, evidentemente, a clareza.\n\n   • P: Posso usar alguma função pré-definida de algum compilador qualquer que eu conheça?\n     R: Não.\n\nQuestões (Valores entre parênteses. Total 100 pontos):\n\n  1. (10 pontos) Crie uma função em Pascal que receba um vetor de inteiros de tamanho\n     N e devolva o valor true se o vetor estiver ordenado e false em caso contrário; Basta\n     a função, não precisa o programa inteiro.\n\n  2. (20 pontos) Aproveitando a solução da Questão 1, escreva um programa em Pascal que\n     leia dois vetores de inteiros A e B, de dimensões M e N respectivamente, verifique se\n     eles estão ordenados, ordene-os em caso contrário e, em seguida, imprima a intercalação\n     dos dois.\n     Exemplo de intercalação: A: 1 4 6 9; B: 2, 3, 5, 7.\n     Saı́da: 1, 2, 3, 4, 5, 6, 7, 9.\n\n  3. (30 pontos) Suponha que um vetor de inteiros de 34 posições já esteja totalmente\n     preenchido com valores provenientes de um passo anterior de leitura. Escreva um\n     fragmento de programa em Pascal que calcule o MMC (Mı́nimo Múltiplo Comum) dos\n     34 valores inteiros guardados no vetor e que, ao final, imprima o valor do MMC.\n\n  4. (20 pontos) Faça um programa em Pascal que leia uma seqüência de 10 letras (carac-\n     teres de A a Z), as armazene em um vetor de 10 posições e imprima a lista de letras\n     repetidas no vetor. Sendo assim, para os dados: A J G A D F G A A, a saı́da deve\n     ser: A G.\n\n  5. (20 pontos) Escreva o programa da busca binária de um valor A num vetor de inteiros\n     que, ao invés de achar a primeira ocorrência do valor na lista, identifique e imprima o\n     menor ı́ndice do vetor no qual o valor ocorra.",
+  "referencia": "Prova 2005.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2005.1.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2005-1-2-q1",
+    "prova-2005-1-2-q2",
+    "prova-2005-1-2-q3",
+    "prova-2005-1-2-q4",
+    "prova-2005-1-2-q5"
+  ],
+  "solucao": null
+}

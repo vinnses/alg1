@@ -1,0 +1,14 @@
+{
+  "id": "prova-2003-2-2-q5",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2003.2 · Prova 2 · Questão 5",
+  "enunciado": "Leia nomes e datas de nascimento e ordene por idade crescente, usando inserção e a função de comparação de datas.",
+  "referencia": "Prova 2003.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2003.2.2.pdf",
+  "caso": {
+    "entrada": "4\nAna\n15 1 1996\nRui\n20 10 2003\nLia\n5 1 1996\nEva\n20 10 2003\n",
+    "saida": "Rui\nEva\nAna\nLia\n"
+  },
+  "solucao": "solucoes/prova-2003-2-2-q5.pas"
+}

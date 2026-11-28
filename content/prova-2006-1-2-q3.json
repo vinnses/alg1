@@ -1,0 +1,14 @@
+{
+  "id": "prova-2006-1-2-q3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2006.1 · Prova 2 · Questão 3",
+  "enunciado": "Leia dois vetores de reais até zero, ordene os dois e determine se um é permutação do outro.",
+  "referencia": "Prova 2006.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2006.1.2.pdf",
+  "caso": {
+    "entrada": "-3.1 4.2 4.2 0\n4.2 -3.1 4.2 0\n",
+    "saida": "sim\n"
+  },
+  "solucao": "solucoes/prova-2006-1-2-q3.pas"
+}

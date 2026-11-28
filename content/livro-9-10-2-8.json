@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-8",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 8",
+  "enunciado": "8. Faça um programa em Pascal que leia uma sequência de 10 números e os ar-\n     mazene em um vetor de 10 posições. Em seguida imprima a lista de números\n     repetidos no vetor. Use ao máximo funções e procedimentos adequados.\n\n                         Exemplo de entrada    Saída esperada\n                         3173457332            37",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 215. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=226",
+  "caso": {
+    "entrada": "3 1 7 3 4 5 7 3 3 2\n",
+    "saida": "3 7\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-8.pas"
+}

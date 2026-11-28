@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-7-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.7 · exercício 1",
+  "enunciado": "1. Faça um programa em Pascal que, dado um tabuleiro e uma lista de subpartes\n     retangulares do tabuleiro, retorna o número de posições que não pertencem a\n     nenhuma subparte. Quando uma posição não pertence a nenhuma subparte\n     dizemos que ela está perdida.\n\n\n                                           Entrada\n\n      A entrada consiste de uma série de conjuntos de teste.\n      Um conjunto de teste começa com uma linha com três números W , H e N ,\n      indicando, respectivamente, a largura e a altura do tabuleiro e o número de\n      subpartes deste. Estes valores satisfazem as seguintes restrições: 1 ≤ W , H ≤\n      500 e 0 ≤ N ≤ 99.\n      Seguem N linhas, compostas de quatro inteiros X1 , Y1 , X2 e Y2 , tais que (X1 , Y1 )\n      e (X2 , Y2 ) são as posições de dois cantos opostos de uma subparte. Estes valores\n      satisfazem as seguintes restrições: 1 ≤ X1 , X2 ≤ W e 1 ≤ Y1 , Y2 ≤ H.\n\n    O fim da entrada acontece quando W = H = N = 0. Esta última entrada não\n    deve ser considerada como um conjunto de teste.\n\n                                          Saída\n\n    O programa deve imprimir um resultado por linha, seguindo o formato descrito\n    no exemplo de saída.\n\n    Exemplo\n\n    Entrada:\n    1 1 1\n    1 1 1 1                     {fim do primeiro conjunto de testes}\n    2 2 2\n    1 1 1 2\n    1 1 2 1                     {fim do segundo conjunto de testes }\n    493 182 3\n    349 148 363 146\n    241 123 443 147\n    303 124 293 17              {fim do terceiro conjunto de testes}\n    0 0 0                       {fim do conjunto de testes}\n\n    Saída\n    Não há posições perdidas.\n    Existe uma posição perdida.\n    Existem 83470 posições perdidas.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.7, p. 268. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=279",
+  "caso": {
+    "entrada": "1 1 1\n1 1 1 1\n2 2 2\n1 1 1 2\n1 1 2 1\n4 3 2\n3 2 1 1\n4 2 2 2\n0 0 0\n",
+    "saida": "Não há posições perdidas.\nExiste uma posição perdida.\nExistem 5 posições perdidas.\n"
+  },
+  "solucao": "solucoes/livro-10-6-7-1.pas"
+}

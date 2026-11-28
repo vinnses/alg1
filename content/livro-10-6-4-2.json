@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-4-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.4 · exercício 2",
+  "enunciado": "2. Considere o tipo PGM para imagens como definido na seção 10.5.1. Faça um\n     programa em Pascal que leia duas imagens no formato PGM: imagem original\n     (imgO) e a imagem do padrão (imgP ). Conforme explicado, isto consiste na\n     leitura de, para cada matriz:\n\n       • uma string que deve ser igual à P2;\n       • um par de inteiros col, lin que são o número de colunas e o número de\n         linhas da matriz;\n       • um inteiro que é o pixel de maior intensidade;\n       • os elementos inteiros da matriz.\n\n    Em seguida, o programa deve procurar se a imagem imgP está contida na ima-\n    gem imgO e imprimir na tela as coordenadas (coluna, linha) do canto superior\n    esquerdo de cada ocorrência da imagem imgP encontrada na imagem imgO.\n    Observações:\n\n       • A imagem imgP pode aparecer mais de uma vez na imagem imgO;\n       • Na imagem imgP , pontos com o valor −1 devem ser ignorados, isto é,\n         representam pontos transparentes da imagem e não devem ser comparados\n         com a imagem imgO;\n       • Estruture seu código. Use ao máximo funções e procedimentos de forma\n         adequada.\n\n                      Exemplo de entrada           Saída esperada\n                      P2\n                      11 10\n                      40\n                      40 5 5 5 5 5 5 5 5 40 0\n                      5 20 20 5 5 5 5 5 5 5 5\n                      5 5 20 5 5 5 0 0 0 0 0\n                      5 5 20 20 5 5 20 20 0 0 5\n                      5 5 5 5 5 5 0 20 0 0 0\n                      5 5 5 5 5 5 0 20 20 0 5\n                      5 5 5 5 11 11 11 0 0 0 0\n                      5 5 5 5 20 20 11 5 5 5 5\n                      5 5 5 5 11 20 11 5 5 5 0\n                      40 5 5 5 11 20 20 5 5 40 5\n                      P2\n                      33\n                      20\n                      20 20 -1                     22\n                      -1 20 -1                     74\n                      -1 20 20                     58",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.4, p. 259. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=270",
+  "caso": {
+    "entrada": "P2\n11 10\n40\n40 5 5 5 5 5 5 5 5 40 0\n5 20 20 5 5 5 5 5 5 5 5\n5 5 20 5 5 5 0 0 0 0 0\n5 5 20 20 5 5 20 20 0 0 5\n5 5 5 5 5 5 0 20 0 0 0\n5 5 5 5 5 5 0 20 20 0 5\n5 5 5 5 11 11 11 0 0 0 0\n5 5 5 5 20 20 11 5 5 5 5\n5 5 5 5 11 20 11 5 5 5 0\n40 5 5 5 11 20 20 5 5 40 5\nP2\n3 3\n20\n20 20 -1\n-1 20 -1\n-1 20 20\n",
+    "saida": "2 2\n7 4\n5 8\n"
+  },
+  "solucao": "solucoes/livro-10-6-4-2.pas"
+}

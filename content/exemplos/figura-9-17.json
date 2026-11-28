@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-17",
+  "capitulo": 9,
+  "secao": "9.5.1",
+  "pagina": 184,
+  "paginaPdf": 195,
+  "figura": "9.17",
+  "titulo": "Busca em vetores, segunda versão",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "busca_simples_v2"
+  ],
+  "fonte": "function busca_simples_v2 (x: real; var v: vetor_r; n: integer): integer;\nvar i : integer;\n       achou: boolean;\nbegin\n       busca_simples_v2:= 0;\n       achou:= false;\n       i:= 1;\n       while (i <= n) and not achou do\n       begin\n              if v[ i ] = x then\n                    achou:= true;\n              i:= i + 1;\n       end;\n       if achou then\n             busca_simples_v2:= i - 1;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.5.1, p. 184, figura 9.17. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=195\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_17;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..4] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nfunction busca_simples_v2 (x: real; var v: vetor_r; n: integer): integer;\nvar i : integer;\n       achou: boolean;\nbegin\n       busca_simples_v2:= 0;\n       achou:= false;\n       i:= 1;\n       while (i <= n) and not achou do\n       begin\n              if v[ i ] = x then\n                    achou:= true;\n              i:= i + 1;\n       end;\n       if achou then\n             busca_simples_v2:= i - 1;\nend;\n\nbegin\n  v[1] := 7.5; v[2] := 2; v[3] := 9; v[4] := 4.25;\n  writeln(busca_simples_v2(4.25, v, 4))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "4\n"
+}

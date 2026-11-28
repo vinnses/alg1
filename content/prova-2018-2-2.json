@@ -1,0 +1,16 @@
+{
+  "id": "prova-2018-2-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2018.2 · Prova 2",
+  "enunciado": "    2a Prova de Algoritmos e Estruturas de Dados I\n                     (17/10/2018)\n• Critérios de correção:\n  Serão considerados a lógica, a criatividade, a sintaxe, o uso correto dos comandos, a\n  correta declaração dos tipos, os nomes das variáveis, a indentação, uso equilibrado de\n  comentários no código e, evidentemente, a clareza. Atenção: a divisão do programa em\n  módulos abstratos é a principal exigência. Serão também especialmente observados o uso\n  adequado de funções e procedimentos, a passagem de parâmetros e a definição de variáveis\n  locais. Boa prova!\n\n\n1. Questão 1 (40 pontos)\n   Uma sequência de n elementos, com n par, é dita balanceada quando a soma do maior\n   elemento com o menor elemento é igual à soma do segundo maior elemento com o segundo\n   menor elemento, que por sua vez é igual à soma do terceiro maior elemento com o terceiro\n   menor elemento, e assim por diante. Escreva um programa modular em Pascal para ler,\n   a partir do teclado, uma quantidade arbitrária de números inteiros positivos. O núumero\n   zero é o último número fornecido como dado de entrada e não deve fazer parte dos\n   cálculos. Depois da leitura dos dados, o programa deve verificar e imprimir se os valores\n   lidos formam ou não uma sequência balanceada. Veja os exemplos de execução abaixo:\n\n  ./balanceada\n  1 11 3 7 17 15 0 <ENTER>\n  Sim, eh balanceada.\n\n  ./balanceada\n  1 5 3 10 11 9 45 32 8 27 51 44 0 <ENTER>\n  Nao eh balanceada.\n\n2. Questão 2 (50 pontos) Escreva um procedimento em Pascal que altera um vetor de N\n   números reais da seguinte forma: todos os elementos repetidos do vetor devem ir para o\n   final do vetor, mas de maneira que estes últimos fiquem em ordem crescente. Exemplos:\n      ENTRADA: 5 3 8 2 3 9 8 9 7 5 3                           ENTRADA: 4 4 3 3 2 2\n      SAÍDA : 5 3 8 2 9 7 3 3 5 8 9                           SAÍDA : 4 3 2 2 3 4\n\n3. Questão 3 (10 pontos)\n   Qual é a saı́da que o programa abaixo produz?\n  program Q4 ;\n  var\n      a , b : integer ;\n      c : real ;\n\n  function f 1 ( n1 : integer ; var n2 : integer ) : r e a l ;\n  var\n      c : real ;\n  begin\n      while n1 < n2 do\n           n1:= n1 + 4 ;\n      n2:= n2 + 245 div 1 0 ;\n      c := n2 / n1 ;\n      f 1 := c ;\n  end ;\n\n  procedure p1 ( var a : integer ; var b : r e a l ) ;\n  var\n      c : integer ;\n  begin\n      c := a + 2 ;\n      b:= f 1 ( 8 , c ) ;\n      i f a < b then\n          a:= round ( b )\n      else\n          a:= a − 5 ;\n  end ;\n\n  begin\n     a:= 1 0 ;\n     b:= 2 0 ;\n     c := 1 . 5 ;\n     writeln ( f 1 ( a , b ) , a , b ) ;\n     p1 ( a , c ) ;\n     writeln ( a , c ) ;\n  end .\n\n\n\n\n                                           2",
+  "referencia": "Prova 2018.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2018.2.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2018-2-2-q1",
+    "prova-2018-2-2-q2",
+    "prova-2018-2-2-q3"
+  ],
+  "solucao": null
+}

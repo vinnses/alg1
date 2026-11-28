@@ -1,0 +1,14 @@
+{
+  "id": "prova-2018-2-2-q3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2018.2 · Prova 2 · Questão 3",
+  "enunciado": "Determine os valores impressos pelo programa da prova. O código demonstrativo usa duas casas decimais para os resultados reais.",
+  "referencia": "Prova 2018.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2018.2.2.pdf",
+  "caso": {
+    "entrada": "",
+    "saida": "2.00 10 44\n5 3.00\n"
+  },
+  "solucao": "solucoes/prova-2018-2-2-q3.pas"
+}

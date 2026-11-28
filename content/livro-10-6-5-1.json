@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-5-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.5 · exercício 1",
+  "enunciado": "1. Faça um programa em Pascal que leia um número inteiro positivo n e em seguida\n     leia n datas e as coloque em uma matriz n × 3. A primeira coluna desta matriz\n     corresponde ao dia, a segunda ao mês e a terceira ao ano, coloque essas datas\n     em ordem cronológica crescente.\n\n                           Exemplo de entrada      Saída esperada\n                           5\n                           5 1 1996                16 3 1951\n                           25 6 1965               25 6 1965\n                           16 3 1951               5 11 1965\n                           15 1 1996               5 1 1996\n                           5 11 1965               15 1 1996",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.5, p. 262. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=273",
+  "caso": {
+    "entrada": "5\n5 1 1996\n25 6 1965\n16 3 1951\n15 1 1996\n5 11 1965\n",
+    "saida": "16 3 1951\n25 6 1965\n5 11 1965\n5 1 1996\n15 1 1996\n"
+  },
+  "solucao": "solucoes/livro-10-6-5-1.pas"
+}

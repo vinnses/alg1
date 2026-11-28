@@ -1,0 +1,14 @@
+{
+  "id": "livro-11-4-2-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 11.4.2 · exercício 3",
+  "enunciado": "3. Considerando a estrutura definida no exercício anterior, faça um programa em\n     Pascal que ordene os dados por ordem de nome e imprima, evidentemente por\n     ordem de nome, todos os dados de todas as pessoas cadastradas, um por li-\n     nha, dados separados por vírgula, sendo que as datas de nascimento devem ser\n     impressas no formato padrão brasileiro.\n\n               Exemplos de entrada   Saída esperada\n               Fulano\n               41\n               90001823\n               25 10 2001\n               Beltrano\n               16\n               98989876\n               13 8 1994\n               Sicrano\n               21                    Beltrano, 16, 98989876, 13/8/1994\n               96666666              Fulano, 41, 90001823, 25/10/2001\n               12 3 1999             Sicrano, 21, 96666666, 12/3/1999",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 11.4.2, p. 278. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=289",
+  "caso": {
+    "entrada": "3\nFulano\n41\n90001823\n25 10 2001\nBeltrano\n16\n98989876\n13 8 1994\nSicrano\n21\n96666666\n12 3 1999\n",
+    "saida": "Beltrano, 16, 98989876, 13/8/1994\nFulano, 41, 90001823, 25/10/2001\nSicrano, 21, 96666666, 12/3/1999\n"
+  },
+  "solucao": "solucoes/livro-11-4-2-3.pas"
+}

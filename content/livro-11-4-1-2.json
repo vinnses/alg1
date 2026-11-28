@@ -1,0 +1,14 @@
+{
+  "id": "livro-11-4-1-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 11.4.1 · exercício 2",
+  "enunciado": "2. Suponha que a linguagem Pascal foi modificada para permitir que o símbolo\n     ponto “.” possa fazer parte de identificadores. Qual problema isto poderia\n     causar? Dê um exemplo.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 11.4.1, p. 277. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=288",
+  "caso": {
+    "entrada": "",
+    "saida": "10 20\n"
+  },
+  "solucao": "solucoes/livro-11-4-1-2.pas"
+}

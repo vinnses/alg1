@@ -1,0 +1,14 @@
+{
+  "id": "prova-2003-2-2-q4",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2003.2 · Prova 2 · Questão 4",
+  "enunciado": "Compare duas datas e retorne verdadeiro somente se a primeira for anterior à segunda.",
+  "referencia": "Prova 2003.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2003.2.2.pdf",
+  "caso": {
+    "entrada": "5 11 1965\n5 1 1996\n",
+    "saida": "TRUE\n"
+  },
+  "solucao": "solucoes/prova-2003-2-2-q4.pas"
+}

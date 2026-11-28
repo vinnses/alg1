@@ -1,0 +1,14 @@
+{
+  "id": "prova-2018-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2018.2 · Prova 2 · Questão 2",
+  "enunciado": "Preserve a primeira ocorrência de cada valor real e mova as demais ocorrências para o final, em ordem crescente. Leia o tamanho e os valores do vetor.",
+  "referencia": "Prova 2018.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2018.2.2.pdf",
+  "caso": {
+    "entrada": "11\n5 3 8 2 3 9 8 9 7 5 3\n",
+    "saida": "5 3 8 2 9 7 3 3 5 8 9\n"
+  },
+  "solucao": "solucoes/prova-2018-2-2-q2.pas"
+}

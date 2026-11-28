@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-20",
+  "capitulo": 12,
+  "secao": "12.1.2",
+  "pagina": 299,
+  "paginaPdf": 310,
+  "figura": "12.20",
+  "titulo": "Retira um elememento qualquer do conjunto",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "retirar_um_elemento"
+  ],
+  "fonte": "function retirar_um_elemento (var c: conjunto): longint;\n(* Escolhe um elemento qualquer do conjunto para ser removido e o remove. *)\n(* Custo: constante, pois optamos por devolver o ultimo elemento. *)\nbegin\n       retirar_um_elemento:= c.v[c.card];\n       c.card:= c.card - 1;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.2, p. 299, figura 12.20. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=310\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_20;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..2] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nfunction retirar_um_elemento (var c: conjunto): longint;\n(* Escolhe um elemento qualquer do conjunto para ser removido e o remove. *)\n(* Custo: constante, pois optamos por devolver o ultimo elemento. *)\nbegin\n       retirar_um_elemento:= c.v[c.card];\n       c.card:= c.card - 1;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  writeln(retirar_um_elemento(a)); writeln(a.card)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "4\n1\n"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2014-2-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2014.2 · Prova 3",
+  "enunciado": "     3a Prova de Algoritmos e Estruturas de Dados I (21/11/14)\n  1. Questão 1 (100 pontos)\n     Escreva um programa em linguagem Pascal que faz a leitura de duas matrizes (A e B) de\n     valores inteiros e tamanhos NxN (N≤100) fornecido pelo usuario. Depois o programa ordena\n     os elementos das duas matrizes em ordem crescente e as imprime. Ao final seu programa deve\n     gerar uma terceira matriz (Z) com o tamanho de Nx(2N) que contera todos os elementos das\n     matrizes A e B em ordem crescente.\n\n     .\\prova3\n     3\n     6 8 7\n     2 3 5\n     1 9 4\n\n     11 14 17\n     13 15 18\n     16 12 10\n\n     Matriz A ordenada:\n\n     1 2 3\n     4 5 6\n     7 8 9\n\n     Matriz B ordenada:\n\n     10 11 12\n     13 14 15\n     16 17 18\n\n     Matriz Z:\n\n     1 2 3 4 5 6\n     7 8 9 10 11 12\n     13 14 15 16 17 18\n\nPerguntas comuns e suas respostas:\n   • P: Tenho uma dúvida na questão.\n     R: A compreensão do enunciado faz parte da prova.\n   • P: O que será corrigido?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos e dos tipos, os nomes das variáveis, a\n     indentação, uso equilibrado de comentários no código e, evidentemente, a clareza. Boa prova!",
+  "referencia": "Prova 2014.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2014.2.3.pdf",
+  "caso": {
+    "entrada": "3\n6 8 7\n2 3 5\n1 9 4\n11 14 17\n13 15 18\n16 12 10\n",
+    "saida": "Matriz A ordenada:\n1 2 3\n4 5 6\n7 8 9\nMatriz B ordenada:\n10 11 12\n13 14 15\n16 17 18\nMatriz Z:\n1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n"
+  },
+  "solucao": "solucoes/prova-2014-2-3.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2012-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2012.1 · Prova 2 · Questão 2",
+  "enunciado": "Implemente a função que retorna o menor primo estritamente maior que o inteiro dado.",
+  "referencia": "Prova 2012.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2012.1.2.pdf",
+  "caso": {
+    "entrada": "20\n",
+    "saida": "23\n"
+  },
+  "solucao": "solucoes/prova-2012-1-2-q2.pas"
+}

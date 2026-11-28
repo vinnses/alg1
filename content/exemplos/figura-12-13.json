@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-13",
+  "capitulo": 12,
+  "secao": "12.1.2",
+  "pagina": 295,
+  "paginaPdf": 306,
+  "figura": "12.13",
+  "titulo": "União de conjuntos usando fusão",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "uniao"
+  ],
+  "fonte": "function uniao (c1, c2: conjunto): conjunto;\n(* Obtem a uniao dos conjuntos c1 e c2. *)\n(* Custo: como estao ordenados, linear. *)\nvar i ,j ,k, l : longint; uni: conjunto;\nbegin\n       inicializar_conjunto (uni);\n       i:= 1; j:= 1; k:= 0;\n       while (i <= c1.card) and (j <= c2.card) do\n       begin\n             k:= k + 1;\n              if c1.v[ i ] < c2.v[ j ] then (* avanca apontador do primeiro vetor *)\n             begin\n                    uni.v[k]:= c1.v[ i ]; i:= i + 1;\n             end\n              else if c1.v[ i ] > c2.v[ j ] then (* avanca apontador do segundo vetor *)\n             begin\n                    uni.v[k]:= c2.v[ j ]; j:= j + 1;\n             end\n              else (* descarta um dos repetidos e avanca os dois apontadores *)\n             begin\n                    uni.v[k]:= c1.v[ i ];\n                     i:= i + 1; j:= j + 1;\n             end;\n       end; (* while *)\n       for l:= i to c1.card do\n       begin\n             k:= k + 1; uni.v[k]:= c1.v[ l ];\n       end;\n       for l:= j to c2.card do\n       begin\n             k:= k + 1; uni.v[k]:= c2.v[ l ];\n       end;\n       uni.card:= k;\n       uniao:= uni;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.2, p. 295, figura 12.13. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=306\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_13;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..3] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nprocedure inicializar_conjunto (var c: conjunto);\n(* Cria um conjunto vazio. Deve ser chamado antes de qualquer operacao no conjunto. *)\n(* Custo: constante. *)\nbegin\n       c.card:= 0;\nend;\nfunction uniao (c1, c2: conjunto): conjunto;\n(* Obtem a uniao dos conjuntos c1 e c2. *)\n(* Custo: como estao ordenados, linear. *)\nvar i ,j ,k, l : longint; uni: conjunto;\nbegin\n       inicializar_conjunto (uni);\n       i:= 1; j:= 1; k:= 0;\n       while (i <= c1.card) and (j <= c2.card) do\n       begin\n             k:= k + 1;\n              if c1.v[ i ] < c2.v[ j ] then (* avanca apontador do primeiro vetor *)\n             begin\n                    uni.v[k]:= c1.v[ i ]; i:= i + 1;\n             end\n              else if c1.v[ i ] > c2.v[ j ] then (* avanca apontador do segundo vetor *)\n             begin\n                    uni.v[k]:= c2.v[ j ]; j:= j + 1;\n             end\n              else (* descarta um dos repetidos e avanca os dois apontadores *)\n             begin\n                    uni.v[k]:= c1.v[ i ];\n                     i:= i + 1; j:= j + 1;\n             end;\n       end; (* while *)\n       for l:= i to c1.card do\n       begin\n             k:= k + 1; uni.v[k]:= c1.v[ l ];\n       end;\n       for l:= j to c2.card do\n       begin\n             k:= k + 1; uni.v[k]:= c2.v[ l ];\n       end;\n       uni.card:= k;\n       uniao:= uni;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  r:=uniao(a,b); writeln(r.card)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n"
+}

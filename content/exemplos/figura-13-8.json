@@ -1,0 +1,26 @@
+{
+  "id": "figura-13-8",
+  "capitulo": 13,
+  "secao": "13.1",
+  "pagina": 321,
+  "paginaPdf": 332,
+  "figura": "13.8",
+  "titulo": "Distribuindo as minas",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "gerar_minas"
+  ],
+  "fonte": "procedure gerar_minas (var c: campo_minado);\n(* coloca o total de minas definido em posicoes aleatorias do campo *)\nvar i , x, y: longint;\nbegin\n       randomize;\n       for i:= 1 to c.total_minas do\n       begin\n             repeat\n                    x:= random (c.x) + 1;\n                    y:= random (c.y) + 1;\n              until c.m[x,y]. info =NADA; (* garante mina em lugar vazio *)\n              c.m[x,y]. info:= MINA;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 13.1, p. 321, figura 13.8. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=332\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_13_8;\n{$mode objfpc}{$R+}\nconst MAX=3; { No livro: 9. Reduzido para a amostra. }\nMINA=-1; NADA=0; BORDA=-2; VITORIA=1; DERROTA=2; EM_ANDAMENTO=3;\nSIMBOLO_MINA='@ '; SIMBOLO_SEM_MINA_VIZ=' '; SIMBOLO_ESCONDIDO='* ';\ntype quadrado = record info: LongInt; revelado: Boolean end;\nmatriz = array[0..MAX+1,0..MAX+1] of quadrado;\ncampo_minado = record\n  x,y,total_minas,falta_abrir,status: LongInt;\n  m: matriz\nend;\ncoordenada = record x,y: LongInt end;\npilha = record ini: LongInt; v: array[1..128] of coordenada end;\nvar c: campo_minado; p: pilha; e: coordenada; x,y: LongInt;\nprocedure gerar_minas (var c: campo_minado);\n(* coloca o total de minas definido em posicoes aleatorias do campo *)\nvar i , x, y: longint;\nbegin\n       randomize;\n       for i:= 1 to c.total_minas do\n       begin\n             repeat\n                    x:= random (c.x) + 1;\n                    y:= random (c.y) + 1;\n              until c.m[x,y]. info =NADA; (* garante mina em lugar vazio *)\n              c.m[x,y]. info:= MINA;\n       end;\nend;\n\nbegin\n  c.x:=3; c.y:=3; c.total_minas:=1; c.falta_abrir:=8; c.m[2,2].info:=MINA;\n  c.m[2,2].info:=0; gerar_minas(c); writeln(c.total_minas)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração compartilhada corresponde à fase de uso da rotina."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "1\n"
+}

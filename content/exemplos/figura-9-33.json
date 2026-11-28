@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-33",
+  "capitulo": 9,
+  "secao": "9.9.1",
+  "pagina": 207,
+  "paginaPdf": 218,
+  "figura": "9.33",
+  "titulo": "Calcula a ordem de uma permutação",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "ordem_permutacao"
+  ],
+  "fonte": "function ordem_permutacao (var v: vetor_i; n: integer): int64;\nvar mmc, cont: int64;\n       p, i : integer;\nbegin\n      mmc := 1;\n       for i := 1 to n do\n       begin\n              cont := 1;\n             p := i ;\n             while (v[p] <> i) do\n             begin\n                    cont:= cont + 1;\n                    p := v[p];\n             end;\n             mmc := mmc * cont div mdc(mmc, cont);\n       end;\n       ordem_permutacao:= mmc;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.1, p. 207, figura 9.33. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=218\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_33;\n{$mode objfpc}{$R+}\ntype vetor_i = array[0..3] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar v: vetor_i; i: Integer;\nfunction mdc(a,b: Int64): Int64;\nvar resto: Int64;\nbegin\n  while b <> 0 do\n  begin\n    resto := a mod b;\n    a := b;\n    b := resto\n  end;\n  mdc := a\nend;\nfunction ordem_permutacao (var v: vetor_i; n: integer): int64;\nvar mmc, cont: int64;\n       p, i : integer;\nbegin\n      mmc := 1;\n       for i := 1 to n do\n       begin\n              cont := 1;\n             p := i ;\n             while (v[p] <> i) do\n             begin\n                    cont:= cont + 1;\n                    p := v[p];\n             end;\n             mmc := mmc * cont div mdc(mmc, cont);\n       end;\n       ordem_permutacao:= mmc;\nend;\n\nbegin\n  v[1]:=2; v[2]:=3; v[3]:=1;\n  writeln(ordem_permutacao(v,3))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n"
+}

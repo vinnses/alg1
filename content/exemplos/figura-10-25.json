@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-25",
+  "capitulo": 10,
+  "secao": "10.5.1",
+  "pagina": 248,
+  "paginaPdf": 259,
+  "figura": "10.25",
+  "titulo": "Procedure para fazer zoom em uma imagem PGM",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "zoom_pgm"
+  ],
+  "fonte": "procedure zoom_pgm (var O: imagem; lO,cO: integer;\n                           var D: imagem; var lD, cD, maxD: integer);\nvar i , j : integer;\nbegin\n             lD:= lO div 2;\n             cD:= cO div 2;\n              for i:= 1 to lD do\n                           for j:= 1 to cD do\n                                        D[ i , j]:= media_4_vizinhos (O, i , j);\n             maxD:= maior_valor (D,lD,cD);\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.5.1, p. 248, figura 10.25. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=259\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_25;\n{$mode objfpc}{$R+}\nconst limiar=12;\ntype imagem = array[1..2, 1..3] { No livro: 1..8, 1..8. Reduzido para a amostra. } of Integer;\nvar a,b: imagem; l,c,m: Integer;\nfunction media_4_vizinhos (var O: imagem; i , j : integer): integer;\nvar x,y: integer;\nbegin\n             x:= 2*i - 1;\n             y:= 2*j - 1;\n             media_4_vizinhos:= (O[x,y] + O[x+1,y] + O[x,y+1] + O[x+1,y+1]) div 4;\nend;\n\nfunction maior_valor (var O: imagem; l ,c: integer): integer;\nvar i ,j , m: integer;\nbegin\n      m:= O[1 ,1];\n       for i:= 1 to l do\n              for j:= 1 to c do\n                     if O[ i , j ] > m then\n                          m:= O[ i , j ];\n       maior_valor:= m;\nend;\nprocedure zoom_pgm (var O: imagem; lO,cO: integer;\n                           var D: imagem; var lD, cD, maxD: integer);\nvar i , j : integer;\nbegin\n             lD:= lO div 2;\n             cD:= cO div 2;\n              for i:= 1 to lD do\n                           for j:= 1 to cD do\n                                        D[ i , j]:= media_4_vizinhos (O, i , j);\n             maxD:= maior_valor (D,lD,cD);\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  zoom_pgm(a,2,2,b,l,c,m); writeln(b[1,1])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A imagem da demonstração usa dimensões reduzidas.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n"
+}

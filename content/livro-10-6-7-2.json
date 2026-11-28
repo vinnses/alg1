@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-7-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.7 · exercício 2",
+  "enunciado": "2. Os incas construíram pirâmides de base quadrada em que a única forma de\n     se atingir o topo era seguir em espiral pela borda, que acabava formando uma\n     escada em espiral. Faça um programa em Pascal que leia do teclado uma matriz\n     quadrada N × N de números inteiros e verifica se a matriz é inca; ou seja, se\n     partindo do canto superior esquerdo da matriz, no sentido horário, em espiral,\n     a posição seguinte na ordem é o inteiro consecutivo da posição anterior. Por\n     exemplo, as matrizes abaixo são incas:\n\n        1    2    3   4          1    2    3    4   5\n       12   13   14   5         16   17   18   19   6\n       11   16   15   6         15   24   25   20   7\n       10    9    8   7         14   23   22   21   8\n                                13   12   11   10   9\n\n    O programa deve ler do teclado a dimensão da matriz (um inteiro N , 1 ≤\n    N ≤ 100) e em cada uma das próximas N linhas, os inteiros correspondentes às\n    entradas da matriz naquela linha. A saída do programa deve ser “A matriz eh\n    inca” ou “A matriz nao eh inca”.\n270   CAPÍTULO 10. MATRIZES",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.7, p. 269. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=280",
+  "caso": {
+    "entrada": "4\n1 2 3 4\n12 13 14 5\n11 16 15 6\n10 9 8 7\n",
+    "saida": "A matriz eh inca\n"
+  },
+  "solucao": "solucoes/livro-10-6-7-2.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2006-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2006.2 · Prova 2 · Questão 1",
+  "enunciado": "Substitua a primeira ocorrência de uma palavra por outra num vetor de caracteres. Informe os três comprimentos na primeira linha e um texto por linha.",
+  "referencia": "Prova 2006.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2006.2.2.pdf",
+  "caso": {
+    "entrada": "10 5 7\nexempro un\nro un\nlo dois\n",
+    "saida": "exemplo dois\n"
+  },
+  "solucao": "solucoes/prova-2006-2-2-q1.pas"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "prova-2019-2-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2019.2 · Prova 3",
+  "enunciado": "Abra o PDF para ler a prova digitalizada.",
+  "referencia": "Prova 2019.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2019.2.3.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2019-2-3-q1",
+    "prova-2019-2-3-q2"
+  ],
+  "solucao": null
+}

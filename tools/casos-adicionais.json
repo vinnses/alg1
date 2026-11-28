@@ -1,0 +1,1796 @@
+{
+  "livro-9-10-2-2": [
+    {
+      "entrada": "4\n-2 -7 7 2\n",
+      "saida": "1.00\n"
+    },
+    {
+      "entrada": "3\n1 2 3\n",
+      "saida": "divisao por zero\n"
+    },
+    {
+      "entrada": "0\n",
+      "saida": "vetor vazio\n"
+    },
+    {
+      "entrada": "4\n-4 2 3 -1\n",
+      "saida": "1.00\n"
+    }
+  ],
+  "livro-9-10-2-3": [
+    {
+      "entrada": "-2 -6 7 2 0\n7 3 2 0\n",
+      "saida": "pertence\nnao pertence\npertence\n"
+    },
+    {
+      "entrada": "0\n2 -2 0\n",
+      "saida": "nao pertence\nnao pertence\n"
+    }
+  ],
+  "livro-9-10-2-5": [
+    {
+      "entrada": "7\n1 3 4 8 8 10 15\n4\n",
+      "saida": "1 3 4 15 8 10\n"
+    },
+    {
+      "entrada": "1\n6\n1\n",
+      "saida": "\n"
+    },
+    {
+      "entrada": "3\n5 6 7\n3\n",
+      "saida": "5 6\n"
+    }
+  ],
+  "livro-9-10-2-9": [
+    {
+      "entrada": "5\n1 2 3 2 3\n",
+      "saida": "3 distintos\n1 ocorre 1 vez(es)\n2 ocorre 2 vez(es)\n3 ocorre 2 vez(es)\n"
+    },
+    {
+      "entrada": "4\n-2 -2 0 -2\n",
+      "saida": "2 distintos\n-2 ocorre 3 vez(es)\n0 ocorre 1 vez(es)\n"
+    }
+  ],
+  "livro-9-10-2-11": [
+    {
+      "entrada": "",
+      "saida": "Semana 1: regimento 1\n2:1050 3:1000 4:950 5:830 6:850 7:800 8:750 9:700 10:650 11:600 12:550 13:500 14:450 15:400 16:350 17:300 18:250 19:200 20:150 \nSemana 2: regimento 2\n3:1100 4:1050 5:860 6:950 7:900 8:850 9:800 10:750 11:700 12:650 13:600 14:550 15:500 16:450 17:400 18:350 19:300 20:250 \nSemana 3: regimento 3\n4:1150 5:890 6:1050 7:1000 8:950 9:900 10:850 11:800 12:750 13:700 14:650 15:600 16:550 17:500 18:450 19:400 20:350 \nSemana 4: regimento 4\n5:920 6:1150 7:1100 8:1050 9:1000 10:950 11:900 12:850 13:800 14:750 15:700 16:650 17:600 18:550 19:500 20:450 \nSemana 5: regimento 6\n5:950 7:1200 8:1150 9:1100 10:1050 11:1000 12:950 13:900 14:850 15:800 16:750 17:700 18:650 19:600 20:550 \nSemana 6: regimento 7\n5:980 8:1250 9:1200 10:1150 11:1100 12:1050 13:1000 14:950 15:900 16:850 17:800 18:750 19:700 20:650 \nSemana 7: regimento 8\n5:1010 9:1300 10:1250 11:1200 12:1150 13:1100 14:1050 15:1000 16:950 17:900 18:850 19:800 20:750 \nSemana 8: regimento 9\n5:1040 10:1350 11:1300 12:1250 13:1200 14:1150 15:1100 16:1050 17:1000 18:950 19:900 20:850 \nSemana 9: regimento 10\n5:1070 11:1400 12:1350 13:1300 14:1250 15:1200 16:1150 17:1100 18:1050 19:1000 20:950 \nSemana 10: regimento 11\n5:1100 12:1450 13:1400 14:1350 15:1300 16:1250 17:1200 18:1150 19:1100 20:1050 \nSemana 11: regimento 12\n5:1130 13:1500 14:1450 15:1400 16:1350 17:1300 18:1250 19:1200 20:1150 \nSemana 12: regimento 13\n5:1160 14:1550 15:1500 16:1450 17:1400 18:1350 19:1300 20:1250 \nSemana 13: regimento 14\n5:1190 15:1600 16:1550 17:1500 18:1450 19:1400 20:1350 \nSemana 14: regimento 15\n5:1220 16:1650 17:1600 18:1550 19:1500 20:1450 \nSemana 15: regimento 16\n5:1250 17:1700 18:1650 19:1600 20:1550 \nSemana 16: regimento 17\n5:1280 18:1750 19:1700 20:1650 \nSemana 17: regimento 18\n5:1310 19:1800 20:1750 \nSemana 18: regimento 19\n5:1340 20:1850 \nSemana 19: regimento 20\n5:1370 \nSemana 20: regimento 5\n\nQuinto regimento: 20\n"
+    }
+  ],
+  "livro-9-10-2-12": [
+    {
+      "entrada": "719\n1\n15\n0\n",
+      "saida": "53 = 7 x 3! + 1 x 2! + 9 x 1!\n1 = 1 x 1!\n7 = 1 x 2! + 5 x 1!\n"
+    },
+    {
+      "entrada": "102 0\n",
+      "saida": "8 = 1 x 3! + 0 x 2! + 2 x 1!\n"
+    }
+  ],
+  "livro-9-10-2-13": [
+    {
+      "entrada": "1 45.3\n1 34.3\n4 9\n1 40.8\n2 11.9\n2 34.3\n0\n",
+      "saida": "45.3\n34.3 45.3\n34.3 40.8 45.3\nerro\n40.8 45.3\n40.8 45.3\n"
+    },
+    {
+      "entrada": "2 5.5 1 0.0 2 0.0 0\n",
+      "saida": "erro\n0.0\n\n\n"
+    }
+  ],
+  "livro-9-10-2-14": [
+    {
+      "entrada": "7 3 2 6 0\n5 1 8 4 9 0\n",
+      "saida": "7 3 2 6 5 1 8 4 9\n"
+    },
+    {
+      "entrada": "0\n3 -1 0\n",
+      "saida": "3 -1\n"
+    },
+    {
+      "entrada": "0\n0\n",
+      "saida": "\n"
+    }
+  ],
+  "livro-9-10-3-6": [
+    {
+      "entrada": "11\n5 3 8 2 3 9 8 9 7 5 3\n",
+      "saida": "5 3 8 2 9 7 3 3 5 8 9\n"
+    },
+    {
+      "entrada": "6\n4 4 3 3 2 2\n",
+      "saida": "4 3 2 2 3 4\n"
+    },
+    {
+      "entrada": "0\n",
+      "saida": "\n"
+    }
+  ],
+  "livro-9-10-3-7": [
+    {
+      "entrada": "5 2 4 7 -1 2\n3 1 1 1\n0\n",
+      "saida": "2 4 7 -1 2\n2 4 7 -1\n1 1 1\n1\n"
+    },
+    {
+      "entrada": "1 -8\n0\n",
+      "saida": "-8\n-8\n"
+    }
+  ],
+  "livro-9-10-4-1": [
+    {
+      "entrada": "6 4\n1 2 3 4 5 6\n3 4 5 6\n",
+      "saida": "3\n"
+    },
+    {
+      "entrada": "3 1\n4 7 2\n6\n",
+      "saida": "0\n"
+    },
+    {
+      "entrada": "3 2\n1 1 1\n1 1\n",
+      "saida": "1\n"
+    }
+  ],
+  "livro-9-10-4-3": [
+    {
+      "entrada": "2\n-2 0 1\n1 0.000001 12\n",
+      "saida": "1.414214\n"
+    },
+    {
+      "entrada": "2 -2 0 1\n0 0.001 10\n",
+      "saida": "Derivada nula.\n"
+    },
+    {
+      "entrada": "2 -4 0 1\n2 0.001 1\n",
+      "saida": "2.000000\n"
+    }
+  ],
+  "livro-9-10-4-4": [
+    {
+      "entrada": "10 6 8\n5 9 5 6 7 8 4 0 1 3\n7 8 4 0 1 3\n1 2 3 4 5 6 7 8\n",
+      "saida": "5 9 5 6 1 2 3 4 5 6 7 8\n"
+    },
+    {
+      "entrada": "5 5 0\n1 2 3 4 5\n1 2 3 4 5\n",
+      "saida": "\n"
+    },
+    {
+      "entrada": "3 1 2\n1 2 3\n9\n1 0\n",
+      "saida": "1 2 3\n"
+    }
+  ],
+  "livro-9-10-6-1": [
+    {
+      "entrada": "5 3\n1 8 1 8 1\n1 8 1\n",
+      "saida": "2 1 3\n"
+    },
+    {
+      "entrada": "3 1\n4 7 2\n6\n",
+      "saida": "0\n"
+    }
+  ],
+  "livro-9-10-6-3": [
+    {
+      "entrada": "6\n13 32 99 2 26 12\n",
+      "saida": "2.00 12.00 13.00 32.00 99.00 26.00\n"
+    },
+    {
+      "entrada": "4\n-1.5 -2.3 -1.5 1.4\n",
+      "saida": "-2.30 -1.50 -1.50 1.40\n"
+    }
+  ],
+  "livro-10-6-2-3": [
+    {
+      "entrada": "4 5\n1 2 3 1 2\n1 2 2 2 3\n2 3 4 5 6\n8 7 6 4 2\n",
+      "saida": "2 2\n2 4\n"
+    },
+    {
+      "entrada": "3 1\n8 8 8\n",
+      "saida": "1 1\n3 1\n"
+    }
+  ],
+  "livro-10-6-3-2": [
+    {
+      "entrada": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n3\n7 6 5\n2 3\n",
+      "saida": "sim\n"
+    },
+    {
+      "entrada": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n3\n9 5 1\n3 1\n",
+      "saida": "sim\n"
+    },
+    {
+      "entrada": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n3\n9 5 6\n3 1\n",
+      "saida": "nao\n"
+    }
+  ],
+  "livro-10-6-3-4": [
+    {
+      "entrada": "4\n4 1 2 3\n5 2 1 400\n2 1 3 8\n7 1 2 5\n8\n1 4 2 4 4 3 2 1\n",
+      "saida": "417\n"
+    },
+    {
+      "entrada": "1\n9\n1\n1\n",
+      "saida": "0\n"
+    }
+  ],
+  "livro-10-6-7-2": [
+    {
+      "entrada": "4\n1 2 3 4\n12 13 14 5\n11 16 15 6\n10 9 8 7\n",
+      "saida": "A matriz eh inca\n"
+    },
+    {
+      "entrada": "3\n1 2 3\n8 0 4\n7 6 5\n",
+      "saida": "A matriz nao eh inca\n"
+    },
+    {
+      "entrada": "1\n7\n",
+      "saida": "A matriz eh inca\n"
+    }
+  ],
+  "livro-10-6-7-1": [
+    {
+      "entrada": "1 1 1\n1 1 1 1\n2 2 2\n1 1 1 2\n1 1 2 1\n4 3 2\n3 2 1 1\n4 2 2 2\n0 0 0\n",
+      "saida": "Não há posições perdidas.\nExiste uma posição perdida.\nExistem 5 posições perdidas.\n"
+    },
+    {
+      "entrada": "3 2 0\n0 0 0\n",
+      "saida": "Existem 6 posições perdidas.\n"
+    }
+  ],
+  "prova-2025-1-3": [
+    {
+      "entrada": "1 42 1 3 1 17 0\n",
+      "saida": "VALIDO\n"
+    },
+    {
+      "entrada": "1 42 1 3 42 0\n",
+      "saida": "INVALIDO\n"
+    },
+    {
+      "entrada": "0\n",
+      "saida": "VALIDO\n"
+    }
+  ],
+  "prova-2021-1-2": [
+    {
+      "entrada": "7\n3 4 8 4 4 3 2\n",
+      "saida": "3 4 8 3 2\n"
+    },
+    {
+      "entrada": "17\n8 8 2 2 3 4 4 8 8 8 2 2 3 8 8 8 8\n",
+      "saida": "2 2 3 4 4 8 8 8 2 2 3 8 8 8 8\n"
+    },
+    {
+      "entrada": "3\n5 6 7\n",
+      "saida": "5 6 7\n"
+    }
+  ],
+  "prova-2021-2-3": [
+    {
+      "entrada": "4 5\n7 9 3 10 2\n10 2 7 9 3\n2 7 9 3 10\n9 3 10 2 7\n",
+      "saida": "Matriz com linhas em rotacao circular\n"
+    },
+    {
+      "entrada": "5 5\n7 9 3 10 2\n10 3 7 9 2\n2 7 9 3 10\n9 3 10 2 7\n9 10 3 2 7\n",
+      "saida": "2 5 : linhas que nao sao rotacoes circulares\n"
+    },
+    {
+      "entrada": "2 4\n1 2 1 3\n1 3 1 2\n",
+      "saida": "Matriz com linhas em rotacao circular\n"
+    }
+  ],
+  "prova-2018-2-3": [
+    {
+      "entrada": "4\n2\n12 20 30 0\n8 12 2 0\n34 70 37 4\n112 100 25 12\n",
+      "saida": "20 30\n112 37\n"
+    },
+    {
+      "entrada": "4\n1\n12 20 30 0\n8 12 2 0\n34 70 37 4\n112 100 25 12\n",
+      "saida": "20 30 30\n70 70 37\n112 100 37\n"
+    },
+    {
+      "entrada": "2\n2\n-8 -3\n-2 -7\n",
+      "saida": "-2\n"
+    }
+  ],
+  "prova-2014-2-2": [
+    {
+      "entrada": "3 3 3 8 8 8 2 2 2 1\n2 3 3 7 9 9 2 2 1 1\n3\n",
+      "saida": "PARECIDOS\n"
+    },
+    {
+      "entrada": "3 3 3 8 8 8 2 2 2 1\n2 3 3 5 9 9 2 2 6 1\n1\n",
+      "saida": "DIFERENTES com 2 discrepantes\n"
+    }
+  ],
+  "prova-2014-1-3": [
+    {
+      "entrada": "5\n15 1 1996\n5 11 1965\n16 3 1951\n5 1 1996\n25 6 1965\n",
+      "saida": "16 3 1951\n25 6 1965\n5 11 1965\n5 1 1996\n15 1 1996\n"
+    },
+    {
+      "entrada": "3\n11 8 2026\n1 1 2026\n11 8 2026\n",
+      "saida": "1 1 2026\n11 8 2026\n11 8 2026\n"
+    }
+  ],
+  "prova-2014-1-2": [
+    {
+      "entrada": "10\n7 2 1 6 6 7 9 12 8 10\n",
+      "saida": "6\n"
+    },
+    {
+      "entrada": "10\n8 2 1 6 7 3 9 5 10 4\n",
+      "saida": "o vetor nao esta arrumado\n"
+    },
+    {
+      "entrada": "10\n5 2 1 6 6 7 9 12 8 10\n",
+      "saida": "5\n"
+    },
+    {
+      "entrada": "3\n1.2 1.2 8.5\n",
+      "saida": "2\n"
+    }
+  ],
+  "prova-2013-1-3": [
+    {
+      "entrada": "3 3\n1 2 5\n4 6 7\n10 8 3\n3 4\n1 2 1 2\n9 6 7 3\n8 7 2 8\n4 2\n-23 -12\n0 2\n16 15\n57 33\n4 4\n2 2 2 2\n2 2 2 2\n2 2 2 2\n2 2 2 2\n0 0\n",
+      "saida": "4\n3\n4\n1\n"
+    },
+    {
+      "entrada": "2 2\n-4 -3\n-2 -1\n0 0\n",
+      "saida": "4\n"
+    }
+  ],
+  "prova-2019-2-3-q1": [
+    {
+      "entrada": "5 7\n45 10 5 8 10 2 56\n8 12 6 6 4 8 7\n12 4 5 6 7 10 11\n12 8 9 1 4 32 6\n8 12 9 1 4 7 8\n1 2\n4 4\n3 3\n5 6\n",
+      "saida": "soma: 21\n"
+    },
+    {
+      "entrada": "2 2\n1 2\n3 4\n1 1\n2 1\n1 2\n2 2\n",
+      "saida": "soma: 0\n"
+    }
+  ],
+  "prova-2019-2-3-q2": [
+    {
+      "entrada": "11 21 33 47 0 47 33 21 11 0\n",
+      "saida": "SIM\n"
+    },
+    {
+      "entrada": "7 8 44 0 7 8 44 0\n",
+      "saida": "NAO\n"
+    },
+    {
+      "entrada": "7 8 44 0 44 8 7 33 0\n",
+      "saida": "NAO\n"
+    },
+    {
+      "entrada": "9 4 0 4 0\n",
+      "saida": "NAO\n"
+    },
+    {
+      "entrada": "0 0\n",
+      "saida": "SIM\n"
+    }
+  ],
+  "livro-12-3-2": [
+    {
+      "entrada": "3\n12 7 19\n",
+      "saida": "Tamanho: 3\nTopo: 19\n19\n7\n12\n"
+    },
+    {
+      "entrada": "0\n",
+      "saida": "Tamanho: 0\n"
+    }
+  ],
+  "prova-2020-2-2-q1": [
+    {
+      "entrada": "10 56 12 15 8 33 98 13 0\n3 2\n",
+      "saida": "10 8 33 98 13\n"
+    },
+    {
+      "entrada": "10 56 12 15 8 33 98 13 0\n5 7\n",
+      "saida": "10 56 12 15 8 33 98 13\n"
+    },
+    {
+      "entrada": "8 9 0\n2 1\n",
+      "saida": "\n"
+    }
+  ],
+  "prova-2020-2-2-q2": [
+    {
+      "entrada": "10 5\n1 2 3 4 5 6 7 8 9 10\n-1 -2 -3 -4 -5\n4\n",
+      "saida": "1 2 3 -1 -2 -3 -4 -5 4 5 6 7 8 9 10\n"
+    },
+    {
+      "entrada": "2 1\n3 4\n9\n3\n",
+      "saida": "3 4 9\n"
+    },
+    {
+      "entrada": "2 1\n3 4\n9\n4\n",
+      "saida": "Nao foi possivel inserir o vetor.\n"
+    }
+  ],
+  "livro-11-4-2-1": [
+    {
+      "entrada": "3\nFulano\n41\n90001823\nBeltrano\n16\n98989876\nSicrano\n21\n96666666\n",
+      "saida": "Fulano\nSicrano\n"
+    },
+    {
+      "entrada": "2\nMaria Aparecida\n41\n00018\nEva\n31\n018\n",
+      "saida": "Maria Aparecida\n"
+    }
+  ],
+  "livro-11-4-2-2": [
+    {
+      "entrada": "3\nFulano\n41\n90001823\n25 10 2001\nBeltrano\n16\n98989876\n13 8 1994\nSicrano\n21\n96666666\n12 3 1999\n",
+      "saida": "Fulano\n"
+    },
+    {
+      "entrada": "2\nLia\n21\n021\n4 3 2000\nLu\n21\n022\n5 3 2000\n",
+      "saida": "Lu\n"
+    }
+  ],
+  "livro-11-4-2-3": [
+    {
+      "entrada": "3\nFulano\n41\n90001823\n25 10 2001\nBeltrano\n16\n98989876\n13 8 1994\nSicrano\n21\n96666666\n12 3 1999\n",
+      "saida": "Beltrano, 16, 98989876, 13/8/1994\nFulano, 41, 90001823, 25/10/2001\nSicrano, 21, 96666666, 12/3/1999\n"
+    },
+    {
+      "entrada": "1\nJosé Maria\n41\n000999\n9 3 2020\n",
+      "saida": "José Maria, 41, 000999, 9/3/2020\n"
+    }
+  ],
+  "livro-11-4-2-4": [
+    {
+      "entrada": "3\nBeltrano\n16\n98989876\n13 8 1994\nFulano\n41\n90001823\n25 10 2001\nSicrano\n21\n96666666\n12 3 1999\nMachin\n14\n96969696\n27 4 1957\n",
+      "saida": "Beltrano, 16, 98989876, 13/8/1994\nFulano, 41, 90001823, 25/10/2001\nMachin, 14, 96969696, 27/4/1957\nSicrano, 21, 96666666, 12/3/1999\n"
+    },
+    {
+      "entrada": "0\nLia\n41\n001\n2 1 1999\n",
+      "saida": "Lia, 41, 001, 2/1/1999\n"
+    }
+  ],
+  "livro-12-3-1": [
+    {
+      "entrada": "1 2 3 4\n",
+      "saida": "5/4\n-1/4\n3/8\n2/3\n"
+    },
+    {
+      "entrada": "1 -2 0 4\n",
+      "saida": "-1/2\n-1/2\n0/1\nDivisao por zero.\n"
+    },
+    {
+      "entrada": "1 0 2 1\n",
+      "saida": "Denominador zero.\n"
+    }
+  ],
+  "livro-12-3-7": [
+    {
+      "entrada": "1\n1 2\n2\n0 3 1\n2\n",
+      "saida": "0.00 3.00 7.00 2.00\n50.00\n"
+    },
+    {
+      "entrada": "1\n0 0\n1\n1 1\n1\n",
+      "saida": "0.00\n0.00\n"
+    }
+  ],
+  "livro-9-10-7-1": [
+    {
+      "entrada": "150 121\n149 119\n148 119\n147 119\n146 119\n145 119\n144 119\n143 119\n142 119\n141 119\n140 119\n139 119\n138 119\n137 119\n136 119\n135 119\n134 119\n133 119\n132 119\n131 119\n130 119\n129 119\n128 119\n127 119\n126 119\n125 119\n124 119\n123 119\n122 119\n121 119\n120 119\n119 119\n118 119\n117 119\n116 119\n115 119\n114 119\n113 119\n112 119\n111 119\n110 119\n109 119\n108 119\n107 119\n106 119\n105 119\n104 119\n103 119\n102 119\n101 119\n100 119\n99 119\n98 119\n97 119\n96 119\n95 119\n94 119\n93 119\n92 119\n91 119\n90 119\n89 119\n88 119\n87 119\n86 119\n85 119\n84 119\n83 119\n82 119\n81 119\n80 119\n79 119\n78 119\n77 119\n76 119\n75 119\n74 119\n73 119\n72 119\n71 119\n70 119\n69 119\n68 119\n67 119\n66 119\n65 119\n64 119\n63 119\n62 119\n61 119\n60 119\n59 119\n58 119\n57 119\n56 119\n55 119\n54 119\n53 119\n52 119\n51 119\n50 119\n49 119\n48 119\n47 119\n46 119\n45 119\n44 119\n43 119\n42 119\n41 119\n40 119\n39 119\n38 119\n37 119\n36 119\n35 119\n34 119\n33 119\n32 119\n31 119\n30 119\n29 119\n28 119\n27 119\n26 119\n25 119\n24 119\n23 119\n22 119\n21 119\n20 119\n19 119\n18 119\n17 119\n16 119\n15 119\n14 119\n13 119\n12 119\n11 119\n10 119\n9 119\n8 119\n7 119\n6 119\n5 119\n4 119\n3 119\n2 119\n1 120\n",
+      "saida": "2\n"
+    }
+  ],
+  "livro-9-10-1-1": [
+    {
+      "entrada": "5\n7 3 8 2 3\n",
+      "saida": "2 3 3 7 8\n"
+    },
+    {
+      "entrada": "1\n2\n",
+      "saida": "2\n"
+    }
+  ],
+  "livro-9-10-3-3": [
+    {
+      "entrada": "10 9 8 7 6 5 4 3 2 1\n5 4 3 2 1 10 9 8 7 6\n10 1 9 2 8 3 7 4 6 5\n2 3 4 5 6 7 8 9 10 1\n1 10 2 9 3 8 4 7 5 6\n",
+      "saida": "a: 5\nb: 4\nc: 7\nd: 9\ne: 8\nMenor: b\nMaior: d\n"
+    }
+  ],
+  "livro-9-10-3-4": [
+    {
+      "entrada": "5 4 3 9 1 5 9 8 8 6\n",
+      "saida": "1:5 3:3 4:2 5:1 5:6 6:10 8:8 8:9 9:7 9:4\n"
+    }
+  ],
+  "livro-9-10-3-5": [
+    {
+      "entrada": "5 4 3 9 1 5 9 8 8 6\n",
+      "saida": "1:5 3:3 4:2 5:1 5:6 6:10 8:8 8:9 9:4 9:7\n"
+    }
+  ],
+  "livro-10-6-5-3": [
+    {
+      "entrada": "5 8\n0 -1 0 -1 -1 0 -1 0\n0 0 0 0 -1 0 0 0\n0 0 -1 -1 0 0 -1 0\n-1 0 0 0 0 -1 0 0\n0 0 -1 0 0 0 -1 -1\n",
+      "saida": "1 -1 2 -1 -1 3 -1 4\n5 6 0 0 -1 7 0 0\n8 0 -1 -1 9 0 -1 0\n-1 10 0 11 0 -1 12 0\n13 0 -1 14 0 0 -1 -1\n"
+    },
+    {
+      "entrada": "1 3\n0 -1 0\n",
+      "saida": "0 -1 0\n"
+    }
+  ],
+  "livro-12-3-3": [
+    {
+      "entrada": "4\n3 1 3 9\n3\n9 5 1\n",
+      "saida": "Uniao: 3 1 9 5\nIntersecao: 1 9\nDiferenca: 3\nA nao esta contido em B\nTamanho de A apos remocao: 2\n"
+    },
+    {
+      "entrada": "0\n1\n8\n",
+      "saida": "Uniao: 8\nIntersecao:\nDiferenca:\nA esta contido em B\nTamanho de A apos remocao: 0\n"
+    }
+  ],
+  "livro-12-3-9": [
+    {
+      "entrada": "3 4 7 2 1 8 5 6 9\n8 2 9 3 5 6 4 7 1\n6 1 5 9 7 4 2 3 8\n4 6 1 7 9 2 8 5 3\n5 8 2 4 3 1 6 9 7\n9 7 3 8 6 5 1 4 2\n1 9 4 5 8 7 3 2 6\n7 5 8 6 2 3 9 1 4\n2 3 6 1 4 9 7 8 5\n",
+      "saida": "Correto\n"
+    },
+    {
+      "entrada": "1 2 3 4 5 6 7 8 9\n2 3 4 5 6 7 8 9 1\n3 4 5 6 7 8 9 1 2\n4 5 6 7 8 9 1 2 3\n5 6 7 8 9 1 2 3 4\n6 7 8 9 1 2 3 4 5\n7 8 9 1 2 3 4 5 6\n8 9 1 2 3 4 5 6 7\n9 1 2 3 4 5 6 7 8\n",
+      "saida": "Incorreto\n"
+    }
+  ],
+  "livro-12-3-4": [
+    {
+      "entrada": "1 15\n1 8\n3\n2\n4\n5\n6\n3\n0\n",
+      "saida": "15\n15\n8\n1\nFila vazia.\n"
+    },
+    {
+      "entrada": "1 1 1 2 1 3 1 4 1 5 1 6 1 7 1 8 1 9 6 1 9 4 0\n",
+      "saida": "Fila cheia.\n2 3 4 5 6 7 8 9\n"
+    }
+  ],
+  "livro-10-6-4-2": [
+    {
+      "entrada": "P2\n11 10\n40\n40 5 5 5 5 5 5 5 5 40 0\n5 20 20 5 5 5 5 5 5 5 5\n5 5 20 5 5 5 0 0 0 0 0\n5 5 20 20 5 5 20 20 0 0 5\n5 5 5 5 5 5 0 20 0 0 0\n5 5 5 5 5 5 0 20 20 0 5\n5 5 5 5 11 11 11 0 0 0 0\n5 5 5 5 20 20 11 5 5 5 5\n5 5 5 5 11 20 11 5 5 5 0\n40 5 5 5 11 20 20 5 5 40 5\nP2\n3 3\n20\n20 20 -1\n-1 20 -1\n-1 20 20\n",
+      "saida": "2 2\n7 4\n5 8\n"
+    },
+    {
+      "entrada": "P2\n2 1\n8\n4 7\nP2\n1 1\n8\n8\n",
+      "saida": ""
+    }
+  ],
+  "livro-10-6-4-3": [
+    {
+      "entrada": "P2\n11 10\n40\n40 5 5 5 5 5 5 5 5 40 0\n5 20 20 5 5 5 5 5 5 5 5\n5 5 20 5 5 5 0 0 0 0 0\n5 5 20 20 5 5 20 20 0 0 5\n5 5 5 5 5 5 0 20 0 0 0\n5 5 5 5 5 5 0 20 20 0 5\n5 5 5 5 11 11 11 0 0 0 0\n5 5 5 5 20 20 11 5 5 5 5\n5 5 5 5 11 20 11 5 5 5 0\n40 5 5 5 11 20 20 5 5 40 5\nP2\n3 3\n20\n20 20 -1\n-1 20 -1\n-1 20 20\n",
+      "saida": "P2\n11 10\n40\n40 40 40 40 40 5 5 5 5 40 0\n40 20 20 5 40 5 5 5 5 5 5\n40 5 20 5 40 40 40 40 40 40 0\n40 5 20 20 40 40 20 20 0 40 5\n40 40 40 40 40 40 0 20 0 40 0\n5 5 5 5 5 40 0 20 20 40 5\n5 5 5 40 40 40 40 40 40 40 0\n5 5 5 40 20 20 11 40 5 5 5\n5 5 5 40 11 20 11 40 5 5 0\n40 5 5 40 11 20 20 40 5 40 5\n"
+    },
+    {
+      "entrada": "P2\n2 1\n8\n4 7\nP2\n1 1\n8\n4\n",
+      "saida": "P2\n2 1\n8\n4 8\n"
+    }
+  ],
+  "livro-11-4-4-1": [
+    {
+      "entrada": "1\nP2\n4 2\n9\n0 9 8 9\n8 9 0 0\n",
+      "saida": "P2\n4 2\n1\n0 1 1 1\n1 1 0 0\n4\n0 5 0 0\nP2\n4 2\n1\n0 1 1 1\n1 1 0 0\n"
+    },
+    {
+      "entrada": "1\nP2\n2 1\n9\n4 4\n",
+      "saida": "P2\n2 1\n1\n0 0\n2\n0 0\nP2\n2 1\n1\n0 0\n"
+    }
+  ],
+  "livro-10-6-6-1": [
+    {
+      "entrada": "5 4\n1 2 17\n3 1 13\n3 3 -12\n4 3 25\n0 0 0\n5 4\n1 2 -17\n3 3 3.50\n5 4 2\n0 0 0\n",
+      "saida": "0.00 0.00 0.00 0.00\n0.00 0.00 0.00 0.00\n13.00 0.00 -8.50 0.00\n0.00 0.00 25.00 0.00\n0.00 0.00 0.00 2.00\n"
+    },
+    {
+      "entrada": "1 1\n1 1 2.50\n0 0 0\n1 1\n1 1 -2.50\n0 0 0\n",
+      "saida": "0.00\n"
+    },
+    {
+      "entrada": "1 2\n0 0 0\n2 1\n0 0 0\n",
+      "saida": "Nao foi possivel somar as matrizes.\n"
+    }
+  ],
+  "livro-11-4-5-1": [
+    {
+      "entrada": "4 4\n0 0 0 1.2\n7.3 0 99 0\n0 2 0 0\n0 17 0 0\n4 4\n0 0 2 0\n0 0 -99 0\n0 0 0 0\n0 0 0 0\n",
+      "saida": "0.00 0.00 2.00 1.20\n7.30 0.00 0.00 0.00\n0.00 2.00 0.00 0.00\n0.00 17.00 0.00 0.00\n"
+    },
+    {
+      "entrada": "1 1\n0\n1 1\n-2.50\n",
+      "saida": "-2.50\n"
+    },
+    {
+      "entrada": "1 1\n1\n1 2\n1 2\n",
+      "saida": "Dimensoes diferentes.\n"
+    }
+  ],
+  "prova-2018-1-2-q2": [
+    {
+      "entrada": "33 55 8 33 12 9 33 8 9 33 0\n",
+      "saida": "33: 4 vezes\n55: 1 vezes\n8: 2 vezes\n12: 1 vezes\n9: 2 vezes\n"
+    },
+    {
+      "entrada": "-8 -8 4 0\n",
+      "saida": "-8: 2 vezes\n4: 1 vezes\n"
+    }
+  ],
+  "prova-2017-1-2-q1": [
+    {
+      "entrada": "7\n10 15 3 7 87 101 14\n",
+      "saida": "10 15 3 7 14\n87 101\n"
+    },
+    {
+      "entrada": "3\n4 4 4\n",
+      "saida": "\n4 4 4\n"
+    }
+  ],
+  "prova-2017-1-2-q2": [
+    {
+      "entrada": "3 12\n2 5 2\n2 5 2 5 2 10 8 12 2 5 2 10\n",
+      "saida": "3\n"
+    },
+    {
+      "entrada": "3 12\n7 5 2\n7 5 2 2 11 10 8 12 7 5 2 10\n",
+      "saida": "2\n"
+    },
+    {
+      "entrada": "2 2\n1 2\n2 1\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2015-2-3": [
+    {
+      "entrada": "4\n7 89 32 12\n13 9 21 4\n32 21 10 9\n10 77 9 18\n",
+      "saida": "7 9 9 10 18 21 32\n"
+    },
+    {
+      "entrada": "2\n5 8\n9 1\n",
+      "saida": "1 5\n"
+    }
+  ],
+  "prova-2018-1-3": [
+    {
+      "entrada": "6\n2 3 1 5 2 3\n4 1 3 2 1 1\n2 2 1 1 3 2\n3 5 1 1 2 3\n2 1 4 4 1 4\n5 5 2 3 4 3\n",
+      "saida": "3 2 4 0 3 2\n1 4 2 3 4 4\n3 3 4 4 2 3\n2 0 4 4 3 2\n3 4 1 1 4 1\n0 0 3 2 1 2\n"
+    },
+    {
+      "entrada": "2\n1 1\n1 2\n",
+      "saida": "1 1\n1 2\n"
+    },
+    {
+      "entrada": "2\n-3 -3\n-3 -3\n",
+      "saida": "0 0\n0 0\n"
+    }
+  ],
+  "prova-2019-1-2": [
+    {
+      "entrada": "11144477735\n11144477734\n0\n",
+      "saida": "11144477734 invalido\n11144477735 valido\n"
+    },
+    {
+      "entrada": "80511347704\n83925406620\n64428335261\n60475936744\n66315532525\n0\n",
+      "saida": "66315532525 invalido\n60475936744 valido\n64428335261 valido\n83925406620 valido\n80511347704 invalido\n"
+    }
+  ],
+  "prova-2019-1-3-q2": [
+    {
+      "entrada": "5\n2 3 0 0 0\n0 1 0 0 0\n1 1 1 0 0\n0 0 2 4 4\n0 0 0 2 0\n",
+      "saida": "10\n"
+    },
+    {
+      "entrada": "3\n-1 -2 -3\n0 -4 0\n-5 -6 -7\n",
+      "saida": "-28\n"
+    },
+    {
+      "entrada": "2\n5 5\n5 5\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2019-1-3-q1": [
+    {
+      "entrada": "1 2 3 4 -4 -3 5 6 -6 -5 -2 -1 0\n",
+      "saida": "SIM\n"
+    },
+    {
+      "entrada": "1 2 3 -1 -2 -3 0\n",
+      "saida": "NAO\n"
+    },
+    {
+      "entrada": "2 -2 1 0\n",
+      "saida": "NAO\n"
+    },
+    {
+      "entrada": "-4 4 0\n",
+      "saida": "NAO\n"
+    }
+  ],
+  "prova-2014-2-3": [
+    {
+      "entrada": "3\n6 8 7\n2 3 5\n1 9 4\n11 14 17\n13 15 18\n16 12 10\n",
+      "saida": "Matriz A ordenada:\n1 2 3\n4 5 6\n7 8 9\nMatriz B ordenada:\n10 11 12\n13 14 15\n16 17 18\nMatriz Z:\n1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n"
+    },
+    {
+      "entrada": "2\n4 5\n0 2\n6 1\n2 3\n",
+      "saida": "Matriz A ordenada:\n0 2\n4 5\nMatriz B ordenada:\n1 2\n3 6\nMatriz Z:\n0 1 2 2\n3 4 5 6\n"
+    }
+  ],
+  "livro-13-3-2": [
+    {
+      "entrada": "1 1\n2 1\n1 2\n2 2\n1 3\n",
+      "saida": "X X X\n0 0 .\n. . .\nVencedor: X\n"
+    },
+    {
+      "entrada": "1 1\n1 2\n1 3\n2 1\n2 3\n2 2\n3 1\n3 3\n3 2\n",
+      "saida": "X 0 X\n0 0 X\nX X 0\nEmpate\n"
+    }
+  ],
+  "livro-13-3-1": [
+    {
+      "entrada": "3 3 2\n0 0 0\n1 1 1\n0 0 0\n",
+      "saida": "0 0 0\n1 1 1\n0 0 0\n\n0 1 0\n0 1 0\n0 1 0\n\n0 0 0\n1 1 1\n0 0 0\n"
+    },
+    {
+      "entrada": "1 1 1\n1\n",
+      "saida": "1\n\n0\n"
+    }
+  ],
+  "livro-11-4-1-1": [
+    {
+      "entrada": "",
+      "saida": "7 2 9\n"
+    }
+  ],
+  "livro-11-4-1-2": [
+    {
+      "entrada": "",
+      "saida": "10 20\n"
+    }
+  ],
+  "livro-11-4-1-3": [
+    {
+      "entrada": "",
+      "saida": "3 de tamanho medio\n"
+    }
+  ],
+  "livro-12-3-8": [
+    {
+      "entrada": "1 2 3 4 0\n2 4 8 20 17 0\n99 5 12 6 0\n1000 0\n4 9 3 99 0\n0\n4 99 1000 0\n1 2 3 0\n1 2 3 4 5 0\n2 4 5 0\n5 0\n4 5 0\n1 2 5 0\n0\n",
+      "saida": "4 5\n"
+    },
+    {
+      "entrada": "12 0\n0\n12 20 0\n1 0\n0\n",
+      "saida": "NENHUMA\n"
+    }
+  ],
+  "livro-12-3-5": [
+    {
+      "entrada": "3\n9 2 9\n2\n8 4\n6\n",
+      "saida": "Lista A: 6 9 2 9\nA em ordem: 2 6 9 9\nFundidas: 6 9 2 9 8 4\nIntercaladas: 6 8 9 4 2 9\nRemovido: 9\nTamanho de A: 3\n"
+    },
+    {
+      "entrada": "0\n0\n2\n",
+      "saida": "Lista A: 2\nA em ordem: 2\nFundidas: 2\nIntercaladas: 2\nRemovido: 2\nTamanho de A: 0\n"
+    }
+  ],
+  "livro-12-3-6": [
+    {
+      "entrada": "1 2 3 4 5 6\n3\n6 2 3 4 6 8 10\n6 1 2 3 4 5 6\n6 1 2 3 8 9 10\n",
+      "saida": "Bilhete 1: 4 acertos\nBilhete 2: 6 acertos\n"
+    },
+    {
+      "entrada": "1 2 3 4 5 6\n1\n6 11 12 13 14 15 16\n",
+      "saida": "Nenhum bilhete premiado.\n"
+    }
+  ],
+  "prova-2021-1-3": [
+    {
+      "entrada": "6\n0 1 0 1 1 1\n0 1 1 1 1 0\n0 1 1 1 0 1\n1 1 1 1 0 1\n0 0 1 0 1 0\n0 1 0 1 0 1\n",
+      "saida": "(2,2) (4,4)\n"
+    },
+    {
+      "entrada": "2\n0 0\n0 0\n",
+      "saida": "Sem submatriz de uns.\n"
+    },
+    {
+      "entrada": "2\n1 1\n1 1\n",
+      "saida": "(1,1) (2,2)\n"
+    }
+  ],
+  "livro-9-10-4-5": [
+    {
+      "entrada": "11 1 1 1 2 2 2 2 2 2 2 2\n10 3 3 3 3 3 4 4 4 4 4\n4 6\n",
+      "saida": "8 1 1 1 4 4 4 4 4\n13 3 3 3 3 3 2 2 2 2 2 2 2 2\n"
+    },
+    {
+      "entrada": "2 1 2\n2 3 4\n2 2\n",
+      "saida": "2 1 4\n2 3 2\n"
+    }
+  ],
+  "livro-9-10-6-2": [
+    {
+      "entrada": "4 50 99\n",
+      "saida": "97 3\n                                  97            \n64 2\n                      64          97            \n55 3\n                      64          97          55\n86 2\n          86          64          97          55\n"
+    },
+    {
+      "entrada": "1 10 20\n",
+      "saida": "20 1\n          20\n"
+    }
+  ],
+  "livro-10-6-4-1": [
+    {
+      "entrada": "0 -1 0 -1 0 -1 0 -1\n-1 0 -1 0 -1 0 -1 0\n0 -1 0 -1 0 -1 0 -1\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n1 0 1 0 1 0 1 0\n0 1 0 1 0 1 0 1\n1 0 1 0 1 0 1 0\n",
+      "saida": "nenhuma\n(3,2) (3,4) (3,6) (3,8)\n(1,2) (1,4) (1,6) (1,8) (2,1) (2,3) (2,5) (2,7)\n"
+    },
+    {
+      "entrada": "0 0 0 0 0 0 0 0\n0 -1 0 0 0 0 0 0\n0 0 1 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n",
+      "saida": "(2,2)\n(2,2)\nnenhuma\n"
+    }
+  ],
+  "prova-2011-2-3-q2": [
+    {
+      "entrada": "P2\n11 10\n40\n40 5 5 5 5 5 5 5 5 40 0\n5 20 20 5 5 5 5 5 5 5 5\n5 5 20 5 5 5 0 0 0 0 0\n5 5 20 20 5 5 20 20 0 0 5\n5 5 5 5 5 5 0 20 0 0 0\n5 5 5 5 5 5 0 20 20 0 5\n5 5 5 5 11 11 11 0 0 0 0\n5 5 5 5 20 20 11 5 5 5 5\n5 5 5 5 11 20 11 5 5 5 0\n40 5 5 5 11 20 20 5 5 40 5\nP2\n3 3\n20\n20 20 -1\n-1 20 -1\n-1 20 20\n",
+      "saida": "P2\n11 10\n40\n40 5 5 5 5 5 5 5 5 40 0\n5 0 0 0 5 5 5 5 5 5 5\n5 0 0 0 5 5 0 0 0 0 0\n5 0 0 0 5 5 0 0 0 0 5\n5 5 5 5 5 5 0 0 0 0 0\n5 5 5 5 5 5 0 0 0 0 5\n5 5 5 5 11 11 11 0 0 0 0\n5 5 5 5 0 0 0 5 5 5 5\n5 5 5 5 0 0 0 5 5 5 0\n40 5 5 5 0 0 0 5 5 40 5\n"
+    },
+    {
+      "entrada": "P2\n2 1\n8\n4 7\nP2\n1 1\n8\n-1\n",
+      "saida": "P2\n2 1\n8\n0 0\n"
+    }
+  ],
+  "livro-10-6-5-4": [
+    {
+      "entrada": "4 3\n1 2\n2 2\n8 7\n0 0\n",
+      "saida": "Tempo 0\n.G.\n.G.\n...\n...\nTempo 1\n...\n.G.\n.G.\n...\nTempo 2\n...\n...\n.G.\n.G.\nTempo 3\n...\n...\n...\n.G.\nTempo 4\n...\n...\n...\n...\n"
+    },
+    {
+      "entrada": "2 1\n0 0\n",
+      "saida": "Tempo 0\n.\n.\n"
+    }
+  ],
+  "livro-10-6-5-5": [
+    {
+      "entrada": "4 3\n1 2\n2 2\n8 7\n0 0\n",
+      "saida": "Tempo 0\n.G.\n.G.\n...\n...\nTempo 1\n...\n...\n.G.\n...\nTempo 2\n...\n...\n...\n...\n"
+    },
+    {
+      "entrada": "2 1\n0 0\n",
+      "saida": "Tempo 0\n.\n.\n"
+    }
+  ],
+  "livro-9-10-4-6": [
+    {
+      "entrada": "2 35 1\n0\n1 27 4\n0\n0\n1 16 2\n0\n0\n0\n0\n",
+      "saida": "8 35\n9 27\n10 16\n"
+    },
+    {
+      "entrada": "1 23 7\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+      "saida": "2 23\n"
+    }
+  ],
+  "livro-9-10-4-7": [
+    {
+      "entrada": "2 35 1\n0\n1 27 4\n0\n0\n1 16 2\n0\n0\n0\n0\n",
+      "saida": "6 27\n8 35\n10 16\n"
+    },
+    {
+      "entrada": "1 23 7\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+      "saida": "2 23\n"
+    }
+  ],
+  "livro-10-6-4-4": [
+    {
+      "entrada": "3 5\n2 9\n6 8\n0 0\n",
+      "saida": "     +-+\n +---x-x+\n |+-+| ||\n"
+    },
+    {
+      "entrada": "1 4\n2 5\n0 0\n",
+      "saida": " +--+\n+x-+|\n"
+    }
+  ],
+  "livro-10-6-4-5": [
+    {
+      "entrada": "3 5\n2 9\n6 8\n0 0\n",
+      "saida": " +------+\n |+-++-+|\n"
+    },
+    {
+      "entrada": "1 4\n2 5\n0 0\n",
+      "saida": " +--+\n+x-+|\n"
+    }
+  ],
+  "livro-10-6-5-2": [
+    {
+      "entrada": "4\n1 1 1 0\n0 1 1 0\n1 0 1 1\n0 0 1 1\n1\n5\n3 4 3 2 1\n4\n",
+      "saida": "Saidas: 2 Entradas: 1\nMaior numero de entradas: 3\nMao dupla: nao\nLigacoes diretas para 1: 3\nRoteiro: nao\nCaminho: 1 3 4\nCircuito: nao\n"
+    },
+    {
+      "entrada": "3\n1 1 0\n0 1 1\n1 0 1\n1\n4\n1 2 3 1\n3\n",
+      "saida": "Saidas: 1 Entradas: 1\nMaior numero de entradas: 1\nMao dupla: nao\nLigacoes diretas para 1: 3\nRoteiro: sim\nCaminho: 1 2 3\nCircuito: sim\n"
+    }
+  ],
+  "livro-10-6-5-6": [
+    {
+      "entrada": "3 2 3 4\n",
+      "saida": "Tempo 1\n0 0\n2 0\n0 1\nTempo 2\n0 0\n2 0\n0 1\nTempo 3\n0 0\n0 0\n3 0\nTempo 4\n0 1\n0 1\n0 1\n"
+    },
+    {
+      "entrada": "2 1 0 2\n",
+      "saida": "Tempo 1\n0\n0\nTempo 2\n0\n0\n"
+    }
+  ],
+  "livro-11-4-3-1": [
+    {
+      "entrada": "2\n1\nVendas\n2\nEstoque\n3\n100 2 1\n800 3 1\n400 4 2\n1 200 7 1\n3 400 1 2\n2 200 1\n0\n",
+      "saida": "Funcionarios\n0 100 2 1 1\n1 800 3 1 -1\n2 400 4 2 -1\nDepartamentos\n1 Vendas 0\n2 Estoque 2\nAdmissao 200 7 1\nFuncionarios\n0 100 2 1 3\n1 800 3 1 -1\n2 400 4 2 -1\n3 200 7 1 1\nDepartamentos\n1 Vendas 0\n2 Estoque 2\nMudanca 400 1 2\nFuncionarios\n0 100 2 1 3\n1 800 3 1 -1\n2 400 4 1 1\n3 200 7 1 2\nDepartamentos\n1 Vendas 0\n2 Estoque -1\nDemissao 200 1\nFuncionarios\n0 100 2 1 2\n1 800 3 1 -1\n2 400 4 1 1\nDepartamentos\n1 Vendas 0\n2 Estoque -1\n"
+    },
+    {
+      "entrada": "1\n7\nArquivo\n1\n100 1 7\n1 100 2 7\n9\n0\n",
+      "saida": "Funcionarios\n0 100 1 7 -1\nDepartamentos\n7 Arquivo 0\nAdmissao 100 2 7\nAdmissao invalida.\nFuncionarios\n0 100 1 7 -1\nDepartamentos\n7 Arquivo 0\nOperacao invalida.\n"
+    }
+  ],
+  "livro-13-3-5": [
+    {
+      "entrada": "2 3\n1 2 2\n3 3 2\n",
+      "saida": "1 2 2\n3 3 2\nCor 2\n2 2 2\n3 3 2\nCor 3\n3 3 3\n3 3 3\nJogadas: 2\n"
+    },
+    {
+      "entrada": "1 2\n5 5\n",
+      "saida": "5 5\nJogadas: 0\n"
+    }
+  ],
+  "livro-13-3-3": [
+    {
+      "entrada": "12\n2 2 0\n4 2 0\n6 2 0\n8 2 0\n10 2 0\n2 2 0\n4 2 0\n6 2 0\n8 2 0\n10 2 0\n2 2\n1 1\n4 2\n1 2\n4 3\n1 3\n6 2\n1 4\n6 3\n1 5\n6 4\n1 6\n8 2\n1 7\n8 3\n1 8\n8 4\n1 9\n8 5\n1 10\n10 2\n1 11\n10 3\n1 12\n10 4\n12 1\n10 5\n12 2\n10 6\n",
+      "saida": "1 acertou 2 2\n2 agua 1 1\n1 acertou 4 2\n2 agua 1 2\n1 acertou 4 3\n2 agua 1 3\n1 acertou 6 2\n2 agua 1 4\n1 acertou 6 3\n2 agua 1 5\n1 acertou 6 4\n2 agua 1 6\n1 acertou 8 2\n2 agua 1 7\n1 acertou 8 3\n2 agua 1 8\n1 acertou 8 4\n2 agua 1 9\n1 acertou 8 5\n2 agua 1 10\n1 acertou 10 2\n2 agua 1 11\n1 acertou 10 3\n2 agua 1 12\n1 acertou 10 4\n2 agua 12 1\n1 acertou 10 5\n2 agua 12 2\n1 acertou 10 6\nVencedor: 1\n"
+    },
+    {
+      "entrada": "12\n2 2 0\n4 2 0\n6 2 0\n8 2 0\n10 2 0\n2 2 0\n4 2 0\n6 2 0\n8 2 0\n10 2 0\n2 2\n1 1\n2 2\n0 0\n",
+      "saida": "1 acertou 2 2\n2 agua 1 1\nTiro repetido.\n"
+    },
+    {
+      "entrada": "12\n1 2 0\n",
+      "saida": "Posicao de barco invalida.\n"
+    }
+  ],
+  "livro-13-3-4": [
+    {
+      "entrada": "2 2 1\n1 1\n2 1 1\n1 1 1\n1 1 2\n1 2 1\n1 2 2\n",
+      "saida": "F .\n. .\nF .\n. .\nF 1\n. .\nF 1\n1 .\nF 1\n1 1\nVitoria\n"
+    },
+    {
+      "entrada": "2 2 1\n1 1\n1 1 1\n",
+      "saida": "* .\n. .\nDerrota\n"
+    },
+    {
+      "entrada": "2 3 0\n1 2 2\n",
+      "saida": "0 0 0\n0 0 0\nVitoria\n"
+    }
+  ],
+  "prova-2015-2-2-q1": [
+    {
+      "entrada": "5\n10 15 20 30 18\n15 20\n",
+      "saida": "15 20 18\n"
+    },
+    {
+      "entrada": "3\n4 5 6\n7 8\n",
+      "saida": "\n"
+    }
+  ],
+  "prova-2015-2-2-q2": [
+    {
+      "entrada": "162 3\n128 2\n9 2\n0 0\n",
+      "saida": "4\n7\n0\n"
+    },
+    {
+      "entrada": "18 1\n0 2\n0 0\n",
+      "saida": "Ilimitado\nEntrada invalida.\n"
+    }
+  ],
+  "prova-2013-2-2-q1": [
+    {
+      "entrada": "33 51 23 94 66 28 11 73 19 8 31 0\n90\n",
+      "saida": "23 94 28 19\n"
+    },
+    {
+      "entrada": "5 8 10 1 0\n10\n",
+      "saida": "8 1\n"
+    }
+  ],
+  "prova-2013-1-2-q1": [
+    {
+      "entrada": "87.27 34.12 42.55 27.87 53.68 12.83 0\n",
+      "saida": "A media eh 6.141 e o desvio eh 13.013\n"
+    },
+    {
+      "entrada": "32 50 0\n",
+      "saida": "A media eh 5.000 e o desvio eh 5.000\n"
+    }
+  ],
+  "prova-2018-2-2-q1": [
+    {
+      "entrada": "1 11 3 7 17 15 0\n",
+      "saida": "Sim, eh balanceada.\n"
+    },
+    {
+      "entrada": "1 5 3 10 11 9 45 32 8 27 51 44 0\n",
+      "saida": "Nao eh balanceada.\n"
+    },
+    {
+      "entrada": "1 2 3 0\n",
+      "saida": "Nao eh balanceada.\n"
+    }
+  ],
+  "prova-2018-2-2-q2": [
+    {
+      "entrada": "11\n5 3 8 2 3 9 8 9 7 5 3\n",
+      "saida": "5 3 8 2 9 7 3 3 5 8 9\n"
+    },
+    {
+      "entrada": "6\n4 4 3 3 2 2\n",
+      "saida": "4 3 2 2 3 4\n"
+    },
+    {
+      "entrada": "5\n2.5 1.25 2.5 3.75 1.25\n",
+      "saida": "2.500000 1.250000 3.750000 1.250000 2.500000\n"
+    }
+  ],
+  "prova-2015-1-2-q2": [
+    {
+      "entrada": "5 3 8 2 3 9 8 9 7 5 3 0\n",
+      "saida": "5 3 8 2 9 7 3 3 5 8 9\n"
+    },
+    {
+      "entrada": "4 4 3 3 2 2 0\n",
+      "saida": "4 3 2 2 3 4\n"
+    }
+  ],
+  "prova-2018-2-2-q3": [
+    {
+      "entrada": "",
+      "saida": "2.00 10 44\n5 3.00\n"
+    }
+  ],
+  "prova-2015-1-2-q1": [
+    {
+      "entrada": "33 51 23 594 66 128 11 73 -8 19 8 311 434 -2 -1 89 22 123 621 -1 71 18 0\n",
+      "saida": "33 311 311 123\n"
+    },
+    {
+      "entrada": "-2 42 -3 -2 0\n",
+      "saida": "42 42\n"
+    }
+  ],
+  "prova-2010-2-2": [
+    {
+      "entrada": "719\n1\n15\n110\n102\n0\n",
+      "saida": "53 = 7 x 3! + 1 x 2! + 9 x 1!\n1 = 1 x 1!\n7 = 1 x 2! + 5 x 1!\n8 = 1 x 3! + 1 x 2! + 0 x 1!\n8 = 1 x 3! + 0 x 2! + 2 x 1!\n"
+    },
+    {
+      "entrada": "10000\n0\n",
+      "saida": "120 = 1 x 5! + 0 x 4! + 0 x 3! + 0 x 2! + 0 x 1!\n"
+    }
+  ],
+  "prova-2013-2-3": [
+    {
+      "entrada": "5\n0 0 0 0 0\n1 0 0 1 1\n1 1 0 1 1\n1 1 1 1 1\n1 1 1 1 1\n",
+      "saida": "0 0 0 0 0\n1 0 0 1 1\n1 1 0 1 1\n0 0 0 0 0\n0 0 0 0 0\n\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n1 0 0 1 1\n1 1 0 1 1\n"
+    },
+    {
+      "entrada": "2\n1 0\n1 1\n",
+      "saida": "1 0\n0 0\n\n0 0\n1 0\n"
+    }
+  ],
+  "prova-2012-2-3": [
+    {
+      "entrada": "2 2 2 1 2 3 2 1 2 2 0\n",
+      "saida": "2 2 2 1 3 2 2 1 2 2\n2 2 2 1 2 2 3 1 2 2\n2 2 2 3 2 1 2 1 2 2\n2 2 2 1 2 1 2 3 2 2\n"
+    },
+    {
+      "entrada": "1 1 1 1 1 1 1 3 2 2 0\n",
+      "saida": "Nenhuma movimento eh possivel.\n"
+    }
+  ],
+  "prova-2012-1-3": [
+    {
+      "entrada": "1.1 2.2 3.3 4.4 0\n5.5 1.1 7.7 2.2 9.9 0\n",
+      "saida": "1.10 2.20 3.30 4.40\n5.50 1.10 7.70 2.20 9.90\n1.10 5.50 2.20 3.30 7.70 4.40 9.90\n"
+    },
+    {
+      "entrada": "0\n1 1 0\n",
+      "saida": "\n1.00 1.00\n1.00\n"
+    }
+  ],
+  "prova-2006-1-3": [
+    {
+      "entrada": "2 3\n5 20 16\n7 18 12\n2\n3 56\n1 13.50\n2 3\n",
+      "saida": "1 963.50\n2 766.50\n1 31\n2 94\n3 68\n"
+    },
+    {
+      "entrada": "1 2\n2 5\n0\n4\n",
+      "saida": "1 0.00\n1 8\n2 20\n"
+    }
+  ],
+  "prova-2009-1-2-q1": [
+    {
+      "entrada": "4\n-2.3 1.25 2.5 0.0\n2\n",
+      "saida": "-2.30 2.50 0.00\n"
+    },
+    {
+      "entrada": "2\n11 31\n3\n",
+      "saida": "11.00 31.00\n"
+    }
+  ],
+  "prova-2009-1-2-q2": [
+    {
+      "entrada": "4\n-2.3 1.25 2.5 5.0\n1.75\n",
+      "saida": "-2.30 1.25 1.75 2.50 5.00\n"
+    },
+    {
+      "entrada": "0\n-2.5\n",
+      "saida": "-2.50\n"
+    }
+  ],
+  "prova-2005-2-2-q1": [
+    {
+      "entrada": "1 45.3\n1 34.3\n1 40.8\n2 34.3\n0\n",
+      "saida": "Vetor resultante\n40.80 45.30\n"
+    },
+    {
+      "entrada": "2 18\n9\n0\n",
+      "saida": "Valor inexistente.\nOperacao invalida.\nVetor resultante\n"
+    }
+  ],
+  "prova-2005-2-2-q2": [
+    {
+      "entrada": "10\n108 97 86 83 75 68 54 33 21 15\n",
+      "saida": "Bolha: 45\nSelecao: 5\n"
+    },
+    {
+      "entrada": "5\n6 5 4 3 2\n",
+      "saida": "Bolha: 10\nSelecao: 2\n"
+    }
+  ],
+  "prova-2005-2-2-q3": [
+    {
+      "entrada": "metodo.todo.\n",
+      "saida": "O segundo string comeca na posicao 3 do primeiro.\n"
+    },
+    {
+      "entrada": "todavia.todo.\n",
+      "saida": "Nao eh substring.\n"
+    }
+  ],
+  "prova-2006-1-2-q1": [
+    {
+      "entrada": "3 4\n2 1 0 2\n",
+      "saida": "65\n"
+    },
+    {
+      "entrada": "4 2\n3 5\n",
+      "saida": "-1\n"
+    }
+  ],
+  "prova-2006-1-2-q2": [
+    {
+      "entrada": "10 -4 4 -3 0\n",
+      "saida": "-2.00\n"
+    },
+    {
+      "entrada": "2 3 0\n",
+      "saida": "Divisao por zero.\n"
+    }
+  ],
+  "prova-2006-1-2-q3": [
+    {
+      "entrada": "-3.1 4.2 4.2 0\n4.2 -3.1 4.2 0\n",
+      "saida": "sim\n"
+    },
+    {
+      "entrada": "1 1 2 0\n1 2 2 0\n",
+      "saida": "nao\n"
+    },
+    {
+      "entrada": "1 0\n1 2 0\n",
+      "saida": "nao\n"
+    }
+  ],
+  "prova-2016-1-2": [
+    {
+      "entrada": "4\n7 3 5 6\n7 4 3 2\n1 4 3 5\n7 7 6 5\n7 3 5 6\n",
+      "saida": "cores no lugar certo: 1, cores no lugar errado: 1.\ncores no lugar certo: 0, cores no lugar errado: 2.\nentrada invalida.\ncores no lugar certo: 4, cores no lugar errado: 0.\nForam lidos 3 vetores.\n"
+    },
+    {
+      "entrada": "2\n3 2\n2 31\n3 2\n",
+      "saida": "entrada invalida.\ncores no lugar certo: 2, cores no lugar errado: 0.\nForam lidos 1 vetores.\n"
+    }
+  ],
+  "prova-2011-1-2": [
+    {
+      "entrada": "4\n7 3 5 6\n7 4 3 2\n1 4 3 5\n7 3 6 5\n7 3 5 6\n",
+      "saida": "cores no lugar certo: 1, cores no lugar errado: 1.\ncores no lugar certo: 0, cores no lugar errado: 2.\ncores no lugar certo: 2, cores no lugar errado: 2.\ncores no lugar certo: 4, cores no lugar errado: 0.\nForam lidos 4 vetores.\n"
+    },
+    {
+      "entrada": "1\n8\n3\n8\n",
+      "saida": "cores no lugar certo: 0, cores no lugar errado: 0.\ncores no lugar certo: 1, cores no lugar errado: 0.\nForam lidos 2 vetores.\n"
+    }
+  ],
+  "prova-2016-1-3": [
+    {
+      "entrada": "5 5\n..###\n.....\n#####\n.....\n#.##.\n5\n5 1\n5 2\n1 3\n1 4\n1 5\n",
+      "saida": "2\n"
+    },
+    {
+      "entrada": "5 5\n..#.#\n#....\n...#.\n#....\n...#.\n5\n1 3\n1 4\n1 5\n2 1\n3 4\n",
+      "saida": "4\n"
+    },
+    {
+      "entrada": "2 2\n##\n#.\n2\n1 1\n2 1\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2015-1-3": [
+    {
+      "entrada": "3 4\n1 1\n3 4\n0 0 -1 0\n-1 0 -1 0\n0 0 0 0\n",
+      "saida": "Distancia: 5\n1 1\n1 2\n2 2\n3 2\n3 3\n3 4\n"
+    },
+    {
+      "entrada": "2 2\n1 1\n2 2\n0 -1\n-1 0\n",
+      "saida": "Sem caminho.\n"
+    },
+    {
+      "entrada": "1 1\n1 1\n1 1\n0\n",
+      "saida": "Distancia: 0\n1 1\n"
+    }
+  ],
+  "prova-2006-2-3-q1": [
+    {
+      "entrada": "2\n3 1\n2 1\n1 -1\n-2 3\n",
+      "saida": "sim\n"
+    },
+    {
+      "entrada": "2\n1 0\n0 1\n1 1\n0 1\n",
+      "saida": "nao\n"
+    }
+  ],
+  "prova-2006-2-3-q2": [
+    {
+      "entrada": "3\nLucas\n034\nRua 3\nAgatha\n012\nRua A\nAna\n023\nRua B\n",
+      "saida": "Agatha, 012, Rua A\nAna, 023, Rua B\nLucas, 034, Rua 3\n"
+    },
+    {
+      "entrada": "2\nAna\n023\nRua B\nAna\n033\nRua C\n",
+      "saida": "Ana, 023, Rua B\nAna, 033, Rua C\n"
+    }
+  ],
+  "prova-2007-2-3-q2": [
+    {
+      "entrada": "2\n1 2\n4 -1\n2 6\n6 -2\n",
+      "saida": "sim\n"
+    },
+    {
+      "entrada": "1\n1\n1\n",
+      "saida": "nao\n"
+    }
+  ],
+  "prova-2007-2-3-q1": [
+    {
+      "entrada": "9\n1 2 3 2 1 0 1 2 2\n",
+      "saida": "011100011\n-1\n"
+    },
+    {
+      "entrada": "2\n1 1\n",
+      "saida": "01\n10\n"
+    },
+    {
+      "entrada": "1\n3\n",
+      "saida": "-1\n-1\n"
+    }
+  ],
+  "prova-2007-1-2-q1": [
+    {
+      "entrada": "5\n1 0 1 0 1\n0 0 0 1 1\n",
+      "saida": "1 1 0 0 0\n"
+    },
+    {
+      "entrada": "4\n0 1 1 1\n1 0 1 0\n",
+      "saida": "0 0 0 1\n"
+    }
+  ],
+  "prova-2007-1-2-q2": [
+    {
+      "entrada": "99.7 32.6 2.45 13.4 26.7 12.2 0.51 0\n3\n",
+      "saida": "0.51 2.45 99.70 32.60 13.40 26.70 12.20\n"
+    },
+    {
+      "entrada": "4 1 4 2 0\n3\n",
+      "saida": "1.00 2.00 4.00 4.00\n"
+    }
+  ],
+  "prova-2007-2-2-q1": [
+    {
+      "entrada": "30 3 2\nANA E MARIANA GOSTAM DE BANANA\nANA\n",
+      "saida": "11\n"
+    },
+    {
+      "entrada": "5 2 1\nABCDE\nXY\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2008-2-2-q2": [
+    {
+      "entrada": "30 3\nANA E MARIANA GOSTAM DE BANANA\nANA\n",
+      "saida": "Ocorrencias: 4\nPosicoes: 1 11 26 28\n"
+    },
+    {
+      "entrada": "4 3\nAAAA\nAAA\n",
+      "saida": "Ocorrencias: 2\nPosicoes: 1 2\n"
+    }
+  ],
+  "prova-2006-2-2-q1": [
+    {
+      "entrada": "10 5 7\nexempro un\nro un\nlo dois\n",
+      "saida": "exemplo dois\n"
+    },
+    {
+      "entrada": "10 3 1\nabcabcabcd\nabc\nz\n",
+      "saida": "zabcabcd\n"
+    },
+    {
+      "entrada": "3 1 1\nabc\nz\ny\n",
+      "saida": "Nao foi possivel substituir.\n"
+    }
+  ],
+  "prova-2007-2-2-q2": [
+    {
+      "entrada": "5\n19 0\n68 1350\n42 4050\n34 9000\n54 9000.50\n",
+      "saida": "40.00%\n20.00%\n20.00%\n20.00%\n"
+    },
+    {
+      "entrada": "1\n20 1500\n",
+      "saida": "0.00%\n100.00%\n0.00%\n0.00%\n"
+    }
+  ],
+  "prova-2008-2-2-q1": [
+    {
+      "entrada": "4 0 1\n",
+      "saida": "0.209 0.776 0.000 0.605\n"
+    },
+    {
+      "entrada": "2 -2 0\n",
+      "saida": "-1.581 -2.000\n"
+    }
+  ],
+  "prova-2012-2-2-q1": [
+    {
+      "entrada": "11 7 1 18 5 9 0\n22 4 5 6 0\n",
+      "saida": "Nao\n"
+    },
+    {
+      "entrada": "1 2 0\n3 4 0\n",
+      "saida": "Sim\n"
+    },
+    {
+      "entrada": "0\n3 0\n",
+      "saida": "Sim\n"
+    }
+  ],
+  "prova-2012-2-2-q2": [
+    {
+      "entrada": "2 5 5 5 5 8 8 2 5 5 5 5 3 8 8 5 1 1 2 8 8 2 5 2 8 8 2 5 5 5 5 7 0\n",
+      "saida": "8\n"
+    },
+    {
+      "entrada": "5 5 5 3 5 5 3 7 7 8 7 7 0\n",
+      "saida": "7\n"
+    },
+    {
+      "entrada": "3 2 1 0\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2012-1-2-q1": [
+    {
+      "entrada": "19825\n",
+      "saida": "5.00\n"
+    },
+    {
+      "entrada": "-900\n",
+      "saida": "3.00\n"
+    },
+    {
+      "entrada": "0\n",
+      "saida": "0.00\n"
+    }
+  ],
+  "prova-2012-1-2-q2": [
+    {
+      "entrada": "20\n",
+      "saida": "23\n"
+    },
+    {
+      "entrada": "3\n",
+      "saida": "5\n"
+    },
+    {
+      "entrada": "1\n",
+      "saida": "2\n"
+    }
+  ],
+  "prova-2012-1-2-q3": [
+    {
+      "entrada": "1.3 2.1 6.4 3.5 3.2 1.8\n0 0 0 3 4 0\n0 0 0 0 0 0\n",
+      "saida": "5.29 1.92 3.62\n3.00 4.00 5.00\n"
+    }
+  ],
+  "prova-2012-1-2-q4": [
+    {
+      "entrada": "",
+      "saida": "24\n"
+    }
+  ],
+  "prova-2004-2-2-q1": [
+    {
+      "entrada": "5 5\n2 2 0 3 4\n4 3 2 0 2\n",
+      "saida": "sim\n"
+    },
+    {
+      "entrada": "5 5\n2 2 0 3 4\n4 3 4 0 2\n",
+      "saida": "nao\n"
+    }
+  ],
+  "prova-2004-2-2-q2": [
+    {
+      "entrada": "2 3\n1 2 3\n4 5 6\n3 2\n1 4\n2 5\n3 6\n",
+      "saida": "1 2 3\n4 5 6\n"
+    },
+    {
+      "entrada": "1 2\n5 3\n2 1\n5\n4\n",
+      "saida": ""
+    }
+  ],
+  "prova-2004-2-2-q3": [
+    {
+      "entrada": "",
+      "saida": "Valor na rotina: 11\nDepois do valor: 10\nDepois da referencia: 11\n"
+    }
+  ],
+  "prova-2011-1-3-q1": [
+    {
+      "entrada": "3 3\n1 2 3\n4 5 6\n7 8 9\n1 0\n1 -1\n0 0\n3 4\n6 7 8 5\n10 11 12 9\n2 3 4 1\n-3 2\n0 0\n0 0\n",
+      "saida": "Teste 1\n8 9 7\n2 3 1\n5 6 4\n\nTeste 2\n1 2 3 4\n5 6 7 8\n9 10 11 12\n\n"
+    },
+    {
+      "entrada": "1 2\n5 6\n20 20\n0 0\n0 0\n",
+      "saida": "Teste 1\n5 6\n\n"
+    }
+  ],
+  "prova-2011-1-3-q2": [
+    {
+      "entrada": "2 2\n1 1\n2 3\n3 5 5\n0 0 0 2 3\n0 1 1 0 0\n1 3 3 0 1\n3 0 0 0 2\n0 0 0 1 1\n0 3 0 0 0\n0 0 0 1 1\n0 9 0 2 3\n2 3 0 0 0\n1 1 8 0 0\n0 1 1 1 0\n0 1 0 1 0\n0 1 0 1 1\n0 1 0 1 3\n0 1 1 1 0\n1 2\n9 9\n2 4 4\n2 9 9 2\n3 3 3 8\n8 7 9 9\n9 9 2 9\n2 6 1 3\n9 2 8 9\n0 3 4 0\n0 0 9 9\n0 0\n",
+      "saida": "Logotipo 1\n1\n\nLogotipo 2\n4\n\n"
+    },
+    {
+      "entrada": "1 2\n8 8\n1 1 3\n8 8 8\n0 0\n",
+      "saida": "Logotipo 1\n2\n\n"
+    }
+  ],
+  "prova-2007-1-3-q1": [
+    {
+      "entrada": "4 5\n0 0 3.0 0 1.7\n-1.1 0 0 0 0\n0 0 0 -2.1 0\n0 0 2.5 0 0\n",
+      "saida": "1 3 3.0\n1 5 1.7\n2 1 -1.1\n3 4 -2.1\n4 3 2.5\n"
+    },
+    {
+      "entrada": "1 1\n0\n",
+      "saida": ""
+    }
+  ],
+  "prova-2007-1-3-q2": [
+    {
+      "entrada": "4 5 5\n1 3 3.0\n1 5 1.7\n2 1 -1.1\n3 4 -2.1\n4 3 2.5\n",
+      "saida": "0.0 0.0 3.0 0.0 1.7\n-1.1 0.0 0.0 0.0 0.0\n0.0 0.0 0.0 -2.1 0.0\n0.0 0.0 2.5 0.0 0.0\n"
+    }
+  ],
+  "prova-2007-1-3-q3": [
+    {
+      "entrada": "5 2 4 7 -1 2\n3 1 1 1\n7 3 4 5 3 4 5 1\n0\n",
+      "saida": "2 4 7 -1 2\n2 4 7 -1\n1 1 1\n1\n3 4 5 3 4 5 1\n3 4 5 1\n"
+    },
+    {
+      "entrada": "3 0 1 0\n0\n",
+      "saida": "0 1 0\n0 1\n"
+    }
+  ],
+  "prova-2005-1-2-q1": [
+    {
+      "entrada": "5\n1 4 4 5 7\n",
+      "saida": "true\n"
+    },
+    {
+      "entrada": "2\n5 3\n",
+      "saida": "false\n"
+    }
+  ],
+  "prova-2005-1-2-q2": [
+    {
+      "entrada": "4\n1 4 6 9\n4\n2 3 5 7\n",
+      "saida": "1 2 3 4 5 6 7 9\n"
+    },
+    {
+      "entrada": "3\n7 2 2\n2\n1 4\n",
+      "saida": "1 2 2 4 7\n"
+    }
+  ],
+  "prova-2005-1-2-q3": [
+    {
+      "entrada": "6 8 12 25 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 \n",
+      "saida": "600\n"
+    },
+    {
+      "entrada": "0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 \n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2005-1-2-q4": [
+    {
+      "entrada": "A J G A D F G A A K\n",
+      "saida": "A G\n"
+    },
+    {
+      "entrada": "ABCDEFGHIJ\n",
+      "saida": "\n"
+    }
+  ],
+  "prova-2005-1-2-q5": [
+    {
+      "entrada": "7\n1 5 5 5 8 10 14\n5\n",
+      "saida": "2\n"
+    },
+    {
+      "entrada": "3\n2 4 6\n7\n",
+      "saida": "0\n"
+    },
+    {
+      "entrada": "3\n3 3 3\n3\n",
+      "saida": "1\n"
+    }
+  ],
+  "prova-2004-1-2-q1": [
+    {
+      "entrada": "4\n4 2 1 6\n",
+      "saida": "2 + 2x + 18x^2\n"
+    },
+    {
+      "entrada": "4\n3 0 1 -2\n",
+      "saida": "2x - 6x^2\n"
+    },
+    {
+      "entrada": "1\n9\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2004-1-2-q2": [
+    {
+      "entrada": "6\n4 3 4 2 5 1\n7 5 2 3 3 7\n",
+      "saida": "1 1 8 6 5 8 8\n"
+    },
+    {
+      "entrada": "2\n0 4\n0 8\n",
+      "saida": "1 2\n"
+    }
+  ],
+  "prova-2011-2-2-q1": [
+    {
+      "entrada": "1 1\n1000\n1000\n3 4\n1 3 5\n2 4 6 8\n8 6\n1 2 3 5 7 8 9 15\n2 3 4 6 10 11\n0 0\n",
+      "saida": "0\n3\n4\n"
+    }
+  ],
+  "prova-2011-2-2-q2": [
+    {
+      "entrada": "9 4\n3 1\n6 -1\n7 1\n9 -1\n",
+      "saida": "__>__<>_<\n___><__>>\n___<>__<_\n__<__><__\n_<___<>__\n<___<__>_\n___<____>\n__<______\n_<_______\n<________\n_________\n11\n"
+    },
+    {
+      "entrada": "1 1\n1 -1\n",
+      "saida": "<\n_\n2\n"
+    },
+    {
+      "entrada": "0 0\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2003-2-2-q2": [
+    {
+      "entrada": "",
+      "saida": "3 1.50 TRUE\n"
+    }
+  ],
+  "prova-2003-2-2-q3": [
+    {
+      "entrada": "12 52\n7 13\n",
+      "saida": "12:52 + 7:13 = 20:05\n"
+    },
+    {
+      "entrada": "23 59\n0 1\n",
+      "saida": "23:59 + 0:01 = 24:00\n"
+    }
+  ],
+  "prova-2003-2-2-q4": [
+    {
+      "entrada": "5 11 1965\n5 1 1996\n",
+      "saida": "TRUE\n"
+    },
+    {
+      "entrada": "1 3 2020\n1 3 2020\n",
+      "saida": "FALSE\n"
+    }
+  ],
+  "prova-2003-2-2-q5": [
+    {
+      "entrada": "4\nAna\n15 1 1996\nRui\n20 10 2003\nLia\n5 1 1996\nEva\n20 10 2003\n",
+      "saida": "Rui\nEva\nAna\nLia\n"
+    }
+  ],
+  "prova-2003-1-2-q1": [
+    {
+      "entrada": "12\n5 2 -2 -7 3 14 10 -3 9 -6 4 1\n",
+      "saida": "5 9 33\n"
+    },
+    {
+      "entrada": "4\n-4 -1 -5 -3\n",
+      "saida": "2 2 -1\n"
+    }
+  ],
+  "prova-2003-1-2-q3": [
+    {
+      "entrada": "2 3\n1 2 3\n4 5 6\n2 1 -1\n",
+      "saida": "1.00 7.00\n"
+    },
+    {
+      "entrada": "1 1\n-2.5\n2\n",
+      "saida": "-5.00\n"
+    }
+  ],
+  "prova-2003-1-2-q4": [
+    {
+      "entrada": "",
+      "saida": "Semana 1: 1\n2:1050 3:1000 4:950 5:830 6:850 7:800 8:750 9:700 10:650 11:600 12:550 13:500 14:450 15:400 16:350 17:300 18:250 19:200 20:150\nSemana 2: 2\n3:1100 4:1050 5:860 6:950 7:900 8:850 9:800 10:750 11:700 12:650 13:600 14:550 15:500 16:450 17:400 18:350 19:300 20:250\nSemana 3: 3\n4:1150 5:890 6:1050 7:1000 8:950 9:900 10:850 11:800 12:750 13:700 14:650 15:600 16:550 17:500 18:450 19:400 20:350\nSemana 4: 4\n5:920 6:1150 7:1100 8:1050 9:1000 10:950 11:900 12:850 13:800 14:750 15:700 16:650 17:600 18:550 19:500 20:450\nSemana 5: 6\n5:950 7:1200 8:1150 9:1100 10:1050 11:1000 12:950 13:900 14:850 15:800 16:750 17:700 18:650 19:600 20:550\nSemana 6: 7\n5:980 8:1250 9:1200 10:1150 11:1100 12:1050 13:1000 14:950 15:900 16:850 17:800 18:750 19:700 20:650\nSemana 7: 8\n5:1010 9:1300 10:1250 11:1200 12:1150 13:1100 14:1050 15:1000 16:950 17:900 18:850 19:800 20:750\nSemana 8: 9\n5:1040 10:1350 11:1300 12:1250 13:1200 14:1150 15:1100 16:1050 17:1000 18:950 19:900 20:850\nSemana 9: 10\n5:1070 11:1400 12:1350 13:1300 14:1250 15:1200 16:1150 17:1100 18:1050 19:1000 20:950\nSemana 10: 11\n5:1100 12:1450 13:1400 14:1350 15:1300 16:1250 17:1200 18:1150 19:1100 20:1050\nSemana 11: 12\n5:1130 13:1500 14:1450 15:1400 16:1350 17:1300 18:1250 19:1200 20:1150\nSemana 12: 13\n5:1160 14:1550 15:1500 16:1450 17:1400 18:1350 19:1300 20:1250\nSemana 13: 14\n5:1190 15:1600 16:1550 17:1500 18:1450 19:1400 20:1350\nSemana 14: 15\n5:1220 16:1650 17:1600 18:1550 19:1500 20:1450\nSemana 15: 16\n5:1250 17:1700 18:1650 19:1600 20:1550\nSemana 16: 17\n5:1280 18:1750 19:1700 20:1650\nSemana 17: 18\n5:1310 19:1800 20:1750\nSemana 18: 19\n5:1340 20:1850\nSemana 19: 20\n5:1370\nSemana 20: 5\n\nQuinto regimento: 20\n"
+    }
+  ],
+  "prova-2003-1-3": [
+    {
+      "entrada": "5\n9.5 -1 2.2 9.5 0\n",
+      "saida": "-1.00 0.00 2.20 9.50 9.50\n"
+    },
+    {
+      "entrada": "1\n-3\n",
+      "saida": "-3.00\n"
+    },
+    {
+      "entrada": "0\n",
+      "saida": "\n"
+    }
+  ],
+  "prova-2002-2-3-q1": [
+    {
+      "entrada": "PATO\nPATOS\n",
+      "saida": "-1\n"
+    },
+    {
+      "entrada": "UVA\nMANGA\n",
+      "saida": "1\n"
+    },
+    {
+      "entrada": "CAJU\nCAJU\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2002-2-3-q2": [
+    {
+      "entrada": "3 3\n1 0 1\n0 1 0\n1 0 1\n2 2\n",
+      "saida": "4\n"
+    }
+  ],
+  "prova-2002-2-3-q3": [
+    {
+      "entrada": "3 3\n0 1 0\n1 1 1\n0 1 0\n1 1\n",
+      "saida": "3\n"
+    }
+  ],
+  "prova-2002-2-3-q4": [
+    {
+      "entrada": "53 26\n",
+      "saida": "1378\n"
+    },
+    {
+      "entrada": "-10 -4\n",
+      "saida": "40\n"
+    },
+    {
+      "entrada": "0 2\n",
+      "saida": "0\n"
+    }
+  ],
+  "prova-2002-2-3-q5": [
+    {
+      "entrada": "5\n5.5 2.2 9 2.2 -1\n",
+      "saida": "-1.00 2.20 2.20 5.50 9.00\n"
+    },
+    {
+      "entrada": "0\n",
+      "saida": "\n"
+    }
+  ],
+  "prova-2002-2-2-q1": [
+    {
+      "entrada": "8\n7 9 5 4 5 4 8 6\n",
+      "saida": "3 2\n"
+    },
+    {
+      "entrada": "3\n1 2 3\n",
+      "saida": ""
+    },
+    {
+      "entrada": "2\n1.2 1.2\n",
+      "saida": "1 1\n"
+    }
+  ],
+  "prova-2002-2-2-q2": [
+    {
+      "entrada": "",
+      "saida": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n1 5 10 10 5 1\n1 6 15 20 15 6 1\n1 7 21 35 35 21 7 1\n1 8 28 56 70 56 28 8 1\n1 9 36 84 126 126 84 36 9 1\n"
+    }
+  ],
+  "prova-2002-2-2-q3": [
+    {
+      "entrada": "2\n-2 0 1\n1 0.000001 12\n",
+      "saida": "1.414214\n"
+    },
+    {
+      "entrada": "2\n-2 0 1\n0 0.000001 12\n",
+      "saida": "Derivada nula.\n"
+    },
+    {
+      "entrada": "1\n-2 1\n2 0.01 4\n",
+      "saida": "2.000000\n"
+    }
+  ],
+  "prova-1995-1-2-q3": [
+    {
+      "entrada": "",
+      "saida": "7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0\n"
+    }
+  ],
+  "prova-1995-1-3-q1": [
+    {
+      "entrada": "22 17 34\nN\n53 41 9\nO\n",
+      "saida": "22 graus 17 min 34 seg N\n53 graus 41 min 9 seg O\n"
+    },
+    {
+      "entrada": "0 0 0\nS\n180 0 0\nL\n",
+      "saida": "0 graus 0 min 0 seg S\n180 graus 0 min 0 seg L\n"
+    }
+  ],
+  "prova-1995-1-3-q3": [
+    {
+      "entrada": "53 26\n",
+      "saida": "1378.00\n"
+    },
+    {
+      "entrada": "-4 2.5\n",
+      "saida": "-10.00\n"
+    }
+  ],
+  "prova-2004-1-3": [
+    {
+      "entrada": "4\n101 6 1 2 3 4 5 6\n102 7 1 2 3 4 5 7 8\n103 6 1 2 3 4 5 7\n104 7 2 3 4 5 6 7 8\n1 2 3 4 5 6\n",
+      "saida": "Vencedoras: 101\nAposta gerada: 48 12 33 45 26 11\nMelhor combinacao: 1 2 3 4 5 7\nTotal com a melhor combinacao: 2\n"
+    },
+    {
+      "entrada": "0\n1 2 3 4 5 6\n",
+      "saida": "Vencedoras: nenhuma\nAposta gerada: 48 12 33 45 26 11\nMelhor combinacao: 1 2 3 4 5 6\nTotal com a melhor combinacao: 0\n"
+    },
+    {
+      "entrada": "2\n21 7 2 3 5 7 8 9 10\n22 7 2 3 5 7 8 9 10\n2 3 5 7 8 10\n",
+      "saida": "Vencedoras: 21 22\nAposta gerada: 48 12 33 45 26 11\nMelhor combinacao: 2 3 5 7 8 9\nTotal com a melhor combinacao: 2\n"
+    }
+  ]
+}

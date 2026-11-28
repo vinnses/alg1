@@ -1,0 +1,14 @@
+{
+  "id": "livro-11-4-2-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 11.4.2 · exercício 1",
+  "enunciado": "1. Declare um vetor em Pascal onde cada elemento é um registro com os campos:\n     nome (uma string), DDD (um integer ) e um telefone (string). Faça um pro-\n     grama que leia os dados de várias pessoas e imprima todos os nomes dos que\n     são de Curitiba (DDD 41) ou do Rio de Janeiro (DDD 21).\n\n                            Exemplo de entrada   Saída esperada\n                            Fulano\n                            41\n                            90001823\n                            Beltrano\n                            16\n                            98989876\n                            Sicrano\n                            21                   Fulano\n                            96666666             Sicrano",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 11.4.2, p. 277. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=288",
+  "caso": {
+    "entrada": "3\nFulano\n41\n90001823\nBeltrano\n16\n98989876\nSicrano\n21\n96666666\n",
+    "saida": "Fulano\nSicrano\n"
+  },
+  "solucao": "solucoes/livro-11-4-2-1.pas"
+}

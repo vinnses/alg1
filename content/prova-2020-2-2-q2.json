@@ -1,0 +1,14 @@
+{
+  "id": "prova-2020-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2020.2 · Prova 2 · Questão 2",
+  "enunciado": "Leia dois vetores com seus tamanhos e insira todo o segundo no primeiro a partir da posição dada. O vetor resultante deve caber em 200 posições. Mostre o resultado ou indique que a operação é impossível.",
+  "referencia": "Prova 2020.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2020.2.2.pdf",
+  "caso": {
+    "entrada": "10 5\n1 2 3 4 5 6 7 8 9 10\n-1 -2 -3 -4 -5\n4\n",
+    "saida": "1 2 3 -1 -2 -3 -4 -5 4 5 6 7 8 9 10\n"
+  },
+  "solucao": "solucoes/prova-2020-2-2-q2.pas"
+}

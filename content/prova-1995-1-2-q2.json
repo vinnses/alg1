@@ -1,0 +1,14 @@
+{
+  "id": "prova-1995-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "1995.1 · Prova 2 · Questão 2",
+  "enunciado": "Contabilize as trocas da ordenação por seleção para cada uma das cinco sequências.",
+  "referencia": "Prova 1995.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/1995.1.2.pdf",
+  "caso": {
+    "entrada": "10 9 8 7 6 5 4 3 2 1\n5 4 3 2 1 10 9 8 7 6\n10 1 9 2 8 3 7 4 6 5\n2 3 4 5 6 7 8 9 10 1\n1 10 2 9 3 8 4 7 5 6\n",
+    "saida": "a: 5\nb: 4\nc: 7\nd: 9\ne: 8\nMenor: b\nMaior: d\n"
+  },
+  "solucao": "solucoes/livro-9-10-3-3.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2019-1-3-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2019.1 · Prova 3 · Questão 2",
+  "enunciado": "Calcule a maior soma de uma ampulheta de sete células em uma matriz quadrada. Cada ampulheta ocupa as três células do topo, a central e as três células da base de um bloco 3 × 3.",
+  "referencia": "Prova 2019.1.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2019.1.3.pdf",
+  "caso": {
+    "entrada": "5\n2 3 0 0 0\n0 1 0 0 0\n1 1 1 0 0\n0 0 2 4 4\n0 0 0 2 0\n",
+    "saida": "10\n"
+  },
+  "solucao": "solucoes/prova-2019-1-3-q2.pas"
+}

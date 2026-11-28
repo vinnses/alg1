@@ -1,0 +1,14 @@
+{
+  "id": "livro-11-4-1-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 11.4.1 · exercício 3",
+  "enunciado": "3. Esta definição é legal? Porque não?\n\n         TYPE\n                Ponto = RECORD\n                            quantidade: integer;\n                            corte: Tamanho;\n                        END;\n                Tamanho = (mini, medio, maxi);",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 11.4.1, p. 277. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=288",
+  "caso": {
+    "entrada": "",
+    "saida": "3 de tamanho medio\n"
+  },
+  "solucao": "solucoes/livro-11-4-1-3.pas"
+}

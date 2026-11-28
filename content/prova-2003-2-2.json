@@ -1,0 +1,18 @@
+{
+  "id": "prova-2003-2-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2003.2 · Prova 2",
+  "enunciado": "     Segunda Prova de Algoritmos e Estruturas de Dados I\n                                  12 de dezembro de 2003\n\n\nObservações:\n\n   • A compreensão do enunciado faz parte da prova, que é individual e sem consulta e\n     que, sendo um documento, deve ser feita à caneta.\n\n   • Qualquer fraude acarretará abertura de processo administrativo.\n\n   • Nos programas que você fizer será analisado: a lógica, além do uso correto dos coman-\n     dos, a sintaxe, a correta declaração dos tipos e os nomes das variáveis, a endentação,\n     a clareza e a criatividade.\n\n  1. (20 pontos) Explique a diferença entre passagem de parâmetros por referência e por\n     valor. Dê exemplos de códigos que ilustrem bem esta diferença.\n\n  2. (5 pontos) Explique por que se diz que PASCAL é uma linguagem fortemente tipada.\n     Dê exemplos de códigos que caracterizem o fato. Explique onde o erro pode aparecer.\n\n  3. (5 pontos) Faça um programa em PASCAL que some dois números representando\n     horas. A entrada deve ser feita da seguinte maneira:\n     12 52\n     7 13\n     A saı́da deve ser assim:\n     12:52 + 7:13 = 20:05\n\n  4. (10 pontos) Faça uma função que receba como parâmetros seis variáveis DIA1, MES1\n     e ANO1, DIA2, MES2 e ANO2, todas do tipo integer. Considerando que cada trinca\n     de dia, mês e ano representa uma data, a função deve retornar true se a primeira data\n     for anterior à segunda e false caso contrário.\n\n  5. (60 pontos) Defina um registro em PASCAL que tenha um campo sendo uma string\n     representando um nome e três outros sendo inteiros representando uma data de nasci-\n     mento. Faça um programa em PASCAL que, usando corretamente funções e pro-\n     cedimentos, leia uma seqüência de nomes com as respectivas datas de nascimento e\n     imprima a lista de nomes em ordem crescente de idade. Você deve implementar o\n     método de ordenação da inserção. Você também deve fazer uso obrigatório da função\n     da questão anterior. Observe que, nesta questão, você apenas vai incluir a chamada\n     da função da questão anterior, você não precisa reescrever o código.",
+  "referencia": "Prova 2003.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2003.2.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2003-2-2-q1",
+    "prova-2003-2-2-q2",
+    "prova-2003-2-2-q3",
+    "prova-2003-2-2-q4",
+    "prova-2003-2-2-q5"
+  ],
+  "solucao": null
+}

@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-5-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.5 · exercício 2",
+  "enunciado": "2. Faça um programa em Pascal que leia dois números inteiros positivos n e m e\n     em seguida leia duas sequências de inteiros quaisquer contendo respectivamente\n     n e m números. Seu programa deve descobrir se um deles é permutação do\n     outro, isto é, se eles tem os mesmos elementos, ainda que em ordem diferente.\n     A quantidade de elementos lidos em cada vetor é no máximo 100.\n\n                         Exemplos de entradas     Saídas esperadas\n                         55\n                         22034\n                         22034                    sim\n                         55\n                         22034\n                         43202                    sim\n                         55\n                         22034\n                         13202                    nao\n                         34\n                         305\n                         3053                     nao\n\n    Implemente três versões deste problema:\n\n         • ordenando os vetores para em seguida compará-los;\n         • sem ordenar os vetores;\n         • crie uma função que retorna 0 se x não pertence a v e caso contrário retorna\n           o índice do vetor onde x se encontra. Use esta função para resolver este\n           problema.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.5, p. 227. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=238",
+  "caso": {
+    "entrada": "5 5\n2 2 0 3 4\n4 3 2 0 2\n",
+    "saida": "sim\n"
+  },
+  "solucao": "solucoes/livro-9-10-5-2.pas"
+}

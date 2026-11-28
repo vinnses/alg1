@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 1",
+  "enunciado": "1. Faça uma função em Pascal que facilite a inicialização de um vetor de inteiros\n     de modo que os elementos de índices ímpares recebam o valor inicial -2 e os\n     elementos de índices pares recebam o valor inicial 7.\n\n                         Exemplos de entradas     Saídas esperadas\n                         5                        -2 7 -2 7 -2\n                         8                        -2 7 -2 7 -2 7 -2 7",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 213. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=224",
+  "caso": {
+    "entrada": "5\n",
+    "saida": "-2 7 -2 7 -2\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-1.pas"
+}

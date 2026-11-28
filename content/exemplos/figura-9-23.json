@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-23",
+  "capitulo": 9,
+  "secao": "9.6",
+  "pagina": 191,
+  "paginaPdf": 202,
+  "figura": "9.23",
+  "titulo": "Inserindo em um vetor ordenado",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "insere_vetor_ordenado"
+  ],
+  "fonte": "procedure insere_vetor_ordenado (x: real; var v: vetor_r; var n: integer);\nvar i : integer;\nbegin\n       v[0]:= x; (* sentinela *)\n       i:= n; (* acha a posicao correta *)\n       while x < v[ i ] do (* ja deslocando os elementos *)\n       begin\n             v[ i+1]:= v[ i ];\n              i:= i - 1;\n       end;\n       v[ i+1]:= x; (* insere *)\n       n:= n + 1;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.6, p. 191, figura 9.23. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=202\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_23;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..5] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nprocedure insere_vetor_ordenado (x: real; var v: vetor_r; var n: integer);\nvar i : integer;\nbegin\n       v[0]:= x; (* sentinela *)\n       i:= n; (* acha a posicao correta *)\n       while x < v[ i ] do (* ja deslocando os elementos *)\n       begin\n             v[ i+1]:= v[ i ];\n              i:= i - 1;\n       end;\n       v[ i+1]:= x; (* insere *)\n       n:= n + 1;\nend;\n\nbegin\n  v[1] := 2; v[2] := 4.25; v[3] := 7.5; v[4] := 9;\n  n:=4; insere_vetor_ordenado(3.5,v,n);\n  for i:=1 to n do writeln(v[i]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2.00\n3.50\n4.25\n7.50\n9.00\n"
+}

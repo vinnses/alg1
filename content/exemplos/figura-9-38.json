@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-38",
+  "capitulo": 9,
+  "secao": "9.9.2",
+  "pagina": 211,
+  "paginaPdf": 222,
+  "figura": "9.38",
+  "titulo": "Calcula o produto de P(x) com Q(x)",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "multiplicar"
+  ],
+  "fonte": "procedure multiplicar (var p: polinomio; graup: integer;\n                                      var q: polinomio; grauq: integer;\n                                      var m: polinomio; var grauM: integer);\nvar i , j : integer;\nbegin\n       grauM:= graup + grauq;\n       for i:= 0 to grauM do\n             m[ i]:= 0;\n       for i:= 0 to graup do\n              for j:= 0 to grauq do\n                    m[ i+j]:= m[ i+j ] + p[ i ]*q[ j ];\n       if ((graup = 0) and (p[0] = 0)) or\n            ((grauq = 0) and (q[0] = 0)) then\n             grauM:= 0;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.2, p. 211, figura 9.38. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=222\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_38;\n{$mode objfpc}{$R+}\ntype polinomio = array[0..3] { No livro: 0..20. Reduzido para a amostra. } of Real;\nvar p,q,r: polinomio; g: Integer;\nprocedure multiplicar (var p: polinomio; graup: integer;\n                                      var q: polinomio; grauq: integer;\n                                      var m: polinomio; var grauM: integer);\nvar i , j : integer;\nbegin\n       grauM:= graup + grauq;\n       for i:= 0 to grauM do\n             m[ i]:= 0;\n       for i:= 0 to graup do\n              for j:= 0 to grauq do\n                    m[ i+j]:= m[ i+j ] + p[ i ]*q[ j ];\n       if ((graup = 0) and (p[0] = 0)) or\n            ((grauq = 0) and (q[0] = 0)) then\n             grauM:= 0;\nend;\n\nbegin\n  p[0]:=1; p[1]:=-2; p[2]:=3; q[0]:=2; q[1]:=1;\n  multiplicar(p,2,q,1,r,g); writeln(g); writeln(r[3]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n3.00\n"
+}

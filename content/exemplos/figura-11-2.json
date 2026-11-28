@@ -1,0 +1,27 @@
+{
+  "id": "figura-11-2",
+  "capitulo": 11,
+  "secao": "11.2",
+  "pagina": 273,
+  "paginaPdf": 284,
+  "figura": "11.2",
+  "titulo": "Lendo vetores implementados em registros",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "ler_vetor"
+  ],
+  "fonte": "procedure ler_vetor (var v: tipo_vetor);\nvar i : integer;\nbegin\n       readln (v.tam); (* tamanho vetor *)\n       for i:= 1 to v.tam do\n             readln (v.dados[ i ]) (* elementos vetor *)\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 11.2, p. 273, figura 11.2. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=284\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_11_2;\n{$mode objfpc}{$R+}\ntype vetor = array[1..3] { No livro: 1..20. Reduzido para a amostra. } of Real;\ntipo_vetor = record tam: Integer; dados: vetor end;\nvar v: tipo_vetor;\nprocedure ler_vetor (var v: tipo_vetor);\nvar i : integer;\nbegin\n       readln (v.tam); (* tamanho vetor *)\n       for i:= 1 to v.tam do\n             readln (v.dados[ i ]) (* elementos vetor *)\nend;\n\nbegin\n  ler_vetor(v); writeln(v.tam); writeln(v.dados[2]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "3\n8.6\n5.2\n2\n",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "O vetor da demonstração tem capacidade de 20 elementos em vez de 10.000.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n5.20\n"
+}

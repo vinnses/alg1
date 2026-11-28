@@ -1,0 +1,14 @@
+{
+  "id": "prova-2012-1-2-q4",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2012.1 · Prova 2 · Questão 4",
+  "enunciado": "Determine o resultado do programa misterioso da prova e acompanhe as alterações de n1 e n2 pela pilha.",
+  "referencia": "Prova 2012.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2012.1.2.pdf",
+  "caso": {
+    "entrada": "",
+    "saida": "24\n"
+  },
+  "solucao": "solucoes/prova-2012-1-2-q4.pas"
+}

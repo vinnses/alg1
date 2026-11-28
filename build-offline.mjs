@@ -1,7 +1,7 @@
 import {readFile, writeFile} from "node:fs/promises";
 
 const read = name => readFile(new URL("dist/" + name, import.meta.url), "utf8");
-const files = ["syntax.js", "runtime.js", "defaults.js", "playback.js", "app.js"];
+const files = ["syntax.js", "runtime.js", "playback.js", "workspace.js", "book.js", "app.js"];
 const [template, ...assets] = await Promise.all(["index.html", "styles.css", ...files].map(read));
 let html = template.replace('<link rel="stylesheet" href="styles.css">', () => "<style>\n" + assets[0] + "</style>");
 html = html.replace(/^.*<p id="offline-link".*\n/m, "");

@@ -1,0 +1,25 @@
+{
+  "id": "figura-9-6",
+  "capitulo": 9,
+  "secao": "9.3.2",
+  "pagina": 175,
+  "paginaPdf": 186,
+  "figura": "9.6",
+  "titulo": "Lendo e imprimindo: outra versão",
+  "tipos": [
+    "program"
+  ],
+  "nomes": [
+    "lendo_e_imprimindo_vetores"
+  ],
+  "fonte": "program lendo_e_imprimindo_vetores;\nvar v: array [1..200] of real;\n       i : integer;\nbegin\n       (* este pedaco de codigo trata apenas da leitura dos dados *)\n       for i:= 1 to 10 do\n             read (v[ i ]) ;\n       (* este outro pedaco de codigo trata apenas da impressao *)\n       for i:= 1 to 10 do\n              writeln (v[ i ]) ;\nend.\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.2, p. 175, figura 9.6. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=186\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram lendo_e_imprimindo_vetores;\nvar v: array[1..10] { No livro: 1..200. Reduzido para a amostra. } of real;\n       i : integer;\nbegin\n       (* este pedaco de codigo trata apenas da leitura dos dados *)\n       for i:= 1 to 10 do\n             read (v[ i ]) ;\n       (* este outro pedaco de codigo trata apenas da impressao *)\n       for i:= 1 to 10 do\n              writeln (v[ i ]) ;\nend.\n",
+  "integral": false,
+  "entrada": "8.5 2 11 4.25 1 9 3 6 5 7\n",
+  "notas": [
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": " 8.5000000000000000E+000\n 2.0000000000000000E+000\n 1.1000000000000000E+001\n 4.2500000000000000E+000\n 1.0000000000000000E+000\n 9.0000000000000000E+000\n 3.0000000000000000E+000\n 6.0000000000000000E+000\n 5.0000000000000000E+000\n 7.0000000000000000E+000\n"
+}

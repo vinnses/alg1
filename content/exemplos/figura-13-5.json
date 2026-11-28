@@ -1,0 +1,26 @@
+{
+  "id": "figura-13-5",
+  "capitulo": 13,
+  "secao": "13.1",
+  "pagina": 319,
+  "paginaPdf": 330,
+  "figura": "13.5",
+  "titulo": "Inicializar campo minado",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "inicializar_campo"
+  ],
+  "fonte": "procedure inicializar_campo (var c: campo_minado);\n(* chama as funcoes e procedimentos que iniciam a estrutura *)\nbegin\n       write ('Defina numero de linhas (entre 1 e ',MAX,'): '); readln (c.x);\n       write ('Defina numero de colunas (entre 1 e ',MAX,': '); readln (c.y);\n       write ('Defina numero de minas (entre 1 e ',c.x*c.y,'): '); readln (c.total_minas);\n       c.falta_abrir:= c.x*c.y - c.total_minas; (* para teste se ganhou jogo *)\n       c.status:= EM_ANDAMENTO; (* para inicializar variavel *)\n       zerar_campo (c); (* coloca zero em todas as posicoes *)\n       gerar_minas (c); (* espalha minas aleatoriamente no campo minado *)\n       contar_vizinhos_com_mina (c); (* conta as bombas nos vizinhos e armazena *)\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 13.1, p. 319, figura 13.5. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=330\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_13_5;\n{$mode objfpc}{$R+}\nconst MAX=3; { No livro: 9. Reduzido para a amostra. }\nMINA=-1; NADA=0; BORDA=-2; VITORIA=1; DERROTA=2; EM_ANDAMENTO=3;\nSIMBOLO_MINA='@ '; SIMBOLO_SEM_MINA_VIZ=' '; SIMBOLO_ESCONDIDO='* ';\ntype quadrado = record info: LongInt; revelado: Boolean end;\nmatriz = array[0..MAX+1,0..MAX+1] of quadrado;\ncampo_minado = record\n  x,y,total_minas,falta_abrir,status: LongInt;\n  m: matriz\nend;\ncoordenada = record x,y: LongInt end;\npilha = record ini: LongInt; v: array[1..128] of coordenada end;\nvar c: campo_minado; p: pilha; e: coordenada; x,y: LongInt;\nfunction eh_borda (i , j : longint; c: campo_minado): boolean;\n(* retorna true quando uma linha ou coluna eh uma borda *)\nbegin\n       eh_borda:= (i = 0) or (i = c.x+1) or (j = 0) or (j = c.y+1);\nend;\n\nprocedure zerar_campo (var c: campo_minado);\n(* prepara o campo: define as bordas, zera o tabuleiro e inicia info revelado *)\nvar i , j : longint;\nbegin\n       for i:= 1 to c.x do (* zera a matriz e inicia revelado false *)\n              for j:= 1 to c.y do\n             begin\n                     if eh_borda (i ,j ,c) then\n                           c.m[ i , j ]. info:= BORDA\n                    else\n                           c.m[ i , j ]. info:= NADA;\n                    c.m[ i , j ]. revelado:= false;\n             end;\nend;\n\nprocedure gerar_minas (var c: campo_minado);\n(* coloca o total de minas definido em posicoes aleatorias do campo *)\nvar i , x, y: longint;\nbegin\n       randomize;\n       for i:= 1 to c.total_minas do\n       begin\n             repeat\n                    x:= random (c.x) + 1;\n                    y:= random (c.y) + 1;\n              until c.m[x,y]. info =NADA; (* garante mina em lugar vazio *)\n              c.m[x,y]. info:= MINA;\n       end;\nend;\n\nfunction num_vizinhos_com_mina (x,y: longint; c: campo_minado): longint;\n(* para um quadrado valido conta as minas nos 8 vizinhos *)\n(* so entra aqui quando o proprio quadrado nao tem mina *)\nvar i ,j , cont: longint;\nbegin\n       cont:= 0;\n       for i:= x-1 to x+1 do\n              for j:= y-1 to y+1 do\n                     if c.m[ i , j ]. info = MINA then\n                           cont:= cont + 1;\n       num_vizinhos_com_mina:= cont;\nend;\n\nprocedure contar_vizinhos_com_mina (var c: campo_minado);\n(* para os quadrados que nao sao minas, conta os vizinhos que sao minas *)\nvar i , j : longint;\nbegin\n       for i:= 1 to c.x do\n              for j:= 1 to c.y do\n                     if c.m[ i , j ]. info =NADA then (* conta vizinhos com mina *)\n                           c.m[ i , j ]. info:= num_vizinhos_com_mina (i ,j ,c);\nend;\nprocedure inicializar_campo (var c: campo_minado);\n(* chama as funcoes e procedimentos que iniciam a estrutura *)\nbegin\n       write ('Defina numero de linhas (entre 1 e ',MAX,'): '); readln (c.x);\n       write ('Defina numero de colunas (entre 1 e ',MAX,': '); readln (c.y);\n       write ('Defina numero de minas (entre 1 e ',c.x*c.y,'): '); readln (c.total_minas);\n       c.falta_abrir:= c.x*c.y - c.total_minas; (* para teste se ganhou jogo *)\n       c.status:= EM_ANDAMENTO; (* para inicializar variavel *)\n       zerar_campo (c); (* coloca zero em todas as posicoes *)\n       gerar_minas (c); (* espalha minas aleatoriamente no campo minado *)\n       contar_vizinhos_com_mina (c); (* conta as bombas nos vizinhos e armazena *)\nend;\n\nbegin\n  c.x:=3; c.y:=3; c.total_minas:=1; c.falta_abrir:=8; c.m[2,2].info:=MINA;\n  inicializar_campo(c); writeln(c.total_minas)\nend.\n",
+  "integral": false,
+  "entrada": "3\n3\n1\n",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração compartilhada corresponde à fase de uso da rotina."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "Defina numero de linhas (entre 1 e 3): Defina numero de colunas (entre 1 e 3: Defina numero de minas (entre 1 e 9): 1\n"
+}

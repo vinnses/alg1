@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-1-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.1 · exercício 2",
+  "enunciado": "2. Faça duas procedures em Pascal e teste-as no programa abaixo:\n         • uma que leia vários números inteiros do teclado até que seja lido um zero.\n           O zero não deve ser processado pois serve para marcar a entrada de dados.\n           Cada número lido deve ser armazenado em um vetor de inteiros iniciando\n           na posição 1 do vetor;\n         • outra que imprima um vetor de inteiros que tem n elementos.\n      program ler_imprimir_vetores_v1 ;\n      const MAX = 200;\n      type vetor = array [ 1 . .MAX] of longint ;\n      var v: vetor ; tam: longint ;\n\n      (∗ coloque aqui sua procedure para ler um vetor ∗)\n      (∗ use dois parametros , um para o vetor outro para o tamanho dele ∗)\n\n      (∗ coloque aqui sua procedure para imprimir um vetor ∗)\n      (∗ use dois parametros , um para o vetor outro para o tamanho dele ∗)\n\n      begin\n           ler_vetor (v, tam) ;\n           imprimir_vetor (v,tam) ;\n      end.\n\n\n                           Exemplos de entradas     Saídas esperadas\n                           4 7 3 1 9 12 5 3 0       4 7 3 1 9 12 5 3\n                           78629932120              7862993212",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.1, p. 212. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=223",
+  "caso": {
+    "entrada": "4 7 3 1 9 12 5 3 0\n",
+    "saida": "4 7 3 1 9 12 5 3\n"
+  },
+  "solucao": "solucoes/livro-9-10-1-2.pas"
+}

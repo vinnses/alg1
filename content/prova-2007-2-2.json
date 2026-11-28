@@ -1,0 +1,15 @@
+{
+  "id": "prova-2007-2-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2007.2 · Prova 2",
+  "enunciado": "   Segunda Prova de Algoritmos e Estruturas de\n                    Dados I\n                                   17/10/2007\nPerguntas comuns e suas respostas:\n\n   • P: Tenho uma dúvida na questão tal.\n     R: A compreensão do enunciado faz parte da prova.\n   • P: Se eu consultar algum material próprio ou de algum colega, o que acontecerá\n     comigo?\n     R: A prova é individual e sem consulta. Qualquer tentativa de fraude acarretará\n     abertura de processo administrativo na UFPR.\n   • P: Posso fazer a prova a lápis?\n     R: A prova é um documento, portanto deve ser feita à caneta.\n   • P: O que será corrigido?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta\n     declaração dos tipos, os nomes das variáveis, a indentação, uso equilibrado de\n     comentários no código e, evidentemente, a clareza.\n\nQuestões (Valores entre parênteses. Total 100 pontos):\n\n  1. (50 pontos)\n     Escreva uma função em PASCAL que procura uma palavra dentro de um texto.\n     A função deve receber como parâmetros:\n\n        • um vetor do tipo texto que contém um texto;\n        • o tamanho do vetor que contém o texto;\n        • a posição inicial da busca dentro do vetor que contém o texto;\n        • um vetor do tipo texto que contém uma palavra;\n        • o tamanho do vetor que contém a palavra.\n\n     A função deve retornar um número inteiro indicando a posição no texto onde a\n     palavra foi encontrada pela primeira vez.\n     Caso a palavra não seja encontrada ou algum erro ocorra o valor retornado deve\n     ser zero. A busca pela palavra no texto deve iniciar na posição passada como\n     parâmetro para a função.\n     O tipo texto é dado por:\n\n        const\n           TAMMAX = 10000;\n\n        type\n           texto = array [1..TAMMAX] of char;\n\n2. (50 pontos)\n  Uma agência governamental deseja conhecer a distribuição da população do paı́s\n  por faixa salarial. Para isto, coletou dados do último censo realizado e criou um\n  arquivo contendo, em cada linha, a idade de um cidadão particular e seu salário.\n  As idades variam de zero a 110 e os salários variam de zero a 19.000,00 unidades\n  da moeda local (salário do seu dirigente máximo).\n  As faixas salariais de interesse são as seguintes:\n\n     • de 0 a 3 salários mı́nimos\n     • de 4 a 9 salários mı́nimos\n     • de 10 a 20 salários mı́nimos\n     • acima de 20 salários mı́nimos.\n\n  Sendo o salário mı́nimo igual a 450,00 unidades da moeda local.\n  Faça um programa em PASCAL que leia o arquivo de entrada e produza como\n  saı́da os percentuais da população para cada faixa salarial de interesse.\n\n\n\n\n                                         2",
+  "referencia": "Prova 2007.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2007.2.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2007-2-2-q1",
+    "prova-2007-2-2-q2"
+  ],
+  "solucao": null
+}

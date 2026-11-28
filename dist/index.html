@@ -3,72 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Teste de mesa visual para vetores e matrizes em C e Pascal.">
+  <meta name="description" content="Teste de mesa visual para vetores e matrizes em Pascal.">
   <meta name="theme-color" content="#11131c">
   <title>Laboratório de Algoritmos</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="syntax.js"></script>
   <script defer src="runtime.js"></script>
-  <script defer src="defaults.js"></script>
   <script defer src="playback.js"></script>
+  <script defer src="workspace.js"></script>
+  <script defer src="book.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <div class="brand"><span class="brand-icon" aria-hidden="true">[ ]</span><span>Laboratório <span class="brand-secondary">de Algoritmos</span></span></div>
-      <button class="button button-quiet coverage-button" id="coverage" type="button">Guia de uso</button>
+      <h1 class="brand" id="lab-title"><span class="brand-icon" aria-hidden="true">[ ]</span><span>Laboratório <span class="brand-secondary">de Algoritmos</span></span></h1>
+      <button class="button menu-toggle" id="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">Menu</button>
+      <nav class="file-actions main-menu" id="main-menu" aria-label="Menu principal">
+        <button class="button" id="open-file" type="button">Abrir arquivo</button>
+        <button class="button" id="save-file" type="button">Salvar código</button>
+        <input id="source-file" type="file" accept=".pas,.pp,.p" hidden>
+        <button class="button" id="playground-open" type="button">Playground</button>
+        <button class="button" id="book-open" type="button">Exemplos do livro</button>
+        <button class="button" id="exercise-open" type="button">Exercícios</button>
+        <button class="button" id="exam-open" type="button">Prova</button>
+        <button class="button button-quiet coverage-button" id="coverage" type="button">Guia de uso</button>
+      </nav>
     </div>
   </header>
   <main class="shell" id="main">
-    <section id="simulator" aria-labelledby="sim-title">
-      <div class="intro">
-        <div>
-          <h1 id="sim-title">Teste de mesa visual</h1>
-          <p>Acompanhe seu código em C ou Pascal, uma instrução de cada vez.</p>
-        </div>
-        <div class="file-tools">
-          <div class="file-actions">
-            <button class="button" id="open-file" type="button">Abrir arquivo</button>
-            <button class="button" id="save-file" type="button">Salvar código</button>
-            <input id="source-file" type="file" accept=".c,.pas,.pp,.p" hidden>
+    <section id="simulator" aria-labelledby="lab-title">
+      <article class="card timeline" id="timeline-panel" aria-labelledby="timeline-title">
+        <div class="timeline-head">
+          <h2 id="timeline-title">Passo a passo</h2>
+          <div class="timeline-status">
+            <button id="jump-error" class="button button-quiet error-button" type="button" hidden>Ver diagnóstico</button>
+            <button class="button button-quiet" type="button" id="run-all" title="Executar ou ir ao último passo">Último passo</button>
+            <button class="button" type="button" id="cancel" hidden>Interromper</button>
+            <span id="status" class="status" role="status">Pronto</span>
           </div>
-          <p id="file-status" class="file-status" role="status" hidden></p>
         </div>
-      </div>
-      <div class="workspace">
+        <div class="timeline-controls" id="timeline-controls">
+          <div class="transport">
+            <button class="button button-icon" id="previous" type="button" aria-label="Passo anterior" title="Passo anterior" disabled>‹</button>
+            <button class="button button-primary playback" id="play" type="button" disabled><span aria-hidden="true" class="play-icon"></span><span id="play-label">Reproduzir</span></button>
+            <button class="button button-icon" id="next" type="button" aria-label="Próximo passo" title="Próximo passo" disabled>›</button>
+          </div>
+          <label class="sr-only" for="timeline-range">Passo da execução</label>
+          <input type="range" id="timeline-range" min="0" max="0" value="0" disabled>
+          <span id="step-count" class="step-count">0 / 0</span>
+          <label class="sr-only" for="speed">Velocidade de reprodução</label>
+          <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </div>
+        <p id="step-headline" class="step-headline"></p>
+      </article>
+      <div class="workspace" id="simulation-workspace">
         <article class="card editor-card" aria-labelledby="code-title">
           <div class="card-heading editor-heading">
             <h2 id="code-title"><span class="section-symbol" aria-hidden="true">&lt;/&gt;</span> Código</h2>
             <div class="editor-actions">
-              <label class="sr-only" for="language">Linguagem</label>
-              <select id="language"><option value="c">C</option><option value="pascal">Pascal</option></select>
-              <button type="button" class="button button-primary" id="run"><span aria-hidden="true" class="play-icon"></span> Executar</button>
-              <button type="button" class="button" id="cancel" hidden>Interromper</button>
+              <button type="button" class="button button-quiet" id="clear-code" title="Limpar código, entrada e saída">Limpar</button>
             </div>
+          </div>
+          <div class="code-context">
+            <span id="file-name"></span>
+            <span id="book-current"></span>
+            <p id="file-status" class="file-status" role="status"></p>
           </div>
           <div class="editor" id="editor">
             <div class="code-mirror" id="code-mirror" aria-hidden="true"></div>
             <textarea id="source" aria-label="Código-fonte" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
           </div>
           <details class="io-panel" id="io">
-            <summary>Entrada e saída esperada</summary>
+            <summary id="io-label">Entrada do programa</summary>
             <div class="io-fields">
               <label class="form-field" for="input"><span>Entrada do programa</span><textarea id="input" rows="3" placeholder="Digite os dados que seu programa vai ler" spellcheck="false"></textarea></label>
-              <div class="form-field">
-                <label class="check-label"><input type="checkbox" id="compare-output"> Comparar com a saída esperada</label>
-                <textarea id="expected" aria-label="Saída esperada" rows="2" placeholder="Digite a saída esperada" spellcheck="false" hidden></textarea>
+              <div id="expected-panel" class="form-field" hidden>
+                <label for="expected">Saída esperada</label>
+                <textarea id="expected" rows="3" placeholder="Sem saída textual" readonly></textarea>
               </div>
+              <button type="button" class="button button-quiet" id="restore-input" hidden>Usar entrada da atividade</button>
             </div>
           </details>
         </article>
 
-        <div class="right-column">
-          <article class="card viewport-card" aria-labelledby="view-title">
-            <div class="card-heading">
+        <div class="view-column" id="view-column">
+        <article class="card viewport-card" id="visual-panel" aria-labelledby="view-title">
+            <div class="card-heading" id="visual-heading">
               <h2 id="view-title"><span class="section-symbol grid-icon" aria-hidden="true">▦</span> Visualização</h2>
-              <label class="sr-only" for="structure">Vetor ou matriz</label>
-              <select id="structure" disabled></select>
+              <div class="matrix-actions">
+                <label for="structure" id="structure-label">Vetor ou matriz</label>
+                <select id="structure" disabled></select>
+                <div class="zoom-tools" aria-label="Zoom da visualização">
+                  <button class="button" type="button" id="zoom-out" aria-label="Diminuir zoom">−</button>
+                  <button class="button" type="button" id="zoom-reset" aria-label="Restaurar zoom">100%</button>
+                  <button class="button" type="button" id="zoom-in" aria-label="Aumentar zoom">+</button>
+                </div>
+                <button class="button" type="button" id="fullscreen-open">Ver tudo</button>
+                <button class="button" type="button" id="fullscreen-close" hidden>Voltar</button>
+              </div>
             </div>
             <div class="matrix-viewport" id="matrix-viewport">
               <p class="empty" id="matrix-empty">Execute um programa que declare um vetor ou uma matriz.</p>
@@ -79,70 +112,169 @@
                 <p id="matrix-note" class="matrix-note" hidden></p>
               </div>
             </div>
+            <div id="all-structures" class="all-structures" hidden></div>
             <div class="legend" aria-label="Legenda de operações">
               <span><i class="swatch swatch-read"></i> Leitura</span>
               <span><i class="swatch swatch-write"></i> Escrita</span>
               <span><i class="swatch swatch-error"></i> Falha</span>
             </div>
-          </article>
-          <div class="state-columns">
-            <article class="card state-card" aria-labelledby="vars-title">
-              <div class="card-heading"><h2 id="vars-title">Variáveis</h2></div>
-              <dl id="variables" class="variables"></dl>
-              <p id="vars-empty" class="empty">As variáveis aparecem durante a execução.</p>
-            </article>
-            <article class="card state-card" aria-labelledby="output-title">
-              <div class="card-heading"><h2 id="output-title">Saída</h2></div>
-              <pre id="output" class="output" hidden></pre>
-              <p id="output-empty" class="empty">Aguardando saída.</p>
-              <p id="comparison" class="comparison" hidden></p>
-            </article>
-          </div>
+        </article>
+        <article class="card output-panel" id="output-panel" aria-labelledby="output-title">
+          <div class="card-heading"><h2 id="output-title">Saída do programa</h2></div>
+          <pre id="output" class="output"></pre>
+          <p id="output-empty" class="empty">Aguardando saída.</p>
+          <p id="comparison" class="comparison" hidden></p>
+        </article>
         </div>
+        <article class="card stack-panel" id="stack-panel" aria-labelledby="stack-heading">
+          <div class="card-heading"><h2 id="stack-heading">Pilha</h2></div>
+          <p class="empty stack-empty" id="stack-empty">Execute o código para acompanhar as chamadas.</p>
+          <ol id="stack-frames" class="stack-frames" aria-label="Chamadas e seus valores"></ol>
+        </article>
       </div>
 
-      <article class="card timeline" aria-labelledby="timeline-title">
-        <div class="timeline-head">
-          <h2 id="timeline-title">Linha do tempo</h2>
-          <div class="timeline-status">
-            <button id="jump-error" class="button button-quiet error-button" type="button" hidden>Ver diagnóstico</button>
-            <span id="status" class="status" role="status">Pronto</span>
-          </div>
-        </div>
-        <div class="timeline-controls">
-          <div class="transport">
-            <button class="button button-icon" id="previous" type="button" aria-label="Passo anterior" title="Passo anterior" disabled>‹</button>
-            <button class="button playback" id="play" type="button" disabled><span aria-hidden="true" class="play-icon"></span><span id="play-label">Reproduzir</span></button>
-            <button class="button button-icon" id="next" type="button" aria-label="Próximo passo" title="Próximo passo" disabled>›</button>
-          </div>
-          <label class="sr-only" for="timeline-range">Passo da execução</label>
-          <input type="range" id="timeline-range" min="0" max="0" value="0" disabled>
-          <span id="step-count" class="step-count">0 / 0</span>
-          <label class="sr-only" for="speed">Velocidade de reprodução</label>
-          <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
-        </div>
+      <article class="card current-step" id="current-panel" aria-labelledby="current-title">
+        <div class="timeline-head"><h2 id="current-title">Passo atual</h2></div>
         <div class="event-detail" id="event-detail">
-          <span class="event-kind" id="event-kind">Evento</span><p id="event-message">Execute o código para explorar os passos.</p>
+          <span class="event-kind" id="event-kind"></span><p id="event-message"></p>
         </div>
-        <details id="step-details" class="step-details" hidden>
-          <summary>Operações deste passo</summary>
-          <ul id="step-operations"></ul>
-        </details>
+        <ul id="step-operations"></ul>
       </article>
+      <details class="card step-details" id="all-steps" hidden>
+        <summary>Todos os passos</summary>
+        <ol id="step-list"></ol>
+      </details>
     </section>
 
   </main>
 
+  <footer class="shell site-footer">
+    <p>vibecode by vinnses · GPT-6.2-Sol</p>
+  </footer>
+
+  <dialog id="fullscreen" class="fullscreen" aria-label="Visualização">
+    <header class="fullscreen-header">
+      <div id="fullscreen-transport"></div>
+    </header>
+    <div id="fullscreen-body" class="fullscreen-body"></div>
+  </dialog>
+
+  <dialog id="replace-code" aria-labelledby="replace-title">
+    <header class="card-heading"><h2 id="replace-title">Alterações no código</h2></header>
+    <form method="dialog" class="guide-body">
+      <p id="replace-question"></p>
+      <div class="file-actions">
+        <button class="button button-primary" value="save">Salvar arquivo</button>
+        <button class="button" value="discard">Descartar</button>
+        <button class="button button-quiet" value="cancel" autofocus>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="book" class="book-dialog" aria-labelledby="book-title">
+    <header class="card-heading">
+      <h2 id="book-title">Exemplos do livro</h2>
+      <form method="dialog"><button class="button" type="submit" aria-label="Fechar exemplos">Fechar</button></form>
+    </header>
+    <div class="book-catalog">
+      <aside class="book-sidebar" aria-label="Catálogo de exemplos">
+        <label class="form-field">
+          <span>Capítulo</span>
+          <select id="book-chapter">
+            <option value="9">9 · Vetores</option>
+            <option value="10">10 · Matrizes</option>
+            <option value="11">11 · Registros</option>
+            <option value="12">12 · Tipos abstratos de dados</option>
+            <option value="13">13 · Aplicações em jogos</option>
+            <option value="">Todos os capítulos</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Buscar título, rotina ou figura</span>
+          <input id="book-search" type="search" autocomplete="off">
+        </label>
+        <p id="book-count" class="empty" role="status"></p>
+        <ul id="book-list" aria-label="Exemplos"></ul>
+      </aside>
+      <article class="book-example" aria-labelledby="book-example-title">
+        <p id="book-loading" role="status">Escolha um exemplo no catálogo.</p>
+        <section id="book-example-content" hidden>
+          <p id="book-example-location" class="empty"></p>
+          <h3 id="book-example-title"></h3>
+          <p id="book-example-status"></p>
+          <div id="book-actions" class="file-actions">
+            <button class="button button-primary" id="book-import" type="button">Abrir no Playground</button>
+            <button class="button" id="book-download" type="button">Baixar Pascal</button>
+          </div>
+          <p id="book-example-credit" class="empty"></p>
+          <details open>
+            <summary>Código do livro</summary>
+            <pre id="book-source" class="book-code" tabindex="0"></pre>
+          </details>
+          <details id="book-demo-section">
+            <summary>Programa de demonstração</summary>
+            <p id="book-demo-notes" class="empty"></p>
+            <pre id="book-demo" class="book-code" tabindex="0"></pre>
+            <details id="book-input-section">
+              <summary>Entrada de teste</summary>
+              <div class="book-sample">
+                <pre id="book-input" class="book-code" tabindex="0" aria-label="Entrada"></pre>
+                <div><p>Saída esperada</p><pre id="book-expected" class="book-code" tabindex="0"></pre></div>
+              </div>
+            </details>
+          </details>
+          <p class="book-source-links"><a id="book-page" target="_blank" rel="noopener">Página no PDF da UFPR</a> · <a id="book-license" target="_blank" rel="noopener">Licença do livro</a></p>
+        </section>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog id="study" class="book-dialog" aria-labelledby="study-title">
+    <header class="card-heading">
+      <h2 id="study-title">Exercícios</h2>
+      <form method="dialog"><button type="submit" class="button">Fechar</button></form>
+    </header>
+    <div class="book-catalog">
+      <aside class="book-sidebar" aria-label="Catálogo de atividades">
+        <label class="form-field" for="study-search"><span>Buscar</span><input id="study-search" type="search" placeholder="Seção, ano ou título"></label>
+        <label class="check-label"><input id="study-verified" type="checkbox"> Com solução verificada</label>
+        <p class="empty" id="study-count"></p>
+        <ul class="catalog-list" id="study-list"></ul>
+      </aside>
+      <article class="book-example" aria-labelledby="study-name">
+        <p class="empty" id="study-status" role="status">Escolha uma atividade.</p>
+        <section id="study-preview" hidden>
+          <h3 id="study-name"></h3>
+          <p class="empty" id="study-reference"></p>
+          <div class="file-actions study-actions">
+            <button id="study-import" type="button" class="button button-primary">Abrir solução no Playground</button>
+            <a id="study-source" target="_blank" rel="noopener">Abrir PDF original</a>
+          </div>
+          <div class="file-actions study-actions" id="study-questions" hidden></div>
+          <p class="empty" id="study-solution-status"></p>
+          <pre class="book-code" id="study-statement" tabindex="0" aria-label="Enunciado"></pre>
+        </section>
+      </article>
+    </div>
+  </dialog>
+
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="card-heading"><h2 id="guide-title">Guia de uso</h2><form method="dialog"><button class="button" type="submit">Fechar</button></form></div>
     <div class="guide-body">
-      <p>Abra um arquivo <code>.c</code>, <code>.pas</code>, <code>.pp</code> ou <code>.p</code> para selecionar a linguagem pela extensão. <strong>Salvar código</strong> baixa o texto do editor. Preencha a entrada quando o programa ler dados. Use <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para executar.</p>
-      <h3>C</h3>
-      <p><code>int main(void)</code>, inteiros de 32 bits, vetores e matrizes de tamanho constante, funções com parâmetros escalares ou arrays, <code>if</code>, <code>for</code>, <code>while</code>, <code>scanf("%d", &amp;x)</code> e <code>printf</code> com inteiros. O simulador verifica limites de arrays.</p>
-      <h3>Pascal</h3>
-      <p>Perfil didático ObjFPC, com checagem de índices e inteiros de 32 bits. Aceita <code>Integer</code>, <code>LongInt</code>, <code>Boolean</code>, <code>array</code> com limites declarados, funções e procedimentos com parâmetros por valor ou <code>var</code>, laços e <code>read</code>, <code>readln</code>, <code>write</code> e <code>writeln</code>.</p>
-      <h3>Limites da sessão</h3>
-      <p>Até 1.024 células por estrutura e 24.000 registros por execução. Os passos registrados ficam disponíveis ao interromper ou atingir um limite. O realce de linhas e colunas acompanha os índices observados na matriz. O símbolo <code>·</code> indica um valor ainda indefinido.</p>
+      <h3>Começar um teste de mesa</h3>
+      <p>Abra um arquivo Pascal no menu, ou escolha um exemplo do livro. Em <strong>Entrada do programa</strong>, confira os dados da amostra e a saída esperada quando disponíveis. Edite os dados para experimentar outros casos e use <strong>Salvar código</strong> para guardar seu trabalho em arquivo.</p>
+      <h3>Acompanhar a execução</h3>
+      <p>Use <strong>Reproduzir</strong> para executar e animar, ou <strong>Último passo</strong> para ver o resultado. Arraste a barra ou use as setas para navegar. Abaixo dos painéis, <strong>Passo atual</strong> mostra as operações e <strong>Todos os passos</strong> abre a lista navegável.</p>
+      <p>Na <strong>Pilha</strong>, explore parâmetros, valores e retornos de cada chamada. Quadros encerrados guardam os valores no momento da saída. Na <strong>Visualização</strong>, escolha um vetor ou matriz, ajuste o zoom ou abra <strong>Ver tudo</strong>. Cada atributo de um registro aparece em sua própria linha.</p>
+      <h3>Estudar com exercícios e provas</h3>
+      <p>Use o filtro por seção ou ano e abra o PDF original para ver figuras, tabelas e códigos. A correção do simulador compara a saída com a amostra cadastrada. Escolha uma atividade para ler o enunciado e abrir a solução verificada no Playground quando disponível. Em provas com programas separados, escolha a questão primeiro.</p>
+      <h3>Recursos e limites</h3>
+      <p>O simulador aceita Pascal com funções, registros, vetores e matrizes.</p>
+      <p>O limite atual é de 1.024 células por estrutura e 24.000 registros por execução. Comentários junto às declarações indicam dimensões reduzidas para a amostra. O símbolo <code>·</code> indica um valor indefinido.</p>
+      <details id="legacy-drafts" hidden>
+        <summary>Exportar rascunhos da versão anterior</summary>
+        <ul id="legacy-list"></ul>
+      </details>
       <p id="offline-link"><a class="button" href="laboratorio-offline.html" download>Baixar HTML para abrir offline</a></p>
     </div>
   </dialog>

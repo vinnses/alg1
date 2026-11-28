@@ -1,0 +1,14 @@
+{
+  "id": "prova-2015-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2015.2 · Prova 2 · Questão 1",
+  "enunciado": "Copie os elementos de um vetor que pertencem ao intervalo fechado de dois limites, preservando a ordem.",
+  "referencia": "Prova 2015.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2015.2.2.pdf",
+  "caso": {
+    "entrada": "5\n10 15 20 30 18\n15 20\n",
+    "saida": "15 20 18\n"
+  },
+  "solucao": "solucoes/prova-2015-2-2-q1.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-5-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.5 · exercício 3",
+  "enunciado": "3. Faça um programa em Pascal que resolva o seguinte problema: um jogo de pa-\n     lavras cruzadas pode ser representado por uma matriz An×m onde cada posição\n     da matriz corresponde a um quadrado do jogo, sendo que 0 indica um quadrado\n     em branco e -1 indica um quadrado preto. Seu programa deve ler dois inteiros\n     positivos n e m e em seguida ler os elementos da matriz que representam o jogo.\n     O problema que deve ser resolvido é o de colocar as numerações de início de\n     palavras horizontais e/ou verticais nos quadrados correspondentes, substituindo\n     os zeros, considerando que uma palavra deve ter pelo menos duas letras.\n    Exemplo: Dada a matriz:\n\n                             0 -1 0      -1   -1 0 -1 0\n                             0 0 0        0   -1 0 0 0\n                             0 0 -1      -1   0 0 -1 0\n                            -1 0 0        0    0 -1 0 0\n                             0 0 -1       0    0 0 -1 -1\n\n    A saída deveria ser:\n\n                            1    -1    2 -1 -1 3       -1 4\n                            5    6     0 0 -1 7         0 0\n                            8    0    -1 -1 9 0        -1 0\n                            -1   10    0 11 0 -1       12 0\n                            13    0   -1 14 0 0        -1 -1",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.5, p. 263. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=274",
+  "caso": {
+    "entrada": "5 8\n0 -1 0 -1 -1 0 -1 0\n0 0 0 0 -1 0 0 0\n0 0 -1 -1 0 0 -1 0\n-1 0 0 0 0 -1 0 0\n0 0 -1 0 0 0 -1 -1\n",
+    "saida": "1 -1 2 -1 -1 3 -1 4\n5 6 0 0 -1 7 0 0\n8 0 -1 -1 9 0 -1 0\n-1 10 0 11 0 -1 12 0\n13 0 -1 14 0 0 -1 -1\n"
+  },
+  "solucao": "solucoes/livro-10-6-5-3.pas"
+}

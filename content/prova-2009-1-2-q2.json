@@ -1,0 +1,14 @@
+{
+  "id": "prova-2009-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2009.1 · Prova 2 · Questão 2",
+  "enunciado": "Insira um real em um vetor já ordenado, preservando a ordem.",
+  "referencia": "Prova 2009.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2009.1.2.pdf",
+  "caso": {
+    "entrada": "4\n-2.3 1.25 2.5 5.0\n1.75\n",
+    "saida": "-2.30 1.25 1.75 2.50 5.00\n"
+  },
+  "solucao": "solucoes/prova-2009-1-2-q2.pas"
+}

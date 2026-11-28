@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-2-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.2 · exercício 3",
+  "enunciado": "3. Considere o seguinte programa em Pascal :\n      program maior_sequencia ;\n\n      const MAX=100;\n      type matriz = array [ 1 . .MAX, 1 . .MAX] of integer ;\n      var n_lin , n_col : integer ; (∗ dimensoes da matriz ∗)\n          m: matriz ;               (∗ matriz ∗)\n\n      (∗ espaco reservado para os procedimentos ∗)\n\n      begin\n         read (n_lin , n_col) ;\n         le_matriz (m, n_lin , n_col) ;\n         acha_maior_sequencia (m, n_lin , n_col, l_ini , c_ini , l_fim , c_fim) ;\n         writeln ( l_ini , c_ini) ;\n         writeln (l_fim , c_fim) ;\n      end.\n\n      Faça em Pascal os procedimentos indicados para que o programa leia uma matriz\n      de inteiros e imprima as coordenadas de início e término da maior sequência de\n      números repetidos da matriz. Esta sequência pode estar tanto nas linhas quanto\n      nas colunas. No caso de existir mais de uma sequência repetida de mesmo\n      tamanho, você pode imprimir as coordenadas de qualquer uma delas, desde que\n      imprima as de uma só.\n\n                         Exemplos de entradas   Saídas esperadas\n                         43\n                         123\n                         221                    12\n                         325                    32\n                         45\n                         12312\n                         12223\n                         23456                  22\n                         87642                  24",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.2, p. 254. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=265",
+  "caso": {
+    "entrada": "4 5\n1 2 3 1 2\n1 2 2 2 3\n2 3 4 5 6\n8 7 6 4 2\n",
+    "saida": "2 2\n2 4\n"
+  },
+  "solucao": "solucoes/livro-10-6-2-3.pas"
+}

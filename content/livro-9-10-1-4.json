@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-1-4",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.1 · exercício 4",
+  "enunciado": "4. Faça uma procedure em Pascal que leia um número inteiro positivo n e inicialize\n     um vetor de n inteiros de maneira que os conteúdos dos índices sejam respec-\n     tivamente o dobro do índice para os índices pares e o triplo do índice para os\n     índices ímpares. Teste sua procedure no programa abaixo:\n    program ler_imprimir_vetores_v1 ;\n    const MAX = 200;\n    type vetor = array [ 1 . .MAX] of longint ;\n    var v: vetor ; tam: longint ;\n\n    (∗ coloque aqui sua procedure para gerar o vetor ∗)\n    (∗ use dois parametros , um para o vetor outro para o tamanho dele ∗)\n\n    (∗ coloque aqui sua procedure para imprimir um vetor ∗)\n    (∗ use dois parametros , um para o vetor outro para o tamanho dele ∗)\n\n    begin\n         read (tam) ;\n         gerar_vetor (v, tam) ;\n         imprimir_vetor (v,tam) ;\n    end.\n\n\n                         Exemplos de entradas     Saídas esperadas\n                         5                        3 4 9 8 15\n                         8                        3 4 9 8 15 12 21 16",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.1, p. 213. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=224",
+  "caso": {
+    "entrada": "5\n",
+    "saida": "3 4 9 8 15\n"
+  },
+  "solucao": "solucoes/livro-9-10-1-4.pas"
+}

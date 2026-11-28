@@ -1,0 +1,14 @@
+{
+  "id": "livro-12-3-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 12.3 · exercício 1",
+  "enunciado": "1. Defina em Pascal um Tipo Abstrato de Dados racional que vai procurar abstrair\n     números da forma B  A\n                           , onde A eB são números inteiros. Em seguida implemente\n     as funções e procedimentos necessários para realizar as operações abaixo de\n     maneira que os resultados sejam sempre simplificados, isto é, o resultado final\n     deve indicar 32 e não 64 , por exemplo. As implementações não podem permitir\n     que ocorram divisões por zero.\n\n       (a) adição de duas frações;\n       (b) subtração de duas frações;\n       (c) multiplicação de duas frações;\n       (d) divisão de duas frações.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 12.3, p. 311. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=322",
+  "caso": {
+    "entrada": "1 2 3 4\n",
+    "saida": "5/4\n-1/4\n3/8\n2/3\n"
+  },
+  "solucao": "solucoes/livro-12-3-1.pas"
+}

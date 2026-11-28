@@ -1,0 +1,14 @@
+{
+  "id": "prova-2015-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2015.2 · Prova 2 · Questão 2",
+  "enunciado": "Leia pares de inteiros positivos até (0,0). Para cada par, conte quantas divisões inteiras exatas sucessivas são possíveis pelo segundo número.",
+  "referencia": "Prova 2015.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2015.2.2.pdf",
+  "caso": {
+    "entrada": "162 3\n128 2\n9 2\n0 0\n",
+    "saida": "4\n7\n0\n"
+  },
+  "solucao": "solucoes/prova-2015-2-2-q2.pas"
+}

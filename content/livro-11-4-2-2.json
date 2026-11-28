@@ -1,0 +1,14 @@
+{
+  "id": "livro-11-4-2-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 11.4.2 · exercício 2",
+  "enunciado": "2. Acrescente o campo data_nascimento no tipo do exercício anterior. Este campo\n     deve ser um registro contendo dia, mês e ano, cada um deles sendo um número\n     inteiro. Considerarando que o vetor não está ordenado, faça um programa em\n     Pascal que encontre e imprima o nome do cliente mais jovem.\n\n                        Exemplo de entrada    Saída esperada\n                        Fulano\n                        41\n                        90001823\n                        25 10 2001\n                        Beltrano\n                        16\n                        98989876\n                        13 8 1994\n                        Sicrano\n                        21\n                        96666666\n                        12 3 1999             Beltrano",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 11.4.2, p. 277. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=288",
+  "caso": {
+    "entrada": "3\nFulano\n41\n90001823\n25 10 2001\nBeltrano\n16\n98989876\n13 8 1994\nSicrano\n21\n96666666\n12 3 1999\n",
+    "saida": "Fulano\n"
+  },
+  "solucao": "solucoes/livro-11-4-2-2.pas"
+}

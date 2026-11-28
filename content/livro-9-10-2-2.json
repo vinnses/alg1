@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 2",
+  "enunciado": "2. Faça um programa em Pascal que leia um número inteiro n (0 ≤ n ≤ 200) e\n     em seguida leia uma sequência de n valores reais e os insira em um vetor de\n     reais. O programa deve imprimir na saída o valor absoluto da divisão da soma\n     dos valores positivos pela soma dos valores negativos que estão armazenados no\n     vetor. Cuidado com divisões por zero.\n\n                          Exemplos de entradas     Saídas esperadas\n                          4\n                          -2.0 -7.0 7.0 2.0        -1.00\n                          3\n                          123                      divisao por zero\n                          0                        vetor vazio",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 213. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=224",
+  "caso": {
+    "entrada": "4\n-2 -7 7 2\n",
+    "saida": "1.00\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-2.pas"
+}

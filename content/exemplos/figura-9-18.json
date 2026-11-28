@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-18",
+  "capitulo": 9,
+  "secao": "9.5.1",
+  "pagina": 185,
+  "paginaPdf": 196,
+  "figura": "9.18",
+  "titulo": "Busca em vetores com sentinela",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "busca_com_sentinela"
+  ],
+  "fonte": "function busca_com_sentinela (x: real; var v: vetor_r; n: integer): integer;\nvar i : integer;\nbegin\n       v[n+1]:= x; (* sentinela: coloca x apos a ultima posicao *)\n       i:= 1;\n       while v[ i ] <> x do\n              i:= i + 1;\n       if i <= n then (* achou nas posicoes validas *)\n              busca_com_sentinela:= i\n       else (* achou o sentinela , ou seja , x nao estava no vetor *)\n              busca_com_sentinela:= 0;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.5.1, p. 185, figura 9.18. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=196\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_18;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..5] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nfunction busca_com_sentinela (x: real; var v: vetor_r; n: integer): integer;\nvar i : integer;\nbegin\n       v[n+1]:= x; (* sentinela: coloca x apos a ultima posicao *)\n       i:= 1;\n       while v[ i ] <> x do\n              i:= i + 1;\n       if i <= n then (* achou nas posicoes validas *)\n              busca_com_sentinela:= i\n       else (* achou o sentinela , ou seja , x nao estava no vetor *)\n              busca_com_sentinela:= 0;\nend;\n\nbegin\n  v[1] := 7.5; v[2] := 2; v[3] := 9; v[4] := 4.25;\n  writeln(busca_com_sentinela(4.25, v, 4))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "4\n"
+}

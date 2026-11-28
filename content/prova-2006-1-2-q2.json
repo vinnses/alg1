@@ -1,0 +1,14 @@
+{
+  "id": "prova-2006-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2006.1 · Prova 2 · Questão 2",
+  "enunciado": "Calcule a soma dos valores positivos dividida pela dos negativos. A leitura termina em zero.",
+  "referencia": "Prova 2006.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2006.1.2.pdf",
+  "caso": {
+    "entrada": "10 -4 4 -3 0\n",
+    "saida": "-2.00\n"
+  },
+  "solucao": "solucoes/prova-2006-1-2-q2.pas"
+}

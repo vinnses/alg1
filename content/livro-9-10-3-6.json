@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-3-6",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.3 · exercício 6",
+  "enunciado": "6. Faça um programa em Pascal que leia um número inteiro n e em seguida leia\n     uma sequência de n números inteiros quaisquer. Seu programa deve imprimir\n     esta sequência de forma que todos os elementos repetidos da sequência devem\n     ir para o final, mas de maneira que estes últimos fiquem em ordem crescente.\n     Os outros elementos devem ficar na mesma ordem. Use ao máximo funções e\n     procedimentos adequados.\n\n                      Exemplos de entradas    Saídas esperadas\n                      11\n                      53823989753             53829733589\n                      6\n                      443322                  432234\n                      3\n                      111                     111\n                      0",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.3, p. 219. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=230",
+  "caso": {
+    "entrada": "11\n5 3 8 2 3 9 8 9 7 5 3\n",
+    "saida": "5 3 8 2 9 7 3 3 5 8 9\n"
+  },
+  "solucao": "solucoes/livro-9-10-3-6.pas"
+}

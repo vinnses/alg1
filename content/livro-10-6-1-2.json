@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-1-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.1 · exercício 2",
+  "enunciado": "2. Dizemos que uma matriz inteira A de dimensões n×n é uma matriz de permuta-\n     ção se em cada linha e em cada coluna houver n − 1 elementos nulos e um único\n     elemento igual a 1. Faça um programa em Pascal que leia a dimensão n de uma\n     matriz A e em seguida leia seus elementos inteiros, linha por linha, coluna por\n     coluna e em seguida imprima sim caso A seja uma matriz de permutação e nao\n     caso contrário.\n\n                        Exemplos de entradas    Saídas esperadas\n                        4\n                        0100\n                        0010\n                        1000\n                        0001                    sim\n                        0100\n                        0010\n                        1000\n                        0002                    nao",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.1, p. 252. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=263",
+  "caso": {
+    "entrada": "3\n0 1 0\n0 0 1\n1 0 0\n",
+    "saida": "sim\n"
+  },
+  "solucao": "solucoes/livro-10-6-1-2.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-5-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.5 · exercício 1",
+  "enunciado": "1. Faça um programa em Pascal que leia um número inteiro positivo n e em seguida\n     leia duas sequências de n inteiros quaisquer. Seu programa deve imprimir sim\n     caso as duas sequências sejam iguais e nao em caso contrário. Use ao máximo\n     funções e procedimentos adequados.\n\n                         Exemplos de entradas     Saídas esperadas\n                         6\n                         243135\n                         243135                   sim\n                         5\n                         43131\n                         43135                    nao",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.5, p. 227. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=238",
+  "caso": {
+    "entrada": "6\n2 4 3 1 3 5\n2 4 3 1 3 5\n",
+    "saida": "sim\n"
+  },
+  "solucao": "solucoes/livro-9-10-5-1.pas"
+}

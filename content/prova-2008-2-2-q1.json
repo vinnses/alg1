@@ -1,0 +1,14 @@
+{
+  "id": "prova-2008-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2008.2 · Prova 2 · Questão 1",
+  "enunciado": "Preencha o vetor com reais no intervalo dado. Ao sortear uma célula ocupada, busque a vaga seguinte circularmente.",
+  "referencia": "Prova 2008.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2008.2.2.pdf",
+  "caso": {
+    "entrada": "4 0 1\n",
+    "saida": "0.209 0.776 0.000 0.605\n"
+  },
+  "solucao": "solucoes/prova-2008-2-2-q1.pas"
+}

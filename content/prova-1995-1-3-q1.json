@@ -1,0 +1,14 @@
+{
+  "id": "prova-1995-1-3-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "1995.1 · Prova 3 · Questão 1",
+  "enunciado": "Versão em Pascal. Defina uma localização com latitude e longitude, cada uma composta de graus, minutos, segundos e direção.",
+  "referencia": "Prova 1995.1.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/1995.1.3.pdf",
+  "caso": {
+    "entrada": "22 17 34\nN\n53 41 9\nO\n",
+    "saida": "22 graus 17 min 34 seg N\n53 graus 41 min 9 seg O\n"
+  },
+  "solucao": "solucoes/prova-1995-1-3-q1.pas"
+}

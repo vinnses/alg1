@@ -1,0 +1,14 @@
+{
+  "id": "prova-2015-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2015.1 · Prova 2 · Questão 1",
+  "enunciado": "Cada valor positivo lido entra no conjunto de candidatos. Cada negativo pede um sorteio entre as posições já lidas. O zero termina a leitura.",
+  "referencia": "Prova 2015.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2015.1.2.pdf",
+  "caso": {
+    "entrada": "33 51 23 594 66 128 11 73 -8 19 8 311 434 -2 -1 89 22 123 621 -1 71 18 0\n",
+    "saida": "33 311 311 123\n"
+  },
+  "solucao": "solucoes/prova-2015-1-2-q1.pas"
+}

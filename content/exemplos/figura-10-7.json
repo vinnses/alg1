@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-7",
+  "capitulo": 10,
+  "secao": "10.2.1",
+  "pagina": 236,
+  "paginaPdf": 247,
+  "figura": "10.7",
+  "titulo": "Procedimento para imprimir os elementos pares matriz",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "imprimir_os_pares"
+  ],
+  "fonte": "procedure imprimir_os_pares(var w: matriz; n,m: integer);\nvar i , j : integer;\nbegin\n       for i:= 1 to n do\n       begin\n              for j:= 1 to m do\n                     if eh_par (w[ i , j ]) then\n                           write (w[ i , j ] ,' ');\n       end;\n       writeln;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.2.1, p. 236, figura 10.7. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=247\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_7;\n{$mode objfpc}{$R+}\ntype matriz = array[0..2, 0..3] { No livro: 0..8, 0..8. Reduzido para a amostra. } of Integer;\ntype vetor_i = array[0..10] of Integer;\nvar a,b,r: matriz; v: vetor_i; n,m: Integer;\nfunction eh_par(n: Integer): Boolean;\nbegin\n  eh_par := n mod 2 = 0\nend;\nprocedure imprimir_os_pares(var w: matriz; n,m: integer);\nvar i , j : integer;\nbegin\n       for i:= 1 to n do\n       begin\n              for j:= 1 to m do\n                     if eh_par (w[ i , j ]) then\n                           write (w[ i , j ] ,' ');\n       end;\n       writeln;\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  imprimir_os_pares(a,2,3)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração da matriz foi dimensionada para a demonstração.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "4 2 6 8 \n"
+}

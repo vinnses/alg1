@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-16",
+  "capitulo": 10,
+  "secao": "10.4",
+  "pagina": 242,
+  "paginaPdf": 253,
+  "figura": "10.16",
+  "titulo": "Insere um vetor como última coluna de uma matriz",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "inserir_coluna_no_fim"
+  ],
+  "fonte": "procedure inserir_coluna_no_fim (var w: matriz; v: vetor_i; var n,m: integer);\n(* recebe uma matriz e um vetor e insere o vetor como ultima coluna da matriz *)\nvar i : integer;\nbegin\n       for i:= 1 to n do\n             w[ i ,m+1] := v[ i ]; (* m+1 eh fixo , queremos sempre a ultima coluna *)\n      m:= m + 1; (* altera o numero de colunas *)\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.4, p. 242, figura 10.16. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=253\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_16;\n{$mode objfpc}{$R+}\ntype matriz = array[0..2, 0..4] { No livro: 0..8, 0..8. Reduzido para a amostra. } of Integer;\ntype vetor_i = array[0..2] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar a,b,r: matriz; v: vetor_i; n,m: Integer;\nprocedure inserir_coluna_no_fim (var w: matriz; v: vetor_i; var n,m: integer);\n(* recebe uma matriz e um vetor e insere o vetor como ultima coluna da matriz *)\nvar i : integer;\nbegin\n       for i:= 1 to n do\n             w[ i ,m+1] := v[ i ]; (* m+1 eh fixo , queremos sempre a ultima coluna *)\n      m:= m + 1; (* altera o numero de colunas *)\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  n:=2; m:=3; v[1]:=11; v[2]:=12; inserir_coluna_no_fim(a,v,n,m); writeln(a[2,m])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração da matriz foi dimensionada para a demonstração.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "12\n"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "figura-9-24",
+  "capitulo": 9,
+  "secao": "9.6",
+  "pagina": 193,
+  "paginaPdf": 204,
+  "figura": "9.24",
+  "titulo": "Fundindo dois vetores ordenados",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "merge_vetores"
+  ],
+  "fonte": "procedure merge_vetores (var v: vetor_r; n: integer; var w: vetor_r; m: integer; var r:\n         vetor_r);\nvar i , j , k, l : integer;\nbegin\n       i:= 1; (* i controla elementos de v *)\n       j:= 1; (* j controla elementos de w *)\n       k:= 1; (* k controla elementos vetor resultante da fusao, r *)\n       while (i <= n) and (j <= m) do (* faz ate um dos dois vetores terminar *)\n       begin\n              if v[ i ] <= w[ j ] then (* se o elemento de v eh menor que o de w *)\n             begin\n                    r[k]:= v[ i ];\n                     i:= i + 1;\n             end\n                                                (* o elemento de w eh menor que o de v *) else\n             begin\n                    r[k]:= w[ j ];\n                    j:= j + 1;\n             end;\n             k:= k + 1; (* k eh sempre incrementado *)\n       end;\n       (* quando sai da repeticao , um dos dois vetores acabou *)\n       (* copia o resto que ainda tem no outro *)\n       (* observe que so um destes for sera executado *)\n       for l:= i to n do\n       begin\n              r[k]:= v[ l ];\n             k:= k + 1;\n       end\n       for l:= j to m do\n       begin\n              r[k]:= w[ l ];\n             k:= k + 1;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.6, p. 193, figura 9.24. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=204\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_24;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..6] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nprocedure merge_vetores (var v: vetor_r; n: integer; var w: vetor_r; m: integer; var r:\n         vetor_r);\nvar i , j , k, l : integer;\nbegin\n       i:= 1; (* i controla elementos de v *)\n       j:= 1; (* j controla elementos de w *)\n       k:= 1; (* k controla elementos vetor resultante da fusao, r *)\n       while (i <= n) and (j <= m) do (* faz ate um dos dois vetores terminar *)\n       begin\n              if v[ i ] <= w[ j ] then (* se o elemento de v eh menor que o de w *)\n             begin\n                    r[k]:= v[ i ];\n                     i:= i + 1;\n             end\n                                                (* o elemento de w eh menor que o de v *) else\n             begin\n                    r[k]:= w[ j ];\n                    j:= j + 1;\n             end;\n             k:= k + 1; (* k eh sempre incrementado *)\n       end;\n       (* quando sai da repeticao , um dos dois vetores acabou *)\n       (* copia o resto que ainda tem no outro *)\n       (* observe que so um destes for sera executado *)\n       for l:= i to n do\n       begin\n              r[k]:= v[ l ];\n             k:= k + 1;\n       end;\n       for l:= j to m do\n       begin\n              r[k]:= w[ l ];\n             k:= k + 1;\n       end;\nend;\n\nbegin\n  v[1] := 2; v[2] := 4.25; v[3] := 7.5; v[4] := 9;\n  w[1]:=3; w[2]:=6; merge_vetores(v,4,w,2,r);\n  for i:=1 to 6 do writeln(r[i]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A demonstração inclui ajustes para execução. O trecho do livro permanece disponível separadamente.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2.00\n3.00\n4.25\n6.00\n7.50\n9.00\n"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2002-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2002.2 · Prova 2 · Questão 1",
+  "enunciado": "Procure dois segmentos contíguos e consecutivos iguais em um vetor de reais. Imprima a posição inicial e o comprimento.",
+  "referencia": "Prova 2002.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2002.2.2.pdf",
+  "caso": {
+    "entrada": "8\n7 9 5 4 5 4 8 6\n",
+    "saida": "3 2\n"
+  },
+  "solucao": "solucoes/prova-2002-2-2-q1.pas"
+}

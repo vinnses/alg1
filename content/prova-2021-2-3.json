@@ -1,0 +1,14 @@
+{
+  "id": "prova-2021-2-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2021.2 · Prova 3",
+  "enunciado": "  Terceira Prova de Algoritmos e Estruturas de Dados I\n                                           11/08/2021\n\n    O que será avaliado? Especialmente nesta prova, a modularidade: uso de funções e procedi-\nmentos, passagem de parâmetros e uso de variáveis locais. Mas também contam: a clareza, a lógica,\na criatividade, a sintaxe, o uso correto dos comandos, a correta declaração dos tipos, os nomes das\nvariáveis e a indentação. Evidentemente seu programa deve funcionar também!\nBoa prova!!\n\n\n  1. Questão única (100 pontos)\n      Um vetor é uma rotação circular de outro vetor v se os seus elementos seguem a mesma\n      ordem que v, considerando que o elemento seguinte ao último elemento de v é o seu\n      primeiro elemento (como se formasse um cı́rculo). Por exemplo, considere o seguinte\n      vetor v:\n\n                                              7 9 3 10        2\n\n      Ele tem 5 vetores que são suas rotações circulares: [9, 3, 10, 2, 7], [3, 10, 2, 7, 9], [10, 2,\n      7, 9, 3], [2, 7, 9, 3, 10] e [7, 9, 3, 10, 2].\n      Escreva um programa em Free Pascal que leia as dimensões de uma matriz M xN , onde\n      M, N ≤ 100. Em seguida o programa deve ler os elementos da matriz de inteiros. O\n      objetivo do programa é determinar se todas as linhas da matriz são rotações circulares\n      da primeira linha. Em caso afirmativo, o programa deve escrever ”Matriz com linhas em\n      rotacao circular”; caso contrario, o programa deve escrever as linhas que não são rotações\n      circulares da primeira linha.\n\n      Exemplo de execução 1:\n\n      Entre com o numero de linhas e colunas da matriz: 4 5\n      7 9 3 10 2\n      10 2 7 9 3\n      2 7 9 3 10\n      9 3 10 2 7\n\n      Matriz com linhas em rotacao circular\n\n\n      Exemplo de execução 2:\n\n      Entre com o numero de linhas e colunas da matriz: 5 5\n      7 9 3 10 2\n      10 3 7 9 2\n      2 7 9 3 10\n      9 3 10 2 7\n      9 10 3 2 7\n\n      2 5 : linhas que nao sao rotacoes circulares",
+  "referencia": "Prova 2021.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2021.2.3.pdf",
+  "caso": {
+    "entrada": "4 5\n7 9 3 10 2\n10 2 7 9 3\n2 7 9 3 10\n9 3 10 2 7\n",
+    "saida": "Matriz com linhas em rotacao circular\n"
+  },
+  "solucao": "solucoes/prova-2021-2-3.pas"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "prova-2015-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2015.1 · Prova 2",
+  "enunciado": "   2a Prova de Algoritmos e Estruturas de Dados I (20/05/15)\nCritérios que serão valorados na correção\n  • A lógica, a criatividade, a sintaxe, o uso correto dos comandos e dos tipos, os nomes das\n    variáveis, a indentação, uso equilibrado de comentários no código e, evidentemente,\n    a clareza. Nesta prova, você deverá sobretudo escrever códigos modulares, usando\n    corretamente funç~   oes e/ou procedimentos, conforme o caso, além de uso correto de\n    variáveis locais ou globais e a passagem de parâmetros por referência ou por valor.\n    Finalmente, sua solução deve fazer uso correto da estrutura de vetores. Boa prova!\n\n\nQuestão 1 (40 pontos)\nFazer um programa em Pascal para ler uma sequência (não necessariamente ordenada)\ncom uma quantidade arbitrária de números inteiros não-nulos do teclado. Sempre que um\nnúmero negativo é lido, o programa deve sortear um dos números positivos já lidos desde\no inı́cio da execução e imprimı́-lo na tela do computador. Os números positivos devem ser\ntodos considerados com igual probabilidade no sorteio. O último número lido é o zero,\no qual só deve ser usado para terminar a execução do programa. Veja um exemplo de\nexecução abaixo:\n\n./sorteia\n33 51 23 594 66 128 11 73 -8 19 8 311 434 -2 -1 89 22 123 621 -1 71 18 0 <ENTER>\n128 51 19 128\n\n\n\nQuestão 2 (60 pontos)\nFazer um programa em Pascal para ler uma sequência (não necessariamente ordenada) com\numa quantidade arbitrária de números inteiros positivos do teclado. O último número lido\né o zero. Após a leitura, o programa deve então alterar o vetor de forma que todos os\nelementos repetidos sejam movidos para o final do vetor, mas de maneira que estes últimos\nfiquem em ordem crescente. Veja os exemplos de execução abaixo:\n\n\n./move\n5 3 8 2 3 9 8 9 7 5 3 <ENNTER>\n5 3 8 2 9 7 3 3 5 8 9\n\n./move\n4 4 3 3 2 2 <ENTER>\n4 3 2 2 3 4",
+  "referencia": "Prova 2015.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2015.1.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2015-1-2-q1",
+    "prova-2015-1-2-q2"
+  ],
+  "solucao": null
+}

@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-34",
+  "capitulo": 9,
+  "secao": "9.9.2",
+  "pagina": 208,
+  "paginaPdf": 219,
+  "figura": "9.34",
+  "titulo": "Calcula o valor de P(x) para um dado x ∈R",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "valor_no_ponto"
+  ],
+  "fonte": "function valor_no_ponto (var p: polinomio; graup: integer; x: real): real;\nvar soma, potx: real;\n       i : integer;\nbegin\n       potx:= 1;\n       soma:= 0;\n       for i:= 0 to graup do\n       begin\n             soma:= soma + p[ i ]*potx;\n              potx:= potx * x;\n       end;\n       valor_no_ponto:= soma;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.2, p. 208, figura 9.34. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=219\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_34;\n{$mode objfpc}{$R+}\ntype polinomio = array[0..2] { No livro: 0..20. Reduzido para a amostra. } of Real;\nvar p,q,r: polinomio; g: Integer;\nfunction valor_no_ponto (var p: polinomio; graup: integer; x: real): real;\nvar soma, potx: real;\n       i : integer;\nbegin\n       potx:= 1;\n       soma:= 0;\n       for i:= 0 to graup do\n       begin\n             soma:= soma + p[ i ]*potx;\n              potx:= potx * x;\n       end;\n       valor_no_ponto:= soma;\nend;\n\nbegin\n  p[0]:=1; p[1]:=-2; p[2]:=3; q[0]:=2; q[1]:=1;\n  writeln(valor_no_ponto(p,2,2):0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "9.00\n"
+}

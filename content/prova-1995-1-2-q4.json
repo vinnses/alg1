@@ -1,0 +1,14 @@
+{
+  "id": "prova-1995-1-2-q4",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "1995.1 · Prova 2 · Questão 4",
+  "enunciado": "Discuta quais dos problemas exigem guardar os valores num vetor. O programa demonstra a ordenação.",
+  "referencia": "Prova 1995.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/1995.1.2.pdf",
+  "caso": {
+    "entrada": "5\n7 3 8 2 3\n",
+    "saida": "2 3 3 7 8\n"
+  },
+  "solucao": "solucoes/livro-9-10-1-1.pas"
+}

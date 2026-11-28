@@ -1,0 +1,14 @@
+{
+  "id": "prova-2018-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2018.1 · Prova 2 · Questão 1",
+  "enunciado": "Implemente o procedimento remove(v, tam, pos, num), que remove um trecho de um vetor. Se o trecho não estiver inteiro no vetor, devolva o vetor inalterado. O programa chamador lê o vetor até zero e depois num e pos.",
+  "referencia": "Prova 2018.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2018.1.2.pdf",
+  "caso": {
+    "entrada": "10 56 12 15 8 33 98 13 0\n3 2\n",
+    "saida": "10 8 33 98 13\n"
+  },
+  "solucao": "solucoes/prova-2020-2-2-q1.pas"
+}

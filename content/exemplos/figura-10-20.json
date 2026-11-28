@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-20",
+  "capitulo": 10,
+  "secao": "10.5.1",
+  "pagina": 245,
+  "paginaPdf": 256,
+  "figura": "10.20",
+  "titulo": "Impressão de uma imagem PGM",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "imprimir_pgm"
+  ],
+  "fonte": "procedure imprimir_pgm (var O: imagem; l ,c,max: integer);\nvar i , j : integer;\nbegin\n       writeln ('P2');\n       writeln (c,' ', l);\n       writeln (max);\n       for i:= 1 to l do\n       begin\n              for j:= 1 to c-1 do\n                    write (O[ i , j ] ,' ');\n              writeln (O[ i ,c]) ;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.5.1, p. 245, figura 10.20. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=256\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_20;\n{$mode objfpc}{$R+}\nconst limiar=12;\ntype imagem = array[1..2, 1..3] { No livro: 1..8, 1..8. Reduzido para a amostra. } of Integer;\nvar a,b: imagem; l,c,m: Integer;\nprocedure imprimir_pgm (var O: imagem; l ,c,max: integer);\nvar i , j : integer;\nbegin\n       writeln ('P2');\n       writeln (c,' ', l);\n       writeln (max);\n       for i:= 1 to l do\n       begin\n              for j:= 1 to c-1 do\n                    write (O[ i , j ] ,' ');\n              writeln (O[ i ,c]) ;\n       end;\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  imprimir_pgm(a,2,3,10)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A imagem da demonstração usa dimensões reduzidas.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "P2\n3 2\n10\n1 4 2\n6 3 8\n"
+}

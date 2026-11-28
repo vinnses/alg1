@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-2-14",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.2 · exercício 14",
+  "enunciado": "14. Faça um programa em Pascal que leia duas sequências de inteiros terminadas em\n     zero, não necessariamente contendo a mesma quantidade de números. Os zeros\n     não deverão ser processados e servem para marcar o final da entrada de dados.\n     Seu programa deverá construir um terceiro vetor, sem destruir os originais, que\n     é a concatenação do primeiro com o segundo e imprimir o vetor resultante. Use\n     ao máximo funções e procedimentos adequados.\n\n                          Exemplo de entrada           Saída esperada\n                          73260\n                          518490                       732651849",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.2, p. 218. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=229",
+  "caso": {
+    "entrada": "7 3 2 6 0\n5 1 8 4 9 0\n",
+    "saida": "7 3 2 6 5 1 8 4 9\n"
+  },
+  "solucao": "solucoes/livro-9-10-2-14.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-3-5",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.3 · exercício 5",
+  "enunciado": "5. Responda a mesma questão do mesmo exercício anterior desta vez considerando\n     o método da ordenação por inseção.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.3, p. 219. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=230",
+  "caso": {
+    "entrada": "5 4 3 9 1 5 9 8 8 6\n",
+    "saida": "1:5 3:3 4:2 5:1 5:6 6:10 8:8 8:9 9:4 9:7\n"
+  },
+  "solucao": "solucoes/livro-9-10-3-5.pas"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2008-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2008.2 · Prova 2 · Questão 2",
+  "enunciado": "Conte as ocorrências da palavra na frase e imprima as posições iniciais. Leia os dois comprimentos, a frase e a palavra.",
+  "referencia": "Prova 2008.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2008.2.2.pdf",
+  "caso": {
+    "entrada": "30 3\nANA E MARIANA GOSTAM DE BANANA\nANA\n",
+    "saida": "Ocorrencias: 4\nPosicoes: 1 11 26 28\n"
+  },
+  "solucao": "solucoes/prova-2008-2-2-q2.pas"
+}

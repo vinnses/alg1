@@ -1,0 +1,27 @@
+{
+  "id": "figura-11-5",
+  "capitulo": 11,
+  "secao": "11.3",
+  "pagina": 275,
+  "paginaPdf": 286,
+  "figura": "11.5",
+  "titulo": "Ordena pelo CPF",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "ordena_por_cpf"
+  ],
+  "fonte": "procedure ordena_por_cpf (var v: bd; tam: integer);\nvar i , j , pos_menor: integer;\nbegin\n       for i:= 1 to tam-1 do\n       begin\n              (* acha o menor elemento a partir de i *)\n             pos_menor:= i ;\n              for j:= i+1 to tam do\n                     if v[ j ]. cpf < v[pos_menor]. cpf then\n                           pos_menor:= j ;\n              troca (v, i ,pos_menor); (* troca os elementos *)\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 11.3, p. 275, figura 11.5. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=286\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_11_5;\n{$mode objfpc}{$R+}\ntype cliente = record\n  nome: string[50]; fone: LongInt; endereco: string;\n  idade: Integer; rg: LongInt; cpf: QWord;\nend;\nbd = array[1..2] { No livro: 1..8. Reduzido para a amostra. } of cliente;\nvar banco: bd; n: Integer;\nprocedure troca (var v: bd; k,m: integer);\nvar aux: cliente ;\nbegin\n                 with aux do\n                 begin\n                         nome:= v[k].nome;\n                         fone:= v[k]. fone;\n                         endereco:= v[k].endereco;\n                         idade:= v[k].idade;\n                         rg:= v[k]. rg;\n                         cpf:= v[k]. cpf;\n                 end;\n                 with v[k] do\n                 begin\n                         nome:= v[m].nome;\n                         fone:= v[m]. fone;\n                         endereco:= v[m].endereco;\n                         idade:= v[m].idade;\n                         rg:= v[m]. rg;\n                         cpf:= v[m]. cpf;\n                 end;\n                 with v[m] do\n                 begin\n                         nome:= aux.nome;\n                         fone:= aux.fone;\n                         endereco:= aux.endereco;\n                         idade:= aux.idade;\n                         rg:= aux.rg;\n                         cpf:= aux.cpf;\n                 end;\nend;\nprocedure ordena_por_cpf (var v: bd; tam: integer);\nvar i , j , pos_menor: integer;\nbegin\n       for i:= 1 to tam-1 do\n       begin\n              (* acha o menor elemento a partir de i *)\n             pos_menor:= i ;\n              for j:= i+1 to tam do\n                     if v[ j ]. cpf < v[pos_menor]. cpf then\n                           pos_menor:= j ;\n              troca (v, i ,pos_menor); (* troca os elementos *)\n       end;\nend;\n\nbegin\n  banco[1].nome:='Ana'; banco[1].fone:=2021; banco[1].cpf:=40;\n  banco[2].nome:='Luiz'; banco[2].fone:=2078; banco[2].cpf:=20;\n  ordena_por_cpf(banco,2); writeln(banco[1].cpf)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "O banco da demonstração comporta oito clientes em vez de 10.000.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "20\n"
+}

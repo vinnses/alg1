@@ -1,0 +1,14 @@
+{
+  "id": "prova-2007-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2007.2 · Prova 2 · Questão 2",
+  "enunciado": "A partir de idade e salário de cada pessoa, calcule o percentual por faixa de salários mínimos. A amostra substitui a leitura de arquivo pela entrada do programa.",
+  "referencia": "Prova 2007.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2007.2.2.pdf",
+  "caso": {
+    "entrada": "5\n19 0\n68 1350\n42 4050\n34 9000\n54 9000.50\n",
+    "saida": "40.00%\n20.00%\n20.00%\n20.00%\n"
+  },
+  "solucao": "solucoes/prova-2007-2-2-q2.pas"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-26",
+  "capitulo": 9,
+  "secao": "9.8.2",
+  "pagina": 200,
+  "paginaPdf": 211,
+  "figura": "9.26",
+  "titulo": "Método de ordenação por inserção",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "insercao"
+  ],
+  "fonte": "procedure insercao (var v: vetor_r; n: integer);\nvar i , j : integer;\n       aux: real;\nbegin\n       for i:= 1 to n do\n       begin\n             aux:= v[ i ];\n              (* abre espaco no vetor enquanto localiza a posicao certa *)\n              j:= i - 1;\n             while (j >= 1) and (v[ j ] > aux) do\n             begin\n                    v[ j+1]:= v[ j ];\n                    j:= j - 1;\n             end;\n             v[ j+1]:= aux;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.8.2, p. 200, figura 9.26. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=211\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_26;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..4] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nprocedure insercao (var v: vetor_r; n: integer);\nvar i , j : integer;\n       aux: real;\nbegin\n       for i:= 1 to n do\n       begin\n             aux:= v[ i ];\n              (* abre espaco no vetor enquanto localiza a posicao certa *)\n              j:= i - 1;\n             while (j >= 1) and (v[ j ] > aux) do\n             begin\n                    v[ j+1]:= v[ j ];\n                    j:= j - 1;\n             end;\n             v[ j+1]:= aux;\n       end;\nend;\n\nbegin\n  v[1] := 7.5; v[2] := 2; v[3] := 9; v[4] := 4.25;\n  insercao(v,4); for i:=1 to 4 do writeln(v[i]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2.00\n4.25\n7.50\n9.00\n"
+}

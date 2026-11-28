@@ -1,0 +1,14 @@
+{
+  "id": "prova-2004-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2004.1 · Prova 2 · Questão 2",
+  "enunciado": "Some dois números representados por vetores de dígitos decimais, propagando o vai-um.",
+  "referencia": "Prova 2004.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2004.1.2.pdf",
+  "caso": {
+    "entrada": "6\n4 3 4 2 5 1\n7 5 2 3 3 7\n",
+    "saida": "1 1 8 6 5 8 8\n"
+  },
+  "solucao": "solucoes/prova-2004-1-2-q2.pas"
+}

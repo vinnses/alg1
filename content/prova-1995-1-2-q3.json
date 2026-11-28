@@ -1,0 +1,14 @@
+{
+  "id": "prova-1995-1-2-q3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "1995.1 · Prova 2 · Questão 3",
+  "enunciado": "Versão em Pascal. Inicialize o vetor de 50 posições, começando no índice zero. Use 7 nos índices pares e -2 nos ímpares, com um laço e sem testes condicionais.",
+  "referencia": "Prova 1995.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/1995.1.2.pdf",
+  "caso": {
+    "entrada": "",
+    "saida": "7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0 7.0 -2.0\n"
+  },
+  "solucao": "solucoes/prova-1995-1-2-q3.pas"
+}

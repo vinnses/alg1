@@ -1,0 +1,14 @@
+{
+  "id": "livro-13-3-4",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 13.3 · exercício 4",
+  "enunciado": "4. Faça sua própria implementação do campo minado. Implemente também a regra\n     que permite adicionar uma bandeira, que na apresentação acima foi omitida.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 13.3, p. 340. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=351",
+  "caso": {
+    "entrada": "2 2 1\n1 1\n2 1 1\n1 1 1\n1 1 2\n1 2 1\n1 2 2\n",
+    "saida": "F .\n. .\nF .\n. .\nF 1\n. .\nF 1\n1 .\nF 1\n1 1\nVitoria\n"
+  },
+  "solucao": "solucoes/livro-13-3-4.pas"
+}

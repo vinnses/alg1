@@ -1,0 +1,14 @@
+{
+  "id": "livro-13-3-5",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 13.3 · exercício 5",
+  "enunciado": "5. Faça sua própria implementação do jogo da inundação. Mas, desta vez, faça um\n     jogador automático que jogue o jogo. Para isso você deve modificar a função\n     escolhe_cor de maneira que não seja necessário solicitar ao usuário que digite\n     uma cor. Você deve estabelecer uma estratégia para escolher a nova cor! Por\n     exemplo, escolher a cor dos elementos da fronteira com maior ocorrência. Ou\n     se basear em algum critério de distância máxima atingida. Enfim, pense em\n     uma boa maneira de jogar o jogo automaticamente. Qual é a sua estratégia\n     quando você joga? Consegue implementá-la? Possivelmente você vai precisar\n     usar o comando delay, que provoca um atrazo no jogo em milisegundos, pois\n     o computador vai jogar muito rápido e você não verá os movimentos. Boa\n     diversão!",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 13.3, p. 340. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=351",
+  "caso": {
+    "entrada": "2 3\n1 2 2\n3 3 2\n",
+    "saida": "1 2 2\n3 3 2\nCor 2\n2 2 2\n3 3 2\nCor 3\n3 3 3\n3 3 3\nJogadas: 2\n"
+  },
+  "solucao": "solucoes/livro-13-3-5.pas"
+}

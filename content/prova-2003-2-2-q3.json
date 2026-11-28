@@ -1,0 +1,14 @@
+{
+  "id": "prova-2003-2-2-q3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2003.2 · Prova 2 · Questão 3",
+  "enunciado": "Some duas horas, com o transporte de minutos para horas.",
+  "referencia": "Prova 2003.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2003.2.2.pdf",
+  "caso": {
+    "entrada": "12 52\n7 13\n",
+    "saida": "12:52 + 7:13 = 20:05\n"
+  },
+  "solucao": "solucoes/prova-2003-2-2-q3.pas"
+}

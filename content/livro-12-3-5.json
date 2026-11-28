@@ -1,0 +1,14 @@
+{
+  "id": "livro-12-3-5",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 12.3 · exercício 5",
+  "enunciado": "5. Considere um Tipo Abstrato de Dados lista, que define uma estrutura que pode\n     conter elementos em qualquer ordem ou mesmo repetidos. Pense por exemplo\n     em uma lista de compras ou de afazeres. As principais operações que manipulam\n     listas são as seguintes:\n\n        • criar uma lista (vazia);\n        • inserir no início;\n        • inserir no fim;\n        • inserir na posição p;\n        • remover (do início, do fim, da posição p);\n        • retornar o tamanho da lista;\n        • saber se a lista está vazia/cheia;\n        • imprimir a lista como está;\n        • imprimir a lista ordenada;\n        • fundir duas listas;\n        • intercalar duas listas;\n        • pesquisar o elemento da posição p na lista;\n        • copiar uma lista em outra;\n\n      Faça uma biblioteca em Pascal que implemente as operações acima.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 12.3, p. 312. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=323",
+  "caso": {
+    "entrada": "3\n9 2 9\n2\n8 4\n6\n",
+    "saida": "Lista A: 6 9 2 9\nA em ordem: 2 6 9 9\nFundidas: 6 9 2 9 8 4\nIntercaladas: 6 8 9 4 2 9\nRemovido: 9\nTamanho de A: 3\n"
+  },
+  "solucao": "solucoes/livro-12-3-5.pas"
+}

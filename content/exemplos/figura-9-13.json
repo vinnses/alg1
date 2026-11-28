@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-13",
+  "capitulo": 9,
+  "secao": "9.3.5",
+  "pagina": 180,
+  "paginaPdf": 191,
+  "figura": "9.13",
+  "titulo": "Copiando vetores",
+  "tipos": [
+    "program"
+  ],
+  "nomes": [
+    "copiando_vetores"
+  ],
+  "fonte": "program copiando_vetores;\nvar v, w: array [1..200] of real; (* define um vetor de reais *)\n       i : integer;\nbegin\n       i:= 1;\n       while i <= 10 do\n       begin\n             w[ i]:= v[ i ];\n              i:= i + 1;\n       end;\nend.\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.5, p. 180, figura 9.13. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=191\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram copiando_vetores;\nvar v, w: array[1..10] { No livro: 1..200. Reduzido para a amostra. } of real; (* define um vetor de reais *)\n       i : integer;\nbegin\n  v[1]:=2; v[10]:=8;\n       i:= 1;\n       while i <= 10 do\n       begin\n             w[ i]:= v[ i ];\n              i:= i + 1;\n       end;\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "Dois elementos da origem foram preenchidos para tornar a cópia visível no teste de mesa.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": ""
+}

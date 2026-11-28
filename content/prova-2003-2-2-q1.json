@@ -1,0 +1,14 @@
+{
+  "id": "prova-2003-2-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2003.2 · Prova 2 · Questão 1",
+  "enunciado": "Explique e exemplifique a passagem de parâmetros por valor e por referência.",
+  "referencia": "Prova 2003.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2003.2.2.pdf",
+  "caso": {
+    "entrada": "",
+    "saida": "Valor na rotina: 11\nDepois do valor: 10\nDepois da referencia: 11\n"
+  },
+  "solucao": "solucoes/prova-2004-2-2-q3.pas"
+}

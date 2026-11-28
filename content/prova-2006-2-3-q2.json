@@ -1,0 +1,14 @@
+{
+  "id": "prova-2006-2-3-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2006.2 · Prova 3 · Questão 2",
+  "enunciado": "Leia uma agenda de pessoas com nome, telefone e endereço e ordene pelo nome. A função compara deve distinguir menor, igual e maior.",
+  "referencia": "Prova 2006.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2006.2.3.pdf",
+  "caso": {
+    "entrada": "3\nLucas\n034\nRua 3\nAgatha\n012\nRua A\nAna\n023\nRua B\n",
+    "saida": "Agatha, 012, Rua A\nAna, 023, Rua B\nLucas, 034, Rua 3\n"
+  },
+  "solucao": "solucoes/prova-2006-2-3-q2.pas"
+}

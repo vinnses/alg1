@@ -1,0 +1,14 @@
+{
+  "id": "prova-2018-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2018.1 · Prova 2 · Questão 2",
+  "enunciado": "Leia até 100 inteiros, terminando em zero, e imprima quantas vezes cada valor apareceu, na ordem de primeira ocorrência.",
+  "referencia": "Prova 2018.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2018.1.2.pdf",
+  "caso": {
+    "entrada": "33 55 8 33 12 9 33 8 9 33 0\n",
+    "saida": "33: 4 vezes\n55: 1 vezes\n8: 2 vezes\n12: 1 vezes\n9: 2 vezes\n"
+  },
+  "solucao": "solucoes/prova-2018-1-2-q2.pas"
+}

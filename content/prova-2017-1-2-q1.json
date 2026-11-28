@@ -1,0 +1,14 @@
+{
+  "id": "prova-2017-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2017.1 · Prova 2 · Questão 1",
+  "enunciado": "Particione um vetor em dois vetores, um com os valores menores que a média e outro com os demais. Calcule a média em uma função. O chamador lê o tamanho e os elementos do vetor.",
+  "referencia": "Prova 2017.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2017.1.2.pdf",
+  "caso": {
+    "entrada": "7\n10 15 3 7 87 101 14\n",
+    "saida": "10 15 3 7 14\n87 101\n"
+  },
+  "solucao": "solucoes/prova-2017-1-2-q1.pas"
+}

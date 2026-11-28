@@ -1,0 +1,14 @@
+{
+  "id": "prova-1995-1-3-q3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "1995.1 · Prova 3 · Questão 3",
+  "enunciado": "Versão em Pascal. Siga a tabela do enunciado para multiplicar, dividindo o primeiro fator inteiro por dois e dobrando o segundo.",
+  "referencia": "Prova 1995.1.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/1995.1.3.pdf",
+  "caso": {
+    "entrada": "53 26\n",
+    "saida": "1378.00\n"
+  },
+  "solucao": "solucoes/prova-1995-1-3-q3.pas"
+}

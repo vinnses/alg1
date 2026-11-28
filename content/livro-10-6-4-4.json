@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-4-4",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.4 · exercício 4",
+  "enunciado": "4. Nesta questão você deve providenciar ligações par-a-par entre diversos pontos\n     distribuídos ao longo de uma rota qualquer. A entrada de dados consiste de um\n     conjunto de pares (x, y), 1 ≤ x, y ≤ M AX, sendo que o último par a ser lido é\n     o (0,0), que não deve ser processado.\n      Para cada par (x, y) dado como entrada, você deve providenciar uma conexão\n      física entre eles. As linhas de uma matriz podem representar a “altura” das\n      linhas de conexão, enquanto que as colunas da matriz podem representar os\n      pontos (x, y) sendo conectados. Um símbolo de “+” pode ser usado para se\n      representar alteração na direção de uma conexão. O símbolo “|” pode ser usado\n      para representar um trecho de conexão na vertical. Finalmente o símbolo “-”\n      pode ser usado para se representar um trecho de conexão na direção horizontal.\n      Quando um cruzamento de linhas for inevitável, deve-se usar o símbolo “x” para\n      representá-lo. Considere que não existem trechos de conexões na diagonal.\n      Por exemplo, suponha que a entrada é dada pelos seguintes pares:\n\n      3 5\n\n    2 9\n    0 0\n\n    Uma possível saída para seu programa seria a impressão da seguinte matriz:\n\n    4\n    3\n    2 +-------------+\n    1 | +---+        |\n     1 2 3 4 5 6 7 8 9\n\n    Outra possível matriz solução para este problema seria esta:\n\n    4\n    3\n    2    +---+\n    1 +-x---x-------+\n     1 2 3 4 5 6 7 8 9\n\n    Note que nesta última versão foi preciso inserir dois cruzamentos.\n    Ainda como exemplo, se o par (6,8) também fosse dado como entrada no exemplo\n    anterior, a saída do programa poderia ser assim exibida:\n\n    4\n    3          +---+\n    2 +-------x---x-+\n    1 | +---+ |    | |\n     1 2 3 4 5 6 7 8 9\n\n    Faça um programa em Pascal que seja capaz de ler uma sequência de pares\n    terminada em (0, 0) (como no exemplo acima) e que imprima o desenho das\n    conexões como saída, também conforme o diagrama acima. Este problema não\n    tem casos de teste pois existem muitas saídas possíveis que estão corretas. Os\n    exemplos acima devem ser suficientes.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.4, p. 260. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=271",
+  "caso": {
+    "entrada": "3 5\n2 9\n6 8\n0 0\n",
+    "saida": "     +-+\n +---x-x+\n |+-+| ||\n"
+  },
+  "solucao": "solucoes/livro-10-6-4-4.pas"
+}

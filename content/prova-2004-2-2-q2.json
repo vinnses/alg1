@@ -1,0 +1,14 @@
+{
+  "id": "prova-2004-2-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2004.2 · Prova 2 · Questão 2",
+  "enunciado": "Leia duas matrizes. Se a transposta de A for igual a B, imprima a transposta de B.",
+  "referencia": "Prova 2004.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2004.2.2.pdf",
+  "caso": {
+    "entrada": "2 3\n1 2 3\n4 5 6\n3 2\n1 4\n2 5\n3 6\n",
+    "saida": "1 2 3\n4 5 6\n"
+  },
+  "solucao": "solucoes/prova-2004-2-2-q2.pas"
+}

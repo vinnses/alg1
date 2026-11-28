@@ -1,0 +1,14 @@
+{
+  "id": "livro-12-3-8",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 12.3 · exercício 8",
+  "enunciado": "8. Resolva o exercício que está na seguinte URL:\n     http://www.inf.ufpr.br/cursos/ci1055/tad_conjunto/enunciado_tad.pdf",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 12.3, p. 313. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=324",
+  "caso": {
+    "entrada": "1 2 3 4 0\n2 4 8 20 17 0\n99 5 12 6 0\n1000 0\n4 9 3 99 0\n0\n4 99 1000 0\n1 2 3 0\n1 2 3 4 5 0\n2 4 5 0\n5 0\n4 5 0\n1 2 5 0\n0\n",
+    "saida": "4 5\n"
+  },
+  "solucao": "solucoes/livro-12-3-8.pas"
+}

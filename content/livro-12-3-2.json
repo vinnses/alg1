@@ -1,0 +1,14 @@
+{
+  "id": "livro-12-3-2",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 12.3 · exercício 2",
+  "enunciado": "2. Sem olhar os códigos escritos neste capítulo, implemente em Pascal sua própria\n     biblioteca que implementa o TAD pilha. Os algoritmos que estão ali são triviais\n     mas servem para ver sua prática em programação.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 12.3, p. 311. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=322",
+  "caso": {
+    "entrada": "3\n12 7 19\n",
+    "saida": "Tamanho: 3\nTopo: 19\n19\n7\n12\n"
+  },
+  "solucao": "solucoes/livro-12-3-2.pas"
+}

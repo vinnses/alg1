@@ -1,0 +1,14 @@
+{
+  "id": "prova-2004-1-2-q4",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2004.1 · Prova 2 · Questão 4",
+  "enunciado": "Ordene cronologicamente as datas de uma matriz, com as colunas dia, mês e ano.",
+  "referencia": "Prova 2004.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2004.1.2.pdf",
+  "caso": {
+    "entrada": "5\n15 1 1996\n5 11 1965\n16 3 1951\n5 1 1996\n25 6 1965\n",
+    "saida": "16 3 1951\n25 6 1965\n5 11 1965\n5 1 1996\n15 1 1996\n"
+  },
+  "solucao": "solucoes/prova-2014-1-3.pas"
+}

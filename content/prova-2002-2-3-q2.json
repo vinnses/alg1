@@ -1,0 +1,14 @@
+{
+  "id": "prova-2002-2-3-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2002.2 · Prova 3 · Questão 2",
+  "enunciado": "Some diretamente os oito vizinhos de uma célula interior, sem usar controle de fluxo no cálculo.",
+  "referencia": "Prova 2002.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2002.2.3.pdf",
+  "caso": {
+    "entrada": "3 3\n1 0 1\n0 1 0\n1 0 1\n2 2\n",
+    "saida": "4\n"
+  },
+  "solucao": "solucoes/prova-2002-2-3-q2.pas"
+}

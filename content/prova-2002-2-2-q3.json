@@ -1,0 +1,14 @@
+{
+  "id": "prova-2002-2-2-q3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2002.2 · Prova 2 · Questão 3",
+  "enunciado": "Aproxime uma raiz do polinômio pelo método de Newton. Leia coeficientes, aproximação inicial, tolerância e limite de iterações.",
+  "referencia": "Prova 2002.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2002.2.2.pdf",
+  "caso": {
+    "entrada": "2\n-2 0 1\n1 0.000001 12\n",
+    "saida": "1.414214\n"
+  },
+  "solucao": "solucoes/prova-2002-2-2-q3.pas"
+}

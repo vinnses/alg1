@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-4-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.4 · exercício 1",
+  "enunciado": "1. Faça um programa em Pascal que receba como entrada dois números inteiros\n     n e m e que em seguida leia duas sequências de números inteiros contendo\n     respectivamente n e m elementos inteiros quaisquer. Seu programa deve verificar\n     se a segunda sequência ocorre na primeira. Em caso afirmativo, a saída do\n     programa deve ser a posição na qual ela começa na primeira. Caso contrário,\n     a saída deve ser o valor zero. Pense que este problema é parecido com o de\n     encontrar uma palavra em um texto. Use ao máximo funções e procedimentos\n     adequados.\n\n                         Exemplos de entradas      Saídas esperadas\n                         64\n                         123456\n                         3456                      3\n                         82\n                         37321577\n                         32                        2\n                         31\n                         472\n                         6                         0",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.4, p. 220. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=231",
+  "caso": {
+    "entrada": "6 4\n1 2 3 4 5 6\n3 4 5 6\n",
+    "saida": "3\n"
+  },
+  "solucao": "solucoes/livro-9-10-4-1.pas"
+}

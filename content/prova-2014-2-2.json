@@ -1,0 +1,14 @@
+{
+  "id": "prova-2014-2-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2014.2 · Prova 2",
+  "enunciado": "     2a Prova de Algoritmos e Estruturas de Dados I (17/10/14)\n  1. Questão 1 (100 pontos)\n     Escreva um programa em linguagem Pascal que faz a leitura de 2 vetores de 10 valores inteiros\n     entre 0 a 255 e determina se estes vetores são parecidos nos seus valores, dado um grau de\n     tolerância. Por exemplo, se o valor de cada posição do segundo vetor lido não varia no máximo\n     em 5, pra mais ou para menos, em relação aos valores das respectivas posições do primeiro\n     vetor, então seu programa deve responder que são parecidos. Caso contrário, seu programa\n     deve responder que são diferentes com x posições discrepantes, como mostram os exemplos de\n     execução:\n\n\n     ./prova2\n     Digite vetor1: 3 3 3 8 8 8 2 2 2 1\n     Digite vetor2: 2 3 3 7 9 9 2 2 1 1\n     Digite o grau: 3\n     PARECIDOS\n\n     Outro exemplo:\n\n     ./prova2\n     Digite vetor1: 3 3 3 8 8 8 2 2 2 1\n     Digite vetor2: 2 3 3 5 9 9 2 2 6 1\n     Digite o grau: 1\n     DIFERENTES com 2 discrepantes\n\nPerguntas comuns e suas respostas:\n   • P: Tenho uma dúvida na questão.\n     R: A compreensão do enunciado faz parte da prova.\n   • P: O que será corrigido?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos e dos tipos, os nomes das variáveis, a\n     indentação, uso equilibrado de comentários no código e, evidentemente, a clareza. Boa prova!",
+  "referencia": "Prova 2014.2.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2014.2.2.pdf",
+  "caso": {
+    "entrada": "3 3 3 8 8 8 2 2 2 1\n2 3 3 7 9 9 2 2 1 1\n3\n",
+    "saida": "PARECIDOS\n"
+  },
+  "solucao": "solucoes/prova-2014-2-2.pas"
+}

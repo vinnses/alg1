@@ -1,0 +1,27 @@
+{
+  "id": "figura-9-19",
+  "capitulo": 9,
+  "secao": "9.5.1",
+  "pagina": 186,
+  "paginaPdf": 197,
+  "figura": "9.19",
+  "titulo": "Busca em vetores ordenados",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "busca_vetor_ordenado"
+  ],
+  "fonte": "function busca_vetor_ordenado (x: real; var v: vetor_r; n: integer): integer;\nvar i : integer;\nbegin\n       v[n+1]:= x;\n       i:= 1;\n       while v[ i ] < x do (* termina qdo achou um elemento maior do que x )\n              i:= i + 1;\n       if (v[ i ] = x) and (i <= n) then\n             busca_vetor_ordenado:= i\n       else\n             busca_vetor_ordenado:= 0;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.5.1, p. 186, figura 9.19. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=197\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_19;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..5] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nfunction busca_vetor_ordenado (x: real; var v: vetor_r; n: integer): integer;\nvar i : integer;\nbegin\n       v[n+1]:= x;\n       i:= 1;\n       while v[ i ] < x do (* termina qdo achou um elemento maior do que x *)\n              i:= i + 1;\n       if (v[ i ] = x) and (i <= n) then\n             busca_vetor_ordenado:= i\n       else\n             busca_vetor_ordenado:= 0;\nend;\n\nbegin\n  v[1] := 2; v[2] := 4.25; v[3] := 7.5; v[4] := 9;\n  writeln(busca_vetor_ordenado(4.25, v, 4))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A demonstração inclui ajustes para execução. O trecho do livro permanece disponível separadamente.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2\n"
+}

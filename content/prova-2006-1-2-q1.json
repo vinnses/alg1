@@ -1,0 +1,14 @@
+{
+  "id": "prova-2006-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2006.1 · Prova 2 · Questão 1",
+  "enunciado": "Leia uma base, a quantidade de dígitos e os dígitos. Converta a representação para decimal ou escreva -1 se um dígito for inválido.",
+  "referencia": "Prova 2006.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2006.1.2.pdf",
+  "caso": {
+    "entrada": "3 4\n2 1 0 2\n",
+    "saida": "65\n"
+  },
+  "solucao": "solucoes/prova-2006-1-2-q1.pas"
+}

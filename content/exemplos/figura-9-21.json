@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-21",
+  "capitulo": 9,
+  "secao": "9.5.2",
+  "pagina": 189,
+  "paginaPdf": 200,
+  "figura": "9.21",
+  "titulo": "Busca binária",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "busca_binaria"
+  ],
+  "fonte": "function busca_binaria (x: real; var v: vetor_r; n: integer): integer;\nvar inicio , fim, meio: integer;\nbegin\n       inicio:=1; (* aponta para o inicio *)\n       fim:= n; (* aponta para o fim *)\n       meio:= (inicio + fim) div 2; (* aponta para o meio *)\n       while (fim >= inicio) and (v[meio] <> x) do\n       begin\n              if v[meio] > x then (* vai jogar uma das duas metades fora *)\n                    fim:= meio - 1 (* metade superior foi jogada fora *)\n              else\n                    inicio:= meio + 1;(* metade inferior foi jogada fora *)\n             meio:= (inicio + fim) div 2; (* recalcula apontador para meio *)\n       end;\n       (* o laco termina quando achou ou quando o fim precede o inicio *)\n       if inicio <= fim then\n              busca_binaria:= meio\n       else\n              busca_binaria:= 0;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.5.2, p. 189, figura 9.21. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=200\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_21;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..4] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nfunction busca_binaria (x: real; var v: vetor_r; n: integer): integer;\nvar inicio , fim, meio: integer;\nbegin\n       inicio:=1; (* aponta para o inicio *)\n       fim:= n; (* aponta para o fim *)\n       meio:= (inicio + fim) div 2; (* aponta para o meio *)\n       while (fim >= inicio) and (v[meio] <> x) do\n       begin\n              if v[meio] > x then (* vai jogar uma das duas metades fora *)\n                    fim:= meio - 1 (* metade superior foi jogada fora *)\n              else\n                    inicio:= meio + 1;(* metade inferior foi jogada fora *)\n             meio:= (inicio + fim) div 2; (* recalcula apontador para meio *)\n       end;\n       (* o laco termina quando achou ou quando o fim precede o inicio *)\n       if inicio <= fim then\n              busca_binaria:= meio\n       else\n              busca_binaria:= 0;\nend;\n\nbegin\n  v[1] := 2; v[2] := 4.25; v[3] := 7.5; v[4] := 9;\n  writeln(busca_binaria(4.25, v, 4))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2\n"
+}

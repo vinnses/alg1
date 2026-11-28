@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-26",
+  "capitulo": 10,
+  "secao": "10.5.1",
+  "pagina": 249,
+  "paginaPdf": 260,
+  "figura": "10.26",
+  "titulo": "Função que calcula média dos quatro vizinhos de um pixel",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "media_4_vizinhos"
+  ],
+  "fonte": "function media_4_vizinhos (var O: imagem; i , j : integer): integer;\nvar x,y: integer;\nbegin\n             x:= 2*i - 1;\n             y:= 2*j - 1;\n             media_4_vizinhos:= (O[x,y] + O[x+1,y] + O[x,y+1] + O[x+1,y+1]) div 4;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.5.1, p. 249, figura 10.26. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=260\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_26;\n{$mode objfpc}{$R+}\nconst limiar=12;\ntype imagem = array[1..2, 1..3] { No livro: 1..8, 1..8. Reduzido para a amostra. } of Integer;\nvar a,b: imagem; l,c,m: Integer;\nfunction media_4_vizinhos (var O: imagem; i , j : integer): integer;\nvar x,y: integer;\nbegin\n             x:= 2*i - 1;\n             y:= 2*j - 1;\n             media_4_vizinhos:= (O[x,y] + O[x+1,y] + O[x,y+1] + O[x+1,y+1]) div 4;\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  writeln(media_4_vizinhos(a,1,1))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A imagem da demonstração usa dimensões reduzidas.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n"
+}

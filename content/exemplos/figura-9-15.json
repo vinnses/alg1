@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-15",
+  "capitulo": 9,
+  "secao": "9.4.2",
+  "pagina": 182,
+  "paginaPdf": 193,
+  "figura": "9.15",
+  "titulo": "Produto escalar de dois vetores",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "prod_escalar"
+  ],
+  "fonte": "function prod_escalar (var v, w: vetor_r; tam: integer): real;\nvar i : integer;\n       soma: real;\nbegin\n       soma:= 0;\n       for i:= 1 to tam do\n             soma:= soma + v[ i ] * w[ i ];\n       prod_escalar:= soma;\n       end;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.4.2, p. 182, figura 9.15. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=193\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_15;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..4] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nfunction prod_escalar (var v, w: vetor_r; tam: integer): real;\nvar i : integer;\n       soma: real;\nbegin\n       soma:= 0;\n       for i:= 1 to tam do\n             soma:= soma + v[ i ] * w[ i ];\n       prod_escalar:= soma;\n       end;\n\nbegin\n  v[1] := 7.5; v[2] := 2; v[3] := 9; v[4] := 4.25;\n  w[1]:=1; w[2]:=2; w[3]:=3; w[4]:=4;\n  writeln(prod_escalar(v,w,4):0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "55.50\n"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "figura-13-21",
+  "capitulo": 13,
+  "secao": "13.2",
+  "pagina": 333,
+  "paginaPdf": 344,
+  "figura": "13.21",
+  "titulo": "Função que verifica se o jogador ganhou o jogo",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "ganhou"
+  ],
+  "fonte": "function ganhou (var jogo: tipo_jogo): boolean;\nbegin\n       ganhou:= jogo.estado_jogo =GANHOU;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 13.2, p. 333, figura 13.21. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=344\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_13_21;\n{$mode objfpc}{$R+}\nconst MAX=2; { No livro: 30. Reduzido para a amostra. }\nESTADO_GANHOU=1; NAO_ACABOU=2; PERDEU=3;\ntype tipo_jogo = record\n  matriz: array[0..MAX+1,0..MAX+1] of Integer;\n  tam,num_jogadas,max_jogadas,num_cores,estado_jogo: Integer;\nend;\nvar jogo: tipo_jogo;\nfunction ganhou (var jogo: tipo_jogo): boolean;\nbegin\n       ganhou:= jogo.estado_jogo =ESTADO_GANHOU;\nend;\n\nbegin\n  jogo.tam:=2; jogo.num_cores:=3; jogo.max_jogadas:=5; jogo.estado_jogo:=NAO_ACABOU;\n  jogo.matriz[1,1]:=1; jogo.matriz[1,2]:=1; jogo.matriz[2,1]:=2; jogo.matriz[2,2]:=3;\n  jogo.estado_jogo:=ESTADO_GANHOU; writeln(ganhou(jogo))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A demonstração usa a declaração com borda mostrada no refinamento da página 335.",
+    "A constante GANHOU recebeu outro nome na demonstração para evitar conflito com a função ganhou."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "TRUE\n"
+}

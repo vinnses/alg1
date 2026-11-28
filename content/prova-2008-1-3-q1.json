@@ -1,0 +1,14 @@
+{
+  "id": "prova-2008-1-3-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2008.1 · Prova 3 · Questão 1",
+  "enunciado": "Simule o deslocamento das gotas pela janela até todas saírem. O programa lê as dimensões da janela, seguidas dos pares linha e coluna. O par (0, 0) encerra a entrada.",
+  "referencia": "Prova 2008.1.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2008.1.3.pdf",
+  "caso": {
+    "entrada": "4 3\n1 2\n2 2\n8 7\n0 0\n",
+    "saida": "Tempo 0\n.G.\n.G.\n...\n...\nTempo 1\n...\n.G.\n.G.\n...\nTempo 2\n...\n...\n.G.\n.G.\nTempo 3\n...\n...\n...\n.G.\nTempo 4\n...\n...\n...\n...\n"
+  },
+  "solucao": "solucoes/livro-10-6-5-4.pas"
+}

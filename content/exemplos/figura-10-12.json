@@ -1,0 +1,27 @@
+{
+  "id": "figura-10-12",
+  "capitulo": 10,
+  "secao": "10.2.4",
+  "pagina": 239,
+  "paginaPdf": 250,
+  "figura": "10.12",
+  "titulo": "Multiplicação de duas matrizes",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "multiplicar_matrizes"
+  ],
+  "fonte": "procedure multiplicar_matrizes (var A: matriz; lin_A, col_A: integer;\n                                                     var B: matriz; lin_B, col_B: integer;\n                                                     var AB: matriz; var lin_AB, col_AB: integer);\n(* supoe que colunas de A eh igual a linhas de B *)\nvar i , j , k: integer;\nbegin\n       lin_AB:= lin_A; col_AB:= col_B;\n       for i:= 1 to lin_A do\n              for j:= 1 to col_B do\n             begin\n                    AB[ i , j]:= 0;\n                    for k:= 1 to lin_B do (* ou vai ate col_B *)\n                          AB[ i , j]:= AB[ i , j ] + A[ i ,k] * B[k, j ];\n             end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.2.4, p. 239, figura 10.12. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=250\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_10_12;\n{$mode objfpc}{$R+}\ntype matriz = array[0..3, 0..3] { No livro: 0..8, 0..8. Reduzido para a amostra. } of Integer;\ntype vetor_i = array[0..10] of Integer;\nvar a,b,r: matriz; v: vetor_i; n,m: Integer;\nprocedure multiplicar_matrizes (var A: matriz; lin_A, col_A: integer;\n                                                     var B: matriz; lin_B, col_B: integer;\n                                                     var AB: matriz; var lin_AB, col_AB: integer);\n(* supoe que colunas de A eh igual a linhas de B *)\nvar i , j , k: integer;\nbegin\n       lin_AB:= lin_A; col_AB:= col_B;\n       for i:= 1 to lin_A do\n              for j:= 1 to col_B do\n             begin\n                    AB[ i , j]:= 0;\n                    for k:= 1 to lin_B do (* ou vai ate col_B *)\n                          AB[ i , j]:= AB[ i , j ] + A[ i ,k] * B[k, j ];\n             end;\nend;\n\nbegin\n  a[1,1] := 1; a[1,2] := 4; a[1,3] := 2;\n  a[2,1] := 6; a[2,2] := 3; a[2,3] := 8;\n  b[1,1]:=1; b[2,1]:=2; b[3,1]:=3; multiplicar_matrizes(a,2,3,b,3,1,r,n,m); writeln(r[1,1])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "A declaração da matriz foi dimensionada para a demonstração.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "15\n"
+}

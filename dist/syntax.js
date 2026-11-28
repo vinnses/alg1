@@ -5,14 +5,11 @@ function createAlgSyntax() {
     return Object.assign(new Error(message), {category, at});
   }
 
-  const cFeatures = new Set(["char", "short", "long", "unsigned", "signed", "float", "double", "struct", "union", "enum", "typedef", "static", "extern", "switch", "goto", "sizeof", "do"]);
-  const pasFeatures = new Set(["uses", "real", "string", "char", "record", "set", "file", "case", "with", "goto", "packed", "forward", "external"]);
-  const cReserved = new Set(["int", "void", "const", "return", "if", "else", "while", "for", "break", "continue", ...cFeatures]);
-  const pasReserved = new Set(["program", "const", "type", "var", "function", "procedure", "begin", "end", "integer", "longint", "boolean", "true", "false", "array", "of", "if", "then", "else", "while", "do", "for", "to", "downto", "repeat", "until", "and", "or", "not", "div", "mod", ...pasFeatures]);
+  const pasFeatures = new Set(["set", "file", "goto", "packed", "forward", "external"]);
+  const pasReserved = new Set(["program", "const", "type", "var", "function", "procedure", "begin", "end", "integer", "longint", "int64", "qword", "real", "record", "boolean", "string", "char", "true", "false", "array", "of", "if", "then", "else", "while", "do", "for", "to", "downto", "repeat", "until", "and", "or", "not", "div", "mod", "uses", "case", "with", ...pasFeatures]);
 
-  function tokenize(source, pascal) {
+  function tokenize(source) {
     const tokens = [];
-    const defines = [];
     let line = 1;
     let col = 1;
     let pos = 0;
@@ -40,14 +37,12 @@ function createAlgSyntax() {
         continue;
       }
 
-      const closing = pascal
-        ? rest.startsWith("{") ? "}" : rest.startsWith("(*") ? "*)" : ""
-        : rest.startsWith("/*") ? "*/" : "";
+      const closing = rest.startsWith("{") ? "}" : rest.startsWith("(*") ? "*)" : "";
       if (closing) {
         const openingLength = closing === "}" ? 1 : 2;
         const end = rest.indexOf(closing, openingLength);
         if (end < 0) throw problem("syntax", at, "Comentário sem fechamento.");
-        if (pascal && rest[openingLength] === "$") {
+        if (rest[openingLength] === "$") {
           const directive = rest.slice(openingLength + 1, end).trim().toLowerCase();
           if (!/^(mode\s+objfpc|r\+|q\+|b-)$/.test(directive)) {
             throw problem("unsupported", at, "Diretiva de Pascal fora do perfil de simulação: " + directive + ".");
@@ -57,50 +52,31 @@ function createAlgSyntax() {
         continue;
       }
 
-      if (!pascal && rest[0] === "#") {
-        const directive = /^[^\n]*/.exec(rest)[0];
-        const define = /^#\s*define\s+([A-Za-z_]\w*)\s+(-?(?:0|[1-9][0-9]*))\s*(?:\/\/.*)?$/.exec(directive);
-        if (define) {
-          defines.push({name: define[1], label: define[1], value: {kind: "literal", value: Number(define[2]), at}, at});
-        } else if (!/^#\s*include\s*<stdio\.h>\s*(?:\/\/.*)?$/.test(directive)) {
-          throw problem("unsupported", at, "O simulador aceita #include <stdio.h> e macros #define com um inteiro decimal.");
-        }
-        take(directive.length);
-        continue;
-      }
-
       const word = /^[A-Za-z_]\w*/.exec(rest);
       if (word) {
         const raw = take(word[0].length);
-        tokens.push({kind: "word", value: pascal ? raw.toLowerCase() : raw, raw, at: {...at, endCol: col}});
+        tokens.push({kind: "word", value: raw.toLowerCase(), raw, at: {...at, endCol: col}});
         continue;
       }
-      const number = /^\d+/.exec(rest);
+      const number = /^\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?/.exec(rest);
       if (number) {
         const raw = take(number[0].length);
-        if (source[pos] === "." && source[pos + 1] !== ".") throw problem("unsupported", at, "Esta versão aceita números inteiros.");
-        if (!pascal && raw.length > 1 && raw[0] === "0") throw problem("unsupported", at, "Use inteiros decimais em C.");
-        tokens.push({kind: "number", value: Number(raw), at: {...at, endCol: col}});
+        tokens.push({kind: "number", value: Number(raw), raw, real: /[.Ee]/.test(raw), at: {...at, endCol: col}});
         continue;
       }
 
-      if (rest[0] === (pascal ? "'" : '"')) {
+      if (rest[0] === "'") {
         const quote = take(1);
         let value = "";
         let closed = false;
         while (pos < source.length && source[pos] !== "\n") {
           const char = take(1);
           if (char === quote) {
-            if (pascal && source[pos] === quote) value += take(1);
+            if (source[pos] === quote) value += take(1);
             else {
               closed = true;
               break;
             }
-          } else if (!pascal && char === "\\") {
-            const escape = take(1);
-            const escapes = {n: "\n", t: "\t", r: "\r", '"': '"', "\\": "\\"};
-            if (!Object.hasOwn(escapes, escape)) throw problem("unsupported", at, "Sequência de escape fora do recorte.");
-            value += escapes[escape];
           } else value += char;
         }
         if (!closed) throw problem("syntax", at, "Texto sem aspas de fechamento.");
@@ -108,29 +84,23 @@ function createAlgSyntax() {
         continue;
       }
 
-      const symbols = pascal ? [":=", "<>", "<=", ">=", ".."] : ["++", "--", "+=", "-=", "*=", "/=", "%=", "==", "!=", "<=", ">=", "&&", "||"];
+      const symbols = [":=", "<>", "<=", ">=", ".."];
       const symbol = symbols.find(item => rest.startsWith(item)) ?? rest[0];
-      if (!"+-*/%<>=!&|^~.,;:()[]{}".includes(symbol[0])) {
-        if (symbol === "'" && !pascal) throw problem("unsupported", at, "Literais de caractere em C estão fora do recorte.");
+      if (!"+-*/<>=.,;:()[]".includes(symbol[0])) {
         throw problem("syntax", at, "Caractere inesperado: " + symbol + ".");
       }
       take(symbol.length);
       tokens.push({kind: "symbol", value: symbol, at: {...at, endCol: col}});
     }
     tokens.push({kind: "eof", value: "<fim>", at: {line, col}});
-    return {tokens, defines};
+    return tokens;
   }
 
-  function parse(source, language) {
-    const pascal = language === "pascal";
-    const {tokens, defines} = tokenize(source, pascal);
+  function parse(source) {
+    const tokens = tokenize(source);
     let cursor = 0;
     let depth = 0;
-    const features = pascal ? pasFeatures : cFeatures;
-    const reserved = pascal ? pasReserved : cReserved;
-    const binary = pascal
-      ? {"=": 1, "<>": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, or: 2, "*": 3, div: 3, mod: 3, and: 3}
-      : {"||": 1, "&&": 2, "==": 3, "!=": 3, "<": 4, ">": 4, "<=": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6, "%": 6};
+    const binary = {"=": 1, "<>": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, or: 2, "*": 3, "/": 3, div: 3, mod: 3, and: 3};
 
     const peek = () => tokens[cursor];
     const is = value => peek().kind !== "string" && peek().value === value;
@@ -139,7 +109,7 @@ function createAlgSyntax() {
     const fail = (category, at, message) => { throw problem(category, at, message); };
     function expected(description) {
       const token = peek();
-      if (token.kind === "word" && features.has(token.value)) {
+      if (token.kind === "word" && pasFeatures.has(token.value)) {
         fail("unsupported", token.at, "Recurso fora do recorte: " + token.raw + ".");
       }
       fail("syntax", token.at, "Esperava " + description + " e encontrei " + (token.kind === "eof" ? "o fim do código" : JSON.stringify(token.raw ?? token.value)) + ".");
@@ -149,7 +119,7 @@ function createAlgSyntax() {
     }
     function name() {
       const token = peek();
-      if (token.kind !== "word" || reserved.has(token.value)) expected("um identificador");
+      if (token.kind !== "word" || pasReserved.has(token.value)) expected("um identificador");
       pop();
       return {name: token.value, label: token.raw, at: token.at};
     }
@@ -175,30 +145,48 @@ function createAlgSyntax() {
         need(")");
         return inner;
       }
-      if (token.kind === "number" || token.kind === "string" || (pascal && (is("true") || is("false")))) {
+      if (token.kind === "number" || token.kind === "string" || is("true") || is("false")) {
         pop();
-        const value = pascal && token.kind === "word" ? token.value === "true" : token.value;
-        return {kind: "literal", value, at: token.at};
+        const value = token.kind === "word" ? token.value === "true" : token.value;
+        return {kind: "literal", value, raw: token.raw, real: token.real, at: token.at};
       }
       const item = name();
       if (match("(")) {
-        const args = is(")") ? [] : list(() => expression(), ",");
+        const args = is(")") ? [] : list(() => {
+          const value = expression();
+          if ((item.name === "write" || item.name === "writeln") && match(":")) {
+            const width = expression();
+            const decimals = match(":") ? expression() : null;
+            return {kind: "format", value, width, decimals, at: value.at};
+          }
+          return value;
+        }, ",");
         need(")");
         return {kind: "call", ...item, args};
       }
-      return {kind: "ref", ...item, indices: []};
+      return {kind: "ref", ...item, indices: [], path: []};
     }
 
     function prefix() {
-      const operators = pascal ? ["+", "-", "not"] : ["+", "-", "!", "&"];
+      const operators = ["+", "-", "not"];
       if (operators.some(is)) {
         const op = pop();
         return {kind: "unary", op: op.value, value: nested(prefix), at: op.at};
       }
       const node = primary();
-      while (match("[")) {
+      while (is("[") || (node.kind === "ref" && is(".") && tokens[cursor + 1]?.kind === "word")) {
+        if (match(".")) {
+          const field = name();
+          node.path.push({field, at: field.at});
+          continue;
+        }
+        need("[");
         if (node.kind !== "ref") fail("unsupported", node.at, "Indexe uma variável de vetor ou matriz.");
-        node.indices.push(...(pascal ? list(() => expression(), ",") : [expression()]));
+        const indices = list(() => expression(), ",");
+        node.indices.push(...indices);
+        const previous = node.path.at(-1);
+        if (previous?.indices) previous.indices.push(...indices);
+        else node.path.push({indices: [...indices], at: indices[0].at});
         need("]");
       }
       return node;
@@ -220,6 +208,19 @@ function createAlgSyntax() {
     }
 
     function pasType() {
+      if (match("record")) {
+        const at = tokens[cursor - 1].at;
+        const fields = [];
+        while (!is("end")) {
+          const names = list(name, ",");
+          need(":");
+          const type = nested(pasType);
+          fields.push(...names.map(field => ({...field, type})));
+          if (!match(";") && !is("end")) expected('";" ou "end"');
+        }
+        need("end");
+        return {kind: "record", fields, at};
+      }
       if (match("array")) {
         const at = tokens[cursor - 1].at;
         if (!match("[")) fail("unsupported", at, "Declare os limites do vetor ou da matriz entre colchetes.");
@@ -232,7 +233,12 @@ function createAlgSyntax() {
         need("of");
         return {kind: "array", bounds, item: nested(pasType), at};
       }
-      for (const type of ["integer", "longint", "boolean"]) {
+      if (match("string")) {
+        const capacity = match("[") ? expression() : null;
+        if (capacity) need("]");
+        return {...scalar("string"), capacity};
+      }
+      for (const type of ["integer", "longint", "int64", "qword", "real", "boolean", "char"]) {
         if (match(type)) return scalar(type === "longint" ? "integer" : type);
       }
       return {kind: "named", ...name()};
@@ -257,7 +263,7 @@ function createAlgSyntax() {
               : {kind: "constant", ...item, value: expression()});
           }
           need(";");
-        } while (peek().kind === "word" && !reserved.has(peek().value) && !is("uses"));
+        } while (peek().kind === "word" && !pasReserved.has(peek().value) && !is("uses"));
       }
       return declarations;
     }
@@ -313,6 +319,30 @@ function createAlgSyntax() {
           const yes = pasStatement();
           return {kind: "if", test, yes, no: match("else") ? pasStatement() : null, at};
         }
+        if (match("with")) {
+          const records = list(prefix, ",");
+          need("do");
+          return {kind: "with", records, body: pasStatement(), at};
+        }
+        if (match("case")) {
+          const selector = expression();
+          need("of");
+          const branches = [];
+          while (!is("end") && !is("else") && !is("otherwise")) {
+            const labels = list(() => {
+              const lo = expression();
+              const hi = match("..") ? expression() : null;
+              return {lo, hi};
+            }, ",");
+            need(":");
+            branches.push({labels, body: pasStatement()});
+            if (!is("end") && !is("else") && !is("otherwise")) need(";");
+            else match(";");
+          }
+          const fallback = match("else") || match("otherwise") ? pasSequence("end") : [];
+          need("end");
+          return {kind: "case", selector, branches, fallback, at};
+        }
         if (match("while")) {
           const test = expression();
           need("do");
@@ -348,7 +378,7 @@ function createAlgSyntax() {
           return {kind: "assign", target: node, op: "=", value: expression(), at};
         }
         if (node.kind === "call") return {kind: "evaluate", expr: node, at};
-        if (node.kind === "ref" && !node.indices.length) {
+        if (node.kind === "ref" && !node.path?.length && !node.indices.length) {
           return {kind: "evaluate", expr: {...node, kind: "call", args: []}, at};
         }
         fail("syntax", at, "Esperava uma atribuição ou chamada de rotina.");
@@ -360,169 +390,18 @@ function createAlgSyntax() {
         name();
         need(";");
       }
+      const units = match("uses") ? list(name, ",") : [];
+      if (units.length) need(";");
       const declarations = pasDeclarations();
       const routines = [];
       while (is("function") || is("procedure")) routines.push(pasRoutine());
       if (!is("begin")) expected('"begin"');
       const body = pasStatement();
       need(".");
-      return {declarations, routines, body};
+      return {declarations, routines, body, units};
     }
 
-    function cVariable(item, base, parameter, readonly = false) {
-      if (is("*")) fail("unsupported", peek().at, "Ponteiros estão fora do recorte.");
-      const bounds = [];
-      while (match("[")) {
-        const size = parameter && bounds.length === 0 && is("]") ? null : expression();
-        bounds.push({size});
-        need("]");
-      }
-      const type = bounds.length ? {kind: "array", bounds, item: base, at: item.at} : base;
-      const init = !parameter && match("=") ? cInitializer() : null;
-      return {kind: "declare", ...item, type, init, readonly, reference: parameter && bounds.length > 0};
-    }
-
-    function cInitializer() {
-      if (!match("{")) return expression();
-      const at = tokens[cursor - 1].at;
-      return nested(() => {
-        const items = [];
-        while (!is("}")) {
-          items.push(cInitializer());
-          if (!match(",")) break;
-        }
-        need("}");
-        return {kind: "initializers", items, at};
-      });
-    }
-
-    function cBase(allowVoid = false) {
-      if (match("int")) return scalar("integer");
-      if (allowVoid && match("void")) return scalar("void");
-      return expected('"int"');
-    }
-
-    function cName() {
-      if (is("*")) fail("unsupported", peek().at, "Ponteiros estão fora do recorte.");
-      return name();
-    }
-
-    function cVariables(first, base, readonly) {
-      const declarations = [cVariable(first, base, false, readonly)];
-      while (match(",")) declarations.push(cVariable(cName(), base, false, readonly));
-      return declarations;
-    }
-
-    function cDeclStatement() {
-      const at = peek().at;
-      const readonly = Boolean(match("const"));
-      const base = cBase();
-      return {kind: "declarations", entries: cVariables(cName(), base, readonly), at};
-    }
-
-    function cEffect() {
-      const before = match("++") ?? match("--");
-      const target = expression();
-      const at = before?.at ?? target.at;
-      const after = match("++") ?? match("--");
-      const increment = before ?? after;
-      if (increment) {
-        if (target.kind !== "ref" || (before && after)) fail("syntax", at, "O incremento precisa de uma variável ou elemento.");
-        return {kind: "assign", target, op: increment.value === "++" ? "+=" : "-=", value: {kind: "literal", value: 1, at}, at};
-      }
-      const assignment = ["=", "+=", "-=", "*=", "/=", "%="].find(is);
-      if (assignment) {
-        pop();
-        if (target.kind !== "ref") fail("syntax", at, "O lado esquerdo da atribuição precisa ser uma variável ou elemento.");
-        return {kind: "assign", target, op: assignment, value: expression(), at};
-      }
-      return {kind: "evaluate", expr: target, at};
-    }
-
-    function cStatement() {
-      return nested(() => {
-        const at = peek().at;
-        if (match("{")) {
-          const body = [];
-          while (!is("}")) body.push(cStatement());
-          need("}");
-          return {kind: "block", body, at};
-        }
-        if (match(";")) return {kind: "block", body: [], at};
-        if (match("if") || match("while")) {
-          const kind = tokens[cursor - 1].value;
-          need("(");
-          const test = expression();
-          need(")");
-          const body = cStatement();
-          return kind === "if"
-            ? {kind, test, yes: body, no: match("else") ? cStatement() : null, at}
-            : {kind, test, body, at};
-        }
-        if (match("for")) {
-          need("(");
-          const init = is(";") ? null : is("int") || is("const") ? cDeclStatement() : cEffect();
-          need(";");
-          const test = is(";") ? null : expression();
-          need(";");
-          const step = is(")") ? null : cEffect();
-          need(")");
-          return {kind: "cFor", init, test, step, body: cStatement(), at};
-        }
-        if (match("return")) {
-          const value = is(";") ? null : expression();
-          need(";");
-          return {kind: "return", value, at};
-        }
-        if (match("break") || match("continue")) {
-          const kind = tokens[cursor - 1].value;
-          need(";");
-          return {kind, at};
-        }
-        const result = is("int") || is("const") ? cDeclStatement() : cEffect();
-        need(";");
-        return result;
-      });
-    }
-
-    function cProgram() {
-      const declarations = defines.map(item => ({kind: "constant", ...item}));
-      const routines = [];
-      while (peek().kind !== "eof") {
-        const readonly = Boolean(match("const"));
-        const base = cBase(true);
-        const item = cName();
-        if (!match("(")) {
-          if (base.name === "void") fail("syntax", item.at, "Variável de tipo void.");
-          declarations.push(...cVariables(item, base, readonly));
-          need(";");
-          continue;
-        }
-        if (readonly) fail("unsupported", item.at, "Qualificadores em retornos de funções estão fora do recorte.");
-        let params = [];
-        if (!is(")") && !match("void")) {
-          params = list(() => {
-            const qualified = Boolean(match("const"));
-            return cVariable(cNameAfterType(), scalar("integer"), true, qualified);
-          }, ",");
-        }
-        need(")");
-        if (is(";")) fail("unsupported", item.at, "Cole a definição completa da função, com seu corpo.");
-        if (!is("{")) expected('"{"');
-        routines.push({...item, params, returns: base, declarations: [], body: cStatement()});
-      }
-      const main = routines.find(item => item.name === "main");
-      if (!main) fail("syntax", peek().at, "Inclua uma função int main(void) ou int main().");
-      if (main.params.length || main.returns.name !== "integer") fail("unsupported", main.at, "Use int main(void) ou int main(), com os dados no campo de entrada.");
-      return {declarations, routines, main};
-    }
-
-    function cNameAfterType() {
-      cBase();
-      return cName();
-    }
-
-    const program = pascal ? pasProgram() : cProgram();
+    const program = pasProgram();
     if (peek().kind !== "eof") expected("o fim do código");
     return program;
   }

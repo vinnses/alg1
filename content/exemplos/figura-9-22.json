@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-22",
+  "capitulo": 9,
+  "secao": "9.6",
+  "pagina": 190,
+  "paginaPdf": 201,
+  "figura": "9.22",
+  "titulo": "Removendo de um vetor ordenado",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "remove_vetor_ordenado"
+  ],
+  "fonte": "procedure remove_vetor_ordenado (pos: integer; var v: vetor_r; var n: integer);\nvar i : integer;\nbegin\n       for i:= pos to n-1 do\n             v[ i]:= v[ i+1];\n       n:= n - 1;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.6, p. 190, figura 9.22. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=201\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_22;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..4] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nprocedure remove_vetor_ordenado (pos: integer; var v: vetor_r; var n: integer);\nvar i : integer;\nbegin\n       for i:= pos to n-1 do\n             v[ i]:= v[ i+1];\n       n:= n - 1;\nend;\n\nbegin\n  v[1] := 2; v[2] := 4.25; v[3] := 7.5; v[4] := 9;\n  n:=4; remove_vetor_ordenado(2,v,n);\n  for i:=1 to n do writeln(v[i]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2.00\n7.50\n9.00\n"
+}

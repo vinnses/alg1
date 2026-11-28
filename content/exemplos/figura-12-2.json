@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-2",
+  "capitulo": 12,
+  "secao": "12.1.1",
+  "pagina": 289,
+  "paginaPdf": 300,
+  "figura": "12.2",
+  "titulo": "Lendo os números apostados ou sorteados",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "ler"
+  ],
+  "fonte": "procedure ler (var c: conjunto; tam_aposta: longint);\nvar i , num: longint;\nbegin\n       inicializar_conjunto (c);\n       for i:= 1 to tam_aposta do\n       begin\n             read (num);\n              inserir_no_conjunto (num,c);\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.1, p. 289, figura 12.2. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=300\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_2;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..3] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nprocedure inicializar_conjunto (var c: conjunto);\n(* Cria um conjunto vazio. Deve ser chamado antes de qualquer operacao no conjunto. *)\n(* Custo: constante. *)\nbegin\n       c.card:= 0;\nend;\n\nfunction busca_binaria (x: longint; c: conjunto): longint;\n(* Retorna o indice do vetor que contem x, senao retorna zero. *)\n(* Custo: logaritmico. *)\nvar ini , fim, meio: longint;\nbegin\n       ini:= 1;\n       fim:= c.card;\n       meio:= (ini + fim) div 2;\n       while (ini <= fim) and (x <> c.v[meio]) do\n       begin\n              if x < c.v[meio] then\n                    fim:= meio - 1\n              else\n                    ini:= meio + 1;\n             meio:= (ini + fim) div 2;\n       end;\n       if fim < ini then\n              busca_binaria:= 0\n       else\n              busca_binaria:= meio;\nend;\n\nfunction pertence (x: longint; c: conjunto): boolean;\n(* Retorna true se x pertence ao conjunto c e false caso contrario. *)\nbegin\n       pertence:= busca_binaria (x,c) <> 0;\nend;\n\nprocedure inserir_no_conjunto (x: longint; var c: conjunto);\n(* Insere o elemento x no conjunto c, mantem os elementos ordenados. *)\n(* Custo: para garantir o conjunto ordenado, linear. *)\nvar i : longint;\nbegin\n       if not pertence (x,c) then\n       begin\n              c.v[0]:= x; (* sentinela *)\n              i:= c.card;\n             while x < c.v[ i ] do (* procura ponto de insercao abrindo espaco *)\n             begin\n                    c.v[ i+1]:= c.v[ i ];\n                     i:= i - 1;\n             end;\n              c.v[ i+1]:= x;\n              c.card:= c.card + 1;\n       end;\nend;\nprocedure ler (var c: conjunto; tam_aposta: longint);\nvar i , num: longint;\nbegin\n       inicializar_conjunto (c);\n       for i:= 1 to tam_aposta do\n       begin\n             read (num);\n              inserir_no_conjunto (num,c);\n       end;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  ler(a,3); writeln(a.card)\nend.\n",
+  "integral": false,
+  "entrada": "7 4 2\n",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "3\n"
+}

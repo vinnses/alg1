@@ -1,0 +1,14 @@
+{
+  "id": "prova-2004-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2004.1 · Prova 2 · Questão 1",
+  "enunciado": "Leia o número de coeficientes e os coeficientes em ordem crescente de expoente. Escreva o polinômio derivado.",
+  "referencia": "Prova 2004.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2004.1.2.pdf",
+  "caso": {
+    "entrada": "4\n4 2 1 6\n",
+    "saida": "2 + 2x + 18x^2\n"
+  },
+  "solucao": "solucoes/prova-2004-1-2-q1.pas"
+}

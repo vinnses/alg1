@@ -1,0 +1,27 @@
+{
+  "id": "figura-11-4",
+  "capitulo": 11,
+  "secao": "11.3",
+  "pagina": 275,
+  "paginaPdf": 286,
+  "figura": "11.4",
+  "titulo": "Imprime o telefone do cliente que tem um certo CPF",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "busca_telefone"
+  ],
+  "fonte": "procedure busca_telefone (var v: bd; tam_v: integer; cpf_procurado: qword);\nvar i : integer;\nbegin\n       i:= 1;\n       while (i <= tam_v) and (v[ i ]. cpf <> cpf_procurado) do\n              i:= i + 1;\n       if i <= tam_v then\n              writeln ('O telefone do cliente com CPF ',v[ i ]. cpf ,' eh: ',v[ i ]. fone)\n       else\n              writeln ('Cliente nao localizado na base.');\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 11.3, p. 275, figura 11.4. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=286\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_11_4;\n{$mode objfpc}{$R+}\ntype cliente = record\n  nome: string[50]; fone: LongInt; endereco: string;\n  idade: Integer; rg: LongInt; cpf: QWord;\nend;\nbd = array[1..2] { No livro: 1..8. Reduzido para a amostra. } of cliente;\nvar banco: bd; n: Integer;\nprocedure busca_telefone (var v: bd; tam_v: integer; cpf_procurado: qword);\nvar i : integer;\nbegin\n       i:= 1;\n       while (i <= tam_v) and (v[ i ]. cpf <> cpf_procurado) do\n              i:= i + 1;\n       if i <= tam_v then\n              writeln ('O telefone do cliente com CPF ',v[ i ]. cpf ,' eh: ',v[ i ]. fone)\n       else\n              writeln ('Cliente nao localizado na base.');\nend;\n\nbegin\n  banco[1].nome:='Ana'; banco[1].fone:=2021; banco[1].cpf:=40;\n  banco[2].nome:='Luiz'; banco[2].fone:=2078; banco[2].cpf:=20;\n  busca_telefone(banco,2,20)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "O banco da demonstração comporta oito clientes em vez de 10.000.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "O telefone do cliente com CPF 20 eh: 2078\n"
+}

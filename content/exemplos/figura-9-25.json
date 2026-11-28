@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-25",
+  "capitulo": 9,
+  "secao": "9.8.1",
+  "pagina": 196,
+  "paginaPdf": 207,
+  "figura": "9.25",
+  "titulo": "Método de ordenação por seleção",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "selecao"
+  ],
+  "fonte": "procedure selecao (var v: vetor_r; n: integer);\nvar i , j , pos_menor: integer; aux: real;\nbegin\n       for i:= 1 to n-1 do\n       begin\n              (* acha a posicao menor a partir de i *)\n             pos_menor:= i ;\n              for j:= i+1 to n do (* inicia a partir de i+1 *)\n                     if v[ j ] < v[pos_menor] then\n                           pos_menor:= j ;\n             aux:= v[pos_menor]; (* troca os elementos *)\n             v[pos_menor]:= v[ i ];\n             v[ i]:= aux;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.8.1, p. 196, figura 9.25. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=207\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_25;\n{$mode objfpc}{$R+}\ntype vetor_r = array[0..4] { No livro: 0..50. Reduzido para a amostra. } of Real;\nvar v,w,r: vetor_r; n,i: Integer;\nprocedure selecao (var v: vetor_r; n: integer);\nvar i , j , pos_menor: integer; aux: real;\nbegin\n       for i:= 1 to n-1 do\n       begin\n              (* acha a posicao menor a partir de i *)\n             pos_menor:= i ;\n              for j:= i+1 to n do (* inicia a partir de i+1 *)\n                     if v[ j ] < v[pos_menor] then\n                           pos_menor:= j ;\n             aux:= v[pos_menor]; (* troca os elementos *)\n             v[pos_menor]:= v[ i ];\n             v[ i]:= aux;\n       end;\nend;\n\nbegin\n  v[1] := 7.5; v[2] := 2; v[3] := 9; v[4] := 4.25;\n  selecao(v,4); for i:=1 to 4 do writeln(v[i]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2.00\n4.25\n7.50\n9.00\n"
+}

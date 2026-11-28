@@ -1,0 +1,14 @@
+{
+  "id": "livro-11-4-5-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 11.4.5 · exercício 1",
+  "enunciado": "1. Uma matriz é dita esparsa quando a maioria dos seus elementos possui valor 0.0\n     (zero). Neste caso, a representação da matriz sob a forma tradicional (um array\n     bidimensional) implica em uma utilização ineficiente da memória. Por isso,\n     matrizes esparsas são frequentemente representadas como vetores de elementos\n     não nulos, sendo que cada elemento contém suas coordenadas e seu valor.\n\n    Exemplo:\n                    \n           0 0 0 1.2           \u0014                                                     \u0015\n         7.3 0 99 0            1 4                        2 1    2 3   3 2   4 2\n    M=              ⇐⇒ Me =\n           0 2 0 0               1.2                        7.3    99    2     17\n           0 17 0 0\n\n    Para representar estas matrizes em Pascal podemos definir as seguintes estru-\n    turas de dados:\n    Const MAX = 1000; MAX_ESP = MAX∗MAX/10;\n    Type t_matriz = record\n            lin , col : integer ;\n            dados : array [ 1 . .MAX, 1 . .MAX] of real ;\n         end;\n         elemento = record\n            l , c : integer ;\n            val : real ;\n         end;\n         t_matrizesp = record\n            tam : integer ;\n            dados : array [ 1 . .MAX_ESP] of elemento ;\n         end;\n\n    Utilizando as estruturas de dados definidas acima, faça em Pascal :\n\n     (a) uma função que transforme uma matriz do tipo t_matriz em uma matriz\n         do tipo t_matrizesp.\n     (b) uma função que transforme uma matriz do tipo t_matrizesp em uma\n         matriz do tipo t_matriz.\n     (c) uma função que receba duas matrizes do tipo t_matrizesp e imprima o\n         resultado da soma destas matrizes. O resultado deve ser impresso na forma\n         bidimensional, com os valores de cada linha separados por espaços.\n284   CAPÍTULO 11. REGISTROS",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 11.4.5, p. 282. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=293",
+  "caso": {
+    "entrada": "4 4\n0 0 0 1.2\n7.3 0 99 0\n0 2 0 0\n0 17 0 0\n4 4\n0 0 2 0\n0 0 -99 0\n0 0 0 0\n0 0 0 0\n",
+    "saida": "0.00 0.00 2.00 1.20\n7.30 0.00 0.00 0.00\n0.00 2.00 0.00 0.00\n0.00 17.00 0.00 0.00\n"
+  },
+  "solucao": "solucoes/livro-11-4-5-1.pas"
+}

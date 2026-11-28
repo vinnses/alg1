@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-25",
+  "capitulo": 12,
+  "secao": "12.1.2",
+  "pagina": 302,
+  "paginaPdf": 313,
+  "figura": "12.25",
+  "titulo": "Verifica se um conjunto está contido em outro com vetores não ordenados",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "contido"
+  ],
+  "fonte": "function contido (c1, c2: conjunto): boolean;\n(* Retorna true se o conjunto c1 esta contido no conjunto c2 e false caso contrario. *)\n(* Custo: quadratico, por causa do teste da pertinencia. *)\nvar i : longint;\n       ok: boolean;\nbegin\n       if c1.card > c2.card then\n              contido:= false\n       else\n       begin\n              i:= 1;\n              ok:= true;\n             while ok and (i <= c1.card) do\n             begin\n                     if not pertence (c1.v[ i ] ,c2) then\n                           ok:= false;\n                     i:= i + 1;\n             end;\n              contido:= ok;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.2, p. 302, figura 12.25. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=313\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_25;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..3] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nfunction pertence (x: longint; c: conjunto): boolean;\n(* Retorna true se x pertence ao conjunto c e false caso contrario. *)\n(* Custo: linear. *)\nvar i : longint;\nbegin\n       pertence:= true;\n       c.v[c.card+1]:= x;\n       i:= 1;\n       while c.v[ i ] <> x do\n              i:= i + 1;\n       if i > c.card then\n              pertence:= false;\nend;\nfunction contido (c1, c2: conjunto): boolean;\n(* Retorna true se o conjunto c1 esta contido no conjunto c2 e false caso contrario. *)\n(* Custo: quadratico, por causa do teste da pertinencia. *)\nvar i : longint;\n       ok: boolean;\nbegin\n       if c1.card > c2.card then\n              contido:= false\n       else\n       begin\n              i:= 1;\n              ok:= true;\n             while ok and (i <= c1.card) do\n             begin\n                     if not pertence (c1.v[ i ] ,c2) then\n                           ok:= false;\n                     i:= i + 1;\n             end;\n              contido:= ok;\n       end;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  writeln(contido(a,b))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "FALSE\n"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-2013-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2013.1 · Prova 2 · Questão 1",
+  "enunciado": "Leia temperaturas em Fahrenheit até zero, converta para Celsius e calcule a média e o desvio padrão populacional.",
+  "referencia": "Prova 2013.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2013.1.2.pdf",
+  "caso": {
+    "entrada": "87.27 34.12 42.55 27.87 53.68 12.83 0\n",
+    "saida": "A media eh 6.141 e o desvio eh 13.013\n"
+  },
+  "solucao": "solucoes/prova-2013-1-2-q1.pas"
+}

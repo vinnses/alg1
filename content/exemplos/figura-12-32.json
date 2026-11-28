@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-32",
+  "capitulo": 12,
+  "secao": "12.2.2",
+  "pagina": 309,
+  "paginaPdf": 320,
+  "figura": "12.32",
+  "titulo": "Testa se uma pilha é vazia",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "pilha_vazia"
+  ],
+  "fonte": "function pilha_vazia (p: pilha): boolean;\n(* Retorna true se a pilha esta vazia e false caso contrario. *)\n(* Custo: constante. *)\nbegin\n       pilha_vazia:= p. ini = 0;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.2.2, p. 309, figura 12.32. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=320\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_32;\n{$mode objfpc}{$R+}\ntype pilha = record ini: LongInt; v: array[1..2] { No livro: 1..101. Reduzido para a amostra. } of LongInt end;\nmatriz = array[0..1, 0..2] { No livro: 0..8,0..8. Reduzido para a amostra. } of Integer;\nvar p: pilha; m: matriz;\nfunction pilha_vazia (p: pilha): boolean;\n(* Retorna true se a pilha esta vazia e false caso contrario. *)\n(* Custo: constante. *)\nbegin\n       pilha_vazia:= p. ini = 0;\nend;\n\nbegin\n  p.ini:=2; p.v[1]:=1; p.v[2]:=2; m[1,2]:=1;\n  writeln(pilha_vazia(p))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "FALSE\n"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-1-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.1 · exercício 1",
+  "enunciado": "1. Dada uma matriz A, define-se como a matriz transposta de A, denotada AT ,\n     como aquela que é o resultado da troca de linhas por colunas em A. Faça um\n     programa em Pascal que leia dois números inteiros n e m representando as\n     dimensões da matriz A, sendo n o número de linhas e m o número de colunas, e\n     leia também os elementos inteiros de uma matriz A, linha por linha, da esquerda\n     para a direita, e da mesma forma leia as dimensões e os elementos inteiros de\n     uma matriz B. Seu programa deve imprimir sim se B = AT e nao caso contrário.\n     Use um procedimento para a leitura dos dados e uma função para decidir sobre\n     ser ou não transposta.\n\n                          Exemplo de entrada    Saída esperada\n                          23\n                          12\n                          34\n                          56\n                          32\n                          135\n                          246                   sim",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.1, p. 252. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=263",
+  "caso": {
+    "entrada": "2 3\n1 2 3\n4 5 6\n3 2\n1 4\n2 5\n3 6\n",
+    "saida": "sim\n"
+  },
+  "solucao": "solucoes/livro-10-6-1-1.pas"
+}

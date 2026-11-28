@@ -1,0 +1,27 @@
+{
+  "id": "figura-9-32",
+  "capitulo": 9,
+  "secao": "9.9.1",
+  "pagina": 206,
+  "paginaPdf": 217,
+  "figura": "9.32",
+  "titulo": "Gerando uma permutação, versão 4",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "gerar_permutacao_v4"
+  ],
+  "fonte": "procedure gerar_permutacao_v4 (var v: vetor_i; n: longint);\nvar i , j , tam: longint;\n       aux: vetor_i;\nbegin\n       for i := 1 to n do\n             aux[ i ] := i ;\n       randomize;\n       tam:= n;\n       for i := 1 to n do\n       begin\n              j := random(tam) + 1;\n             v[ i ] := aux[ j ];\n             aux[ j ] := aux[tam];\n             tam := tam - 1;\n       end;\nend; (* gera_permutacao_v4 *)\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.1, p. 206, figura 9.32. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=217\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_32;\n{$mode objfpc}{$R+}\ntype vetor_i = array[0..4] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar v: vetor_i; i: Integer;\nprocedure gerar_permutacao_v4 (var v: vetor_i; n: longint);\nvar i , j , tam: longint;\n       aux: vetor_i;\nbegin\n       for i := 1 to n do\n             aux[ i ] := i ;\n       randomize;\n       tam:= n;\n       for i := 1 to n do\n       begin\n              j := random(tam) + 1;\n             v[ i ] := aux[ j ];\n             aux[ j ] := aux[tam];\n             tam := tam - 1;\n       end;\nend; (* gera_permutacao_v4 *)\n\nbegin\n  gerar_permutacao_v4(v,4); for i:=1 to 4 do writeln(v[i])\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": null,
+  "criterio": "A execução imprime uma permutação de 1 a 4. A ordem varia."
+}

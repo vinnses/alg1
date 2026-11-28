@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-4-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.4 · exercício 3",
+  "enunciado": "3. Modifique o programa anterior de forma que, ao invés de imprimir as coorde-\n     nadas, seja impressa uma nova imagem, que consiste de uma cópia da imagem\n     original imgO na qual as ocorrências da imagem imgP estejam circunscritas\n     por uma borda de um ponto de largura, com o valor máximo da imagem imgO\n     (3ª linha do arquivo PGM). Você não precisa se preocupar com possíveis sobre-\n     posições das bordas.\n\n                Exemplo de entrada           Saída esperada\n                P2\n                11 10\n                40\n                40 5 5 5 5 5 5 5 5 40 0\n                5 20 20 5 5 5 5 5 5 5 5\n                5 5 20 5 5 5 0 0 0 0 0\n                5 5 20 20 5 5 20 20 0 0 5    P2\n                5 5 5 5 5 5 0 20 0 0 0       11 10\n                5 5 5 5 5 5 0 20 20 0 5      40\n                5 5 5 5 11 11 11 0 0 0 0     40 40 40 40 40 5 5 5 5 40 0\n                5 5 5 5 20 20 11 5 5 5 5     40 20 20 5 40 5 5 5 5 5 5\n                5 5 5 5 11 20 11 5 5 5 0     40 5 20 5 40 40 40 40 40 40 0\n                40 5 5 5 11 20 20 5 5 40 5   40 5 20 20 40 40 20 20 0 40 5\n                P2                           40 40 40 40 40 40 0 20 0 40 0\n                33                           5 5 5 5 5 40 0 20 20 40 5\n                20                           5 5 5 40 40 40 40 40 40 40 0\n                20 20 -1                     5 5 5 40 20 20 11 40 5 5 5\n                -1 20 -1                     5 5 5 40 11 20 11 40 5 5 0\n                -1 20 20                     40 5 5 40 11 20 20 40 5 40 5",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.4, p. 260. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=271",
+  "caso": {
+    "entrada": "P2\n11 10\n40\n40 5 5 5 5 5 5 5 5 40 0\n5 20 20 5 5 5 5 5 5 5 5\n5 5 20 5 5 5 0 0 0 0 0\n5 5 20 20 5 5 20 20 0 0 5\n5 5 5 5 5 5 0 20 0 0 0\n5 5 5 5 5 5 0 20 20 0 5\n5 5 5 5 11 11 11 0 0 0 0\n5 5 5 5 20 20 11 5 5 5 5\n5 5 5 5 11 20 11 5 5 5 0\n40 5 5 5 11 20 20 5 5 40 5\nP2\n3 3\n20\n20 20 -1\n-1 20 -1\n-1 20 20\n",
+    "saida": "P2\n11 10\n40\n40 40 40 40 40 5 5 5 5 40 0\n40 20 20 5 40 5 5 5 5 5 5\n40 5 20 5 40 40 40 40 40 40 0\n40 5 20 20 40 40 20 20 0 40 5\n40 40 40 40 40 40 0 20 0 40 0\n5 5 5 5 5 40 0 20 20 40 5\n5 5 5 40 40 40 40 40 40 40 0\n5 5 5 40 20 20 11 40 5 5 5\n5 5 5 40 11 20 11 40 5 5 0\n40 5 5 40 11 20 20 40 5 40 5\n"
+  },
+  "solucao": "solucoes/livro-10-6-4-3.pas"
+}

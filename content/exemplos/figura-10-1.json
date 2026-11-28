@@ -1,0 +1,23 @@
+{
+  "id": "figura-10-1",
+  "capitulo": 10,
+  "secao": "10.2.1",
+  "pagina": 233,
+  "paginaPdf": 244,
+  "figura": "10.1",
+  "titulo": "Lendo uma matriz",
+  "tipos": [
+    "program"
+  ],
+  "nomes": [
+    "ler_matriz"
+  ],
+  "fonte": "program ler_matriz;\nvar w: array [1..50 ,1..10] of real;\n       i , j : integer;\nbegin\n       for i:= 1 to 50 do\n              for j:= 1 to 10 do\n                    read (w[ i , j ]) ;\nend.\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 10.2.1, p. 233, figura 10.1. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=244\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram ler_matriz;\nvar w: array [1..50 ,1..10] of real;\n       i , j : integer;\nbegin\n       for i:= 1 to 50 do\n              for j:= 1 to 10 do\n                    read (w[ i , j ]) ;\nend.\n",
+  "integral": true,
+  "entrada": "0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21 28 4 11 18 25 1 8 15 22 29 5 12 19 26 2 9 16 23 30 6 13 20 27 3 10 17 24 0 7 14 21\n",
+  "notas": [],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": ""
+}

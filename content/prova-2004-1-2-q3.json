@@ -1,0 +1,14 @@
+{
+  "id": "prova-2004-1-2-q3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2004.1 · Prova 2 · Questão 3",
+  "enunciado": "Use busca binária num vetor ordenado e informe a posição do número, ou zero se estiver ausente.",
+  "referencia": "Prova 2004.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2004.1.2.pdf",
+  "caso": {
+    "entrada": "7\n1 5 5 5 8 10 14\n5\n",
+    "saida": "2\n"
+  },
+  "solucao": "solucoes/prova-2005-1-2-q5.pas"
+}

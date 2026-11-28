@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-4-5",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.4 · exercício 5",
+  "enunciado": "5. Modifique o programa anterior com o objetivo de minimizar o número de cruza-\n     mentos da matriz gerada como solução do problema anterior. Assim, a matriz\n     ideal para ser dada como resposta do último exemplo seria a seguinte:\n\n    4\n    3\n    2 +-------------+\n    1 | +---+ +---+ |\n     1 2 3 4 5 6 7 8 9\n\n    Este problema não tem casos de teste pois existem muitas saídas possíveis que\n    estão corretas. Os exemplos acima devem ser suficientes.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.4, p. 261. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=272",
+  "caso": {
+    "entrada": "3 5\n2 9\n6 8\n0 0\n",
+    "saida": " +------+\n |+-++-+|\n"
+  },
+  "solucao": "solucoes/livro-10-6-4-5.pas"
+}

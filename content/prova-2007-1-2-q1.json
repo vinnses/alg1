@@ -1,0 +1,14 @@
+{
+  "id": "prova-2007-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2007.1 · Prova 2 · Questão 1",
+  "enunciado": "Subtraia dois números binários de n bits representados por sinal e magnitude. Descarte os bits excedentes da magnitude.",
+  "referencia": "Prova 2007.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2007.1.2.pdf",
+  "caso": {
+    "entrada": "5\n1 0 1 0 1\n0 0 0 1 1\n",
+    "saida": "1 1 0 0 0\n"
+  },
+  "solucao": "solucoes/prova-2007-1-2-q1.pas"
+}

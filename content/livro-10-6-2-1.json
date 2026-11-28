@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-2-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.2 · exercício 1",
+  "enunciado": "1. Faça um programa em Pascal que leia dois números inteiros n e m representando\n     respectivamente o número de linhas e o número de colunas de uma matriz An×m\n     e em seguida leia os elementos inteiros da matriz. Seu programa deve imprimir\n     o número de linhas e o número de colunas nulas da matriz. Exemplo: a matriz\n     abaixo tem duas linhas e uma coluna nulas.\n\n                                        0   0   0   0\n                                        1   0   2   2\n                                        4   0   5   6\n                                        0   0   0   0\n\n                          Exemplo de entrada        Saída esperada\n                          4\n                          0000\n                          1022\n                          4056\n                          0000                      21",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.2, p. 253. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=264",
+  "caso": {
+    "entrada": "4 4\n0 0 0 0\n1 0 2 2\n4 0 5 6\n0 0 0 0\n",
+    "saida": "2 1\n"
+  },
+  "solucao": "solucoes/livro-10-6-2-1.pas"
+}

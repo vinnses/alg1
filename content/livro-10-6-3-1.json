@@ -1,0 +1,14 @@
+{
+  "id": "livro-10-6-3-1",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 10.6.3 · exercício 1",
+  "enunciado": "1. Faça um programa em Pascal que leia dois números inteiros n e m representando\n     as dimensões de uma matriz An×m . Em seguida leia os elementos inteiros de\n     A e imprima uma segunda matriz B de mesmas dimensões de A em que cada\n     elemento B[i, j] seja constituído pela soma de todos os 8 elementos vizinhos do\n     elemento A[i, j], excetuando-se o próprio A[i, j]. Observe que alguns elementos\n     não tem os 8 vizinhos, os que ficam nas bordas e nos cantos têm menos.\n\n                         Exemplos de entradas   Saídas esperadas\n                         22\n                         01                     32\n                         20                     13\n                         33120                  345\n                         012                    684\n                         201                    163",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 10.6.3, p. 255. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=266",
+  "caso": {
+    "entrada": "2 2\n0 1\n2 0\n",
+    "saida": "3 2\n1 3\n"
+  },
+  "solucao": "solucoes/livro-10-6-3-1.pas"
+}

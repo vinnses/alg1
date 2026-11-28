@@ -1,0 +1,14 @@
+{
+  "id": "prova-2025-1-2-q1",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2025.1 · Prova 2 · Questão 1",
+  "enunciado": "Leia um vetor de inteiros não negativos terminado por zero e depois um valor alvo. Procure uma subsequência contígua com soma igual ao alvo. Imprima os índices de início e fim, começando em 1. Se houver mais de uma opção, escolha o menor índice inicial. Se não houver nenhuma, imprima NAO. Confira a formulação e os outros exemplos no PDF original.",
+  "referencia": "UFPR · Segunda Prova de Algoritmos e Estruturas de Dados I · 28/05/2025, questão 1.",
+  "fonteUrl": "conteudo/provas/2025.1.2.pdf",
+  "caso": {
+    "entrada": "1 2 3 7 5 0\n12\n",
+    "saida": "2 4\n"
+  },
+  "solucao": "solucoes/prova-2025-1-2-q1.pas"
+}

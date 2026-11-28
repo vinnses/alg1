@@ -1,0 +1,14 @@
+{
+  "id": "prova-2025-1-2-q2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2025.1 · Prova 2 · Questão 2",
+  "enunciado": "Escreva uma função que receba um vetor com n − 1 inteiros distintos, entre 1 e n. O vetor tem valores em ordem arbitrária e falta exatamente um inteiro do intervalo. Devolva esse inteiro. O programa chamador abaixo testa o primeiro exemplo do PDF.",
+  "referencia": "UFPR · Segunda Prova de Algoritmos e Estruturas de Dados I · 28/05/2025, questão 2.",
+  "fonteUrl": "conteudo/provas/2025.1.2.pdf",
+  "caso": {
+    "entrada": "",
+    "saida": "4\n"
+  },
+  "solucao": "solucoes/prova-2025-1-2-q2.pas"
+}

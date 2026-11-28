@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-4-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.4 · exercício 3",
+  "enunciado": "3. Seja um polinômio p(x) = a0 + a1 x + a2 x2 + . . . + an xn de grau n ≥ 2. Uma\n     possível maneira de calcular uma raiz do polinômio é pelo método de Newton.\n     Este método consiste em se fornecer uma aproximação inicial para a raiz, isto\n     é, um valor que não é a raiz exata, mas é um valor próximo. Assim, se x0 é\n     esta aproximação inicial, p(x0 ) não é zero mas espera-se que seja próximo de\n     zero. A obtenção da raiz pelo método de Newton é feita pelo refinamento desta\n\n      solução inicial, isto é, pela tentativa de minimizar o erro cometido. Isto é feito\n      pela expressão seguinte:\n                                                   p(xn )\n                                      xn+1 = xn −          ,\n                                                   p0(xn )\n      n = 0, 1, 2, . . ., e onde p0(x) é a primeira derivada de p(x). Usualmente, repete-\n      se este refinamento até que |xn+1 − xn | < \u000f, \u000f > 0, ou até que m iterações\n      tenham sido executadas. Faça um programa em Pascal que receba como dados\n      de entrada um número inteiro n positivo representando o grau de um polinômio e\n      em seguida leia n números reais a0 , a1 , a2 , . . . , an representando os coeficientes do\n      polinômio p(x) = a0 +a1 x+a2 x2 +. . .+an xn . Leia também um valor real x0 como\n      sendo uma aproximação inicial da raiz de p(x), leia um real \u000f > 0 e finalmente\n      leia o número máximo de iterações, que é um valor inteiro. Seu programa deve\n      calcular uma aproximação da raiz de p(x) pelo método de Newton. Utilize\n      obrigatoriamente um procedimento que receba como parâmetro um polinômio\n      p(x) (incluindo a informação sobre o grau do polinômio) e que calcule e retorne a\n      função derivada p0(x). Utilize também uma função que receba como parâmetros\n      um polinômio p(x) e um valor real x e retorne o valor do polinômio no ponto\n      x, isto é p(x). Use esta função para calcular, a cada iteração do método de\n      Newton, os valores de p(xn ) e de p0(xn ).",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.4, p. 221. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=232",
+  "caso": {
+    "entrada": "2\n-2 0 1\n1 0.000001 12\n",
+    "saida": "1.414214\n"
+  },
+  "solucao": "solucoes/livro-9-10-4-3.pas"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-37",
+  "capitulo": 9,
+  "secao": "9.9.2",
+  "pagina": 210,
+  "paginaPdf": 221,
+  "figura": "9.37",
+  "titulo": "Calcula a soma de P(x) com Q(x)",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "somar"
+  ],
+  "fonte": "procedure somar (var p: polinomio; graup: integer;\n                            var q: polinomio; grauq: integer;\n                            var s: polinomio; var graus: integer);\nvar i , menorgrau: integer;\nbegin\n       (* o grau pol soma eh o maior grau entre p e q *)\n       (* copiar os coeficientes que o maior pol tem a mais *)\n       if graup > grauq then\n       begin\n              graus:= graup;\n             menorgrau:= grauq;\n              for i:= menorgrau+1 to graus do\n                    s[ i]:= p[ i ];\n       end\n       else\n       begin\n              graus:= grauq;\n             menorgrau:= graup;\n              for i:= menorgrau+1 to graus do\n                    s[ i]:= q[ i ];\n       end;\n       for i:= 0 to menorgrau do\n              s[ i]:= p[ i ] + q[ i ];\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.2, p. 210, figura 9.37. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=221\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_37;\n{$mode objfpc}{$R+}\ntype polinomio = array[0..2] { No livro: 0..20. Reduzido para a amostra. } of Real;\nvar p,q,r: polinomio; g: Integer;\nprocedure somar (var p: polinomio; graup: integer;\n                            var q: polinomio; grauq: integer;\n                            var s: polinomio; var graus: integer);\nvar i , menorgrau: integer;\nbegin\n       (* o grau pol soma eh o maior grau entre p e q *)\n       (* copiar os coeficientes que o maior pol tem a mais *)\n       if graup > grauq then\n       begin\n              graus:= graup;\n             menorgrau:= grauq;\n              for i:= menorgrau+1 to graus do\n                    s[ i]:= p[ i ];\n       end\n       else\n       begin\n              graus:= grauq;\n             menorgrau:= graup;\n              for i:= menorgrau+1 to graus do\n                    s[ i]:= q[ i ];\n       end;\n       for i:= 0 to menorgrau do\n              s[ i]:= p[ i ] + q[ i ];\nend;\n\nbegin\n  p[0]:=1; p[1]:=-2; p[2]:=3; q[0]:=2; q[1]:=1;\n  somar(p,2,q,1,r,g); writeln(g); writeln(r[1]:0:2)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "2\n-1.00\n"
+}

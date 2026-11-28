@@ -1,0 +1,14 @@
+{
+  "id": "prova-2021-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2021.1 · Prova 2",
+  "enunciado": "  Segunda Prova de Algoritmos e Estruturas de Dados I\n                                          29/01/2021\n\nO que será avaliado? Especialmente nesta prova, a modularidade: uso de funções e procedi-\nmentos, passagem de parâmetros e uso de variáveis locais. Mas também contam: a clareza, a\nlógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração dos tipos, os\nnomes das variáveis, a identação e o uso equilibrado de comentários no código. Evidentemente\nseu programa deve funcionar também!\nBoa prova!!\n\nQuestão única, valor 100 pontos.\n\n  1. Faça um programa em Pascal que leia um número inteiro n e um vetor V de n elementos\n     inteiros. Seu programa deve imprimir na saı́da o vetor modificado pela eliminação da\n     primeira menor subsequência, compactando-o.\n      Por exemplo:\n      entrada [3 4 8 4 4 3 2] saı́da [3 4 8 3 2]\n      entrada [8 8 2 2 3 4 4 8 8 8 2 2 3 8 8 8 8] saı́da [2 2 3 4 4 8 8 8 2 2 3 8 8 8 8]\n      Definição: uma subsequência é aquela constituı́da pelo conjunto de elementos iniciados e\n      terminados pelo mesmo valor. Por exemplo o vetor [3 4 8 4 4 3 2] contém as subsequências\n      [3 4 8 4 4 3], [4 8 4 4], [4 8 4] e [4 4] contendo respectivamente 6, 4, 3 e 2 elementos. Neste\n      exemplo, a primeira subsequência é a maior subsequência e a última é a menor.",
+  "referencia": "Prova 2021.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2021.1.2.pdf",
+  "caso": {
+    "entrada": "7\n3 4 8 4 4 3 2\n",
+    "saida": "3 4 8 3 2\n"
+  },
+  "solucao": "solucoes/prova-2021-1-2.pas"
+}

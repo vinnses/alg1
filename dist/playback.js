@@ -36,6 +36,7 @@ function buildPlaybackSteps(events) {
   const steps = [];
   let pending = 0;
   let focus = [];
+  const opensOrClosesFrame = event => !event.internal && (event.kind === "call" || event.kind === "return");
   for (let from = 0; from < events.length;) {
     const activity = events[from].activity;
     let to = from + 1;
@@ -45,7 +46,7 @@ function buildPlaybackSteps(events) {
       to = windowEnd + 1;
       while (events[to]?.activity?.id === activity?.id && events[to]?.kind === "branch") to++;
     } else if (activity) {
-      while (events[to]?.activity?.id === activity.id && !events[to].region) to++;
+      while (events[to]?.activity?.id === activity.id && !events[to].region && !opensOrClosesFrame(events[to])) to++;
     } else {
       while (events[to] && !events[to].activity && !events[to].region && !["start", "finish", "diagnostic"].includes(events[to].kind)
         && !["start", "finish", "diagnostic"].includes(events[from].kind)) to++;
@@ -84,6 +85,7 @@ function buildPlaybackSteps(events) {
         message: window ? (events[windowEnd]?.region.status === "valid" ? "A função aceitou a janela." :
           events[windowEnd]?.region.status === "invalid" ? "A função rejeitou a janela." : "Verificação da janela.") :
           boundary ? primary.message : message || primary.message,
+        headline: window ? "Janela " + window.size + " × " + window.size + " em (" + window.row + "," + window.column + ")." : primary.message,
         details
       });
       pending = to;

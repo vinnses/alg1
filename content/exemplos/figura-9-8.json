@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-8",
+  "capitulo": 9,
+  "secao": "9.3.2",
+  "pagina": 176,
+  "paginaPdf": 187,
+  "figura": "9.8",
+  "titulo": "Procedimento que imprime os elementos do vetor ao contrário",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "imprimir_ao_contrario"
+  ],
+  "fonte": "procedure imprimir_ao_contrario (var v: vetor);\nvar i : integer;\nbegin\n       for i:= 10 downto 1 do\n             write (v[ i ]) ;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.3.2, p. 176, figura 9.8. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=187\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_8;\n{$mode objfpc}{$R+}\ntype vetor = array[1..10] { No livro: 1..200. Reduzido para a amostra. } of Real;\nvar v: vetor; i: Integer;\nprocedure imprimir_ao_contrario (var v: vetor);\nvar i : integer;\nbegin\n       for i:= 10 downto 1 do\n             write (v[ i ]) ;\nend;\n\nbegin\n  for i := 1 to 10 do read(v[i]);\n  imprimir_ao_contrario(v); writeln\nend.\n",
+  "integral": false,
+  "entrada": "8.5 2 11 4.25 1 9 3 6 5 7\n",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": " 7.0000000000000000E+000 5.0000000000000000E+000 6.0000000000000000E+000 3.0000000000000000E+000 9.0000000000000000E+000 1.0000000000000000E+000 4.2500000000000000E+000 1.1000000000000000E+001 2.0000000000000000E+000 8.5000000000000000E+000\n"
+}

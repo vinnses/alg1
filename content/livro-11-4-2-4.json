@@ -1,0 +1,14 @@
+{
+  "id": "livro-11-4-2-4",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 11.4.2 · exercício 4",
+  "enunciado": "4. Considerando ainda a mesma estrutura de dados do exercício anterior, faça um\n     programa que leia nome, DDD, telefone e data de nascimento de outra pessoa\n     e insira estes dados no vetor, lembrando que ele já está ordenado por ordem\n     alfabética por nomes. A saída deve ser como no exercício anterior.\n\n                Exemplo de entrada     Saída esperada\n                Fulano\n                41\n                90001823\n                25 10 2001\n                Beltrano\n                16\n                98989876\n                13 8 1994\n                Sicrano\n                21                     Beltrano, 16, 98989876, 13/8/1994\n                96666666               Fulano, 41, 90001823, 25/10/2001\n                12 3 1999              Sicrano, 21, 96666666, 12/3/1999\n                Machin                 Beltrano, 16, 98989876, 13/8/1994\n                14                     Fulano, 41, 90001823, 25/10/2001\n                96969696               Machin, 14, 96969696, 27/4/1957\n                27 4 1957              Sicrano, 21, 96666666, 12/3/1999",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 11.4.2, p. 278. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=289",
+  "caso": {
+    "entrada": "3\nBeltrano\n16\n98989876\n13 8 1994\nFulano\n41\n90001823\n25 10 2001\nSicrano\n21\n96666666\n12 3 1999\nMachin\n14\n96969696\n27 4 1957\n",
+    "saida": "Beltrano, 16, 98989876, 13/8/1994\nFulano, 41, 90001823, 25/10/2001\nMachin, 14, 96969696, 27/4/1957\nSicrano, 21, 96666666, 12/3/1999\n"
+  },
+  "solucao": "solucoes/livro-11-4-2-4.pas"
+}

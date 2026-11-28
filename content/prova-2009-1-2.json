@@ -1,0 +1,17 @@
+{
+  "id": "prova-2009-1-2",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2009.1 · Prova 2",
+  "enunciado": "   Segunda Prova de Algoritmos e Estruturas de Dados I\n                                           22/05/2009\nPerguntas comuns:\n  • P: O que será corrigido?\n    R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração\n    dos tipos, os nomes das variáveis, a indentação, uso equilibrado de comentários no código\n    e, evidentemente, a clareza. A modularidade, correto uso de funções e procedimentos, in-\n    cluindo passagem de parâmetros e bom uso de variáveis locais e globais serão especialmente\n    observados.\nObservação: considere as seguintes definições para as questões 1, 2 e 3:\n       const MAX = 1000;\n       type vetor = array [1..MAX] of real;\nQuestões (Valores entre parênteses. Total 100 pontos):\n  1. (20 pontos) Escreva um procedimento em Pascal que remove um elemento de uma deter-\n     minada posição p de um vetor v de n números reais. Use a seguinte assinatura para o\n     procedimento:\n         procedure remove(var v: vetor; var n: integer; p: integer);\n  2. (20 pontos) Escreva um procedimento em Pascal que insere um elemento x em um vetor v de\n     n números reais, considere que o vetor está ordenado de forma crescente e que a inclusão do\n     novo elemento deve manter o vetor ordenado. Use a seguinte assinatura para o procedimento:\n         procedure insere_ordenado(var v: vetor; var n: integer; x: real);\n  3. (30 pontos) Escreva um procedimento em Pascal que altera um vetor de N números reais da\n     seguinte forma: todos os elementos repetidos do vetor devem ir para o final do vetor, mas de\n     maneira que estes últimos fiquem em ordem crescente. Exemplos:\n         ENTRADA: 5 3 8 2 3 9 8 9 7 5 3                            ENTRADA: 4 4 3 3 2 2\n         SAÍDA : 5 3 8 2 9 7 3 3 5 8 9                            SAÍDA : 4 3 2 2 3 4\n      Observação: é opcional o uso dos procedimentos das questões 1 e 2 na resposta desta questão.\n  4. (30 pontos) Em uma festa estiveram presentes 150 pessoas. Cada uma delas recebeu um\n     crachá na entrada com um número entre 1 e 150, número que representa a ordem de entrada\n     de cada convidado.\n      Como em toda festa, cada um dos presentes cumprimentou outras pessoas com apertos de\n      mão. Ao final da festa, cada convidado sabia exatamente quantas vezes tinha apertado a\n      mão de outras pessoas.\n      Na saı́da, ao entregar o crachá ao recepcionista, cada convidado informou o número do seu\n      crachá e quantas vezes trocou apertos de mão na festa.\n      Muito curioso, o recepcionista queria saber quantos convidados eram muito populares no\n      encontro, isto é, queria saber o número de pessoas que apertaram a mão de pelo menos\n      outros 120 convidados.\n      Você deve escrever como resposta desta questão um programa em Pascal que modele o pro-\n      blema do recepcionista e que produza como saı́da o número de celebridades (cumprimentadas\n      pelo menos 120 vezes) presentes na festa.",
+  "referencia": "Prova 2009.1.2 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2009.1.2.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2009-1-2-q1",
+    "prova-2009-1-2-q2",
+    "prova-2009-1-2-q3",
+    "prova-2009-1-2-q4"
+  ],
+  "solucao": null
+}

@@ -1,0 +1,26 @@
+{
+  "id": "figura-12-11",
+  "capitulo": 12,
+  "secao": "12.1.2",
+  "pagina": 294,
+  "paginaPdf": 305,
+  "figura": "12.11",
+  "titulo": "Procedure para remover elemento em conjunto ordenado",
+  "tipos": [
+    "procedure"
+  ],
+  "nomes": [
+    "remover_do_conjunto"
+  ],
+  "fonte": "procedure remover_do_conjunto (x: longint; var c: conjunto);\n(* Remove o elemento x do conjunto c. *)\n(* Custo: para garantir o conjunto ordenado, linear. *)\nvar i , indice: longint;\nbegin\n       indice:= busca_binaria(x,c); (* primeiro acha a posicao do elemento *)\n       if indice <> 0 then (* achou o elemento *)\n                                                               (* puxa os elementos para tras *) begin\n              for i:= indice to c.card-1 do\n                    c.v[ i]:= c.v[ i+1];\n              c.card:= c.card - 1;\n       end;\nend;\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 12.1.2, p. 294, figura 12.11. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=305\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_12_11;\n{$mode objfpc}{$R+}\ntype conjunto = record\n  card, iterador: LongInt;\n  v: array[0..2] { No livro: 0..102. Reduzido para a amostra. } of LongInt;\nend;\nmatriz = array[0..8,0..8] of Integer;\nvar a: conjunto; b,r: conjunto; m: matriz; x: LongInt;\nfunction busca_binaria (x: longint; c: conjunto): longint;\n(* Retorna o indice do vetor que contem x, senao retorna zero. *)\n(* Custo: logaritmico. *)\nvar ini , fim, meio: longint;\nbegin\n       ini:= 1;\n       fim:= c.card;\n       meio:= (ini + fim) div 2;\n       while (ini <= fim) and (x <> c.v[meio]) do\n       begin\n              if x < c.v[meio] then\n                    fim:= meio - 1\n              else\n                    ini:= meio + 1;\n             meio:= (ini + fim) div 2;\n       end;\n       if fim < ini then\n              busca_binaria:= 0\n       else\n              busca_binaria:= meio;\nend;\nprocedure remover_do_conjunto (x: longint; var c: conjunto);\n(* Remove o elemento x do conjunto c. *)\n(* Custo: para garantir o conjunto ordenado, linear. *)\nvar i , indice: longint;\nbegin\n       indice:= busca_binaria(x,c); (* primeiro acha a posicao do elemento *)\n       if indice <> 0 then (* achou o elemento *)\n                                                               (* puxa os elementos para tras *) begin\n              for i:= indice to c.card-1 do\n                    c.v[ i]:= c.v[ i+1];\n              c.card:= c.card - 1;\n       end;\nend;\n\nbegin\n  a.card:=2; a.v[1]:=2; a.v[2]:=4; b.card:=2; b.v[1]:=4; b.v[2]:=7;\n  remover_do_conjunto(4,a); writeln(a.card)\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "1\n"
+}

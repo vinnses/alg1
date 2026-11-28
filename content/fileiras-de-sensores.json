@@ -1,0 +1,13 @@
+{
+  "id": "fileiras-de-sensores",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "Fileiras de sensores",
+  "enunciado": "Leia 12 inteiros, uma linha por vez, para uma matriz de 3 linhas e 4 colunas. Uma fileira está livre se todos os seus valores forem zero. Imprima a quantidade de fileiras livres. Escreva um procedimento para a leitura e uma função para o cálculo. Considere fileiras as linhas da matriz.",
+  "referencia": "Simulado original. Referência de estudo: Algoritmos e Estruturas de Dados I, capítulos 8 e 10, de Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner.",
+  "caso": {
+    "entrada": "0 0 0 0\n0 1 0 0\n0 0 0 0\n",
+    "saida": "2"
+  },
+  "solucao": "solucoes/fileiras-de-sensores.pas"
+}

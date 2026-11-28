@@ -1,0 +1,15 @@
+{
+  "id": "prova-2006-2-3",
+  "modo": "prova",
+  "linguagem": "pascal",
+  "titulo": "2006.2 · Prova 3",
+  "enunciado": "Terceira Prova de Algoritmos e Estruturas de Dados\n                         I\n                                      24/11/2006\nPerguntas comuns e suas respostas:\n   • P: Tenho uma dúvida na questão tal.\n     R: A compreensão do enunciado faz parte da prova.\n   • P: Se eu consultar algum material próprio ou de algum colega, o que acontecerá\n     comigo?\n     R: A prova é individual e sem consulta. Qualquer tentativa de fraude acarretará\n     abertura de processo administrativo na UFPR.\n   • P: Posso fazer a prova a lápis?\n     A prova é um documento, portanto deve ser feita à caneta.\n   • P: O que será corrigido?\n     R: A lógica, a criatividade, a sintaxe, o uso correto dos comandos, a correta declaração\n     dos tipos, os nomes das variáveis, a indentação, uso equilibrado de comentários no\n     código e, evidentemente, a clareza.\n\nQuestões (Valores entre parênteses. Total 100 pontos):\n\n  1. (50 pontos) Uma matriz B é dita inversa da matriz A quando A × B = I, onde\n     I é a matriz identidade e × é a operação de multiplicação de matrizes. A matriz\n     identidade é a matriz quadrada onde os elementos da diagonal principal são 1 e os\n     demais 0 (I[i, j] = 1 se i = j e I[i, j] = 0 se i 6= j). Escreva um programa em Free\n     Pascal que leia duas matrizes e testa se a segunda é a inversa da primeira.\n\n  2. (50 pontos) Usando as estruturas de dados abaixo escreva um procedimento em\n     Free Pascal que recebe como parâmetro uma estrutura do tipo TAGENDA e ordena\n     de forma crescente o vetor pessoa dessa estrutura tomando como referência para\n     a ordenação o campo nome da estrutura TPESSOA. Ou seja, ordena uma agenda\n     pessoal de telefones e endereços em ordem crescente do nome das pessoas presentes\n     na agenda. Você deve usar a função compara(r, s), que recebe dois parâmetros do\n     tipo string e retorna 0 se r e s são iguais, 1 se r é lexicograficamente maior que s e\n     −1 se r é lexicograficamente menor que s. Um nome n1 é lexicograficamente maior\n     que um nome n2 se n1 aparece depois de n2 numa ordenação alfabética crescente\n     desses nomes.\n     Const\n       MAX = 1000;\n     Type\n        TPESSOA = record\n                     nome: string;\n                     telefone: string;\n                     endereco: string\n                  end;\n        TAGENDA = record\n                     pessoa: array [1..MAX] of TPESSOA;\n                     tamanho: integer\n                  end;",
+  "referencia": "Prova 2006.2.3 · UFPR, Algoritmos e Estruturas de Dados I.",
+  "fonteUrl": "conteudo/provas/2006.2.3.pdf",
+  "caso": null,
+  "questoes": [
+    "prova-2006-2-3-q1",
+    "prova-2006-2-3-q2"
+  ],
+  "solucao": null
+}

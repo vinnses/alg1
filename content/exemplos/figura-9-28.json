@@ -1,0 +1,26 @@
+{
+  "id": "figura-9-28",
+  "capitulo": 9,
+  "secao": "9.9.1",
+  "pagina": 203,
+  "paginaPdf": 214,
+  "figura": "9.28",
+  "titulo": "Verifica linearmente se um vetor define uma permutação",
+  "tipos": [
+    "function"
+  ],
+  "nomes": [
+    "testa_permutacao_v2"
+  ],
+  "fonte": "function testa_permutacao_v2 (var v: vetor_i; n: integer): boolean;\nvar i : integer;\n       aux: vetor_i;\n       eh_permutacao: boolean;\nbegin\n       zerar_vetor_i (aux,n);\n       eh_permutacao:= true;\n       i:= 1;\n       while eh_permutacao and (i <= n) do\n       begin\n              if (v[ i ] >= 1) and (v[ i ] <= n) and (aux[v[ i ]] = 0) then\n                    aux[v[ i ]]:= v[ i ]\n              else\n                    eh_permutacao:= false;\n              i:= i + 1;\n       end;\n       testa_permutacao_v2:= eh_permutacao;\nend; (* testa_permutacao_v2 *)\n",
+  "demo": "// Algoritmos e Estruturas de Dados I — Marcos Alexandre Castilho, Fabiano Silva, Daniel Weingaertner\n// Seção 9.9.1, p. 203, figura 9.28. CC BY-NC-ND 2.5 Brasil.\n// https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=214\n// https://creativecommons.org/licenses/by-nc-nd/2.5/br/\nprogram Exemplo_9_28;\n{$mode objfpc}{$R+}\ntype vetor_i = array[0..3] { No livro: 0..10. Reduzido para a amostra. } of Integer;\nvar v: vetor_i; i: Integer;\nprocedure zerar_vetor_i(var v: vetor_i; n: Integer);\nvar i: Integer;\nbegin\n  for i := 1 to n do v[i] := 0\nend;\nfunction testa_permutacao_v2 (var v: vetor_i; n: integer): boolean;\nvar i : integer;\n       aux: vetor_i;\n       eh_permutacao: boolean;\nbegin\n       zerar_vetor_i (aux,n);\n       eh_permutacao:= true;\n       i:= 1;\n       while eh_permutacao and (i <= n) do\n       begin\n              if (v[ i ] >= 1) and (v[ i ] <= n) and (aux[v[ i ]] = 0) then\n                    aux[v[ i ]]:= v[ i ]\n              else\n                    eh_permutacao:= false;\n              i:= i + 1;\n       end;\n       testa_permutacao_v2:= eh_permutacao;\nend; (* testa_permutacao_v2 *)\n\nbegin\n  v[1]:=2; v[2]:=3; v[3]:=1;\n  writeln(testa_permutacao_v2(v,3))\nend.\n",
+  "integral": false,
+  "entrada": "",
+  "notas": [
+    "O programa chamador e os dados de teste foram preparados para o laboratório.",
+    "As dimensões indicadas no código foram reduzidas para os dados desta demonstração."
+  ],
+  "observacao": null,
+  "execucao": "browser",
+  "saida": "TRUE\n"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "livro-9-10-6-3",
+  "modo": "exercicios",
+  "linguagem": "pascal",
+  "titulo": "Seção 9.10.6 · exercício 3",
+  "enunciado": "3. Faça um programa em Pascal que leia um número inteiro positivo e depois leia\n     uma sequência de n valores reais não nulos (n ≤ 100) e os insira em um vetor.\n     Considere o elemento p = V [1] como o pivô na operação de rearranjar o vetor\n     de tal maneira que, ao final do processo, todos os elementos à esquerda de p\n     sejam menores que ele e todos os da direta sejam maiores ou iguais a ele. No\n     final, o elemento p pode não estar mais na posição 1.\n\n                         Exemplo de entrada    Saída esperada\n                         6\n                         13 32 99 2 26 12      2 12 13 32 99 26\n\n     O programa gerou como resultado um vetor onde todos os elementos que estão\n     à esquerda do valor 13 no vetor são menores que ele, enquanto que os da direita\n     são maiores do que ele.",
+  "referencia": "Algoritmos e Estruturas de Dados I · Marcos Alexandre Castilho, Fabiano Silva e Daniel Weingaertner · seção 9.10.6, p. 229. CC BY-NC-ND 2.5 Brasil.",
+  "fonteUrl": "https://www.inf.ufpr.br/marcos/livro_alg1/livro_alg1.pdf#page=240",
+  "caso": {
+    "entrada": "6\n13 32 99 2 26 12\n",
+    "saida": "2.00 12.00 13.00 32.00 99.00 26.00\n"
+  },
+  "solucao": "solucoes/livro-9-10-6-3.pas"
+}
