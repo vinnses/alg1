@@ -14,6 +14,17 @@ docker compose up -d --build
 
 A configuração padrão escuta em `127.0.0.1:8086`. Use `ALG1_BIND` e `ALG1_PORT` para escolher a interface e a porta. Em Lilith, a implantação de desenvolvimento usa a interface da rede Tailscale. Ao mudar de host, use a interface que atende a rede desejada. O serviço web serve a interface e o diretório `content/` como arquivos estáticos.
 
+### Publicar no Asmodeus
+
+Em `/work/alg1`, inicie a configuração dedicada ao Tailscale Funnel.
+
+```sh
+docker compose -f compose.funnel.yaml up -d --build
+docker compose -f compose.funnel.yaml exec -T tailscale tailscale funnel status
+```
+
+A chave de cadastro é lida do arquivo `/work/arg1_tailscale`. O volume `tailscale-state` preserva a identidade `alg1` entre reinicializações. O laboratório é servido pelo Funnel em [alg1.tail6629d6.ts.net](https://alg1.tail6629d6.ts.net/).
+
 ## Caderno, provas e ajuda de estudo
 
 O caderno contém 87 exercícios do livro e um exercício original. A seção Prova reúne 69 PDFs da UFPR e um simulado original. Provas com soluções em programas independentes oferecem botões para abrir cada questão. Use o filtro **Com solução verificada** para localizar as atividades executáveis. O PDF 1995.1.2 termina no meio da quinta questão, e as quatro questões legíveis têm solução em Pascal. Os enunciados e originais permanecem disponíveis para consulta.
